@@ -25,12 +25,36 @@ try {
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: "networkidle" });
     const geometry = await page.evaluate(() => {
-      const badge = document.querySelector(".version-badge").getBoundingClientRect();
       const brand = document.querySelector(".brand-name").getBoundingClientRect();
-      return { width: innerWidth, contentWidth: document.documentElement.scrollWidth, badgeRight: badge.right, brandRight: brand.right };
+      return { width: innerWidth, contentWidth: document.documentElement.scrollWidth, brandRight: brand.right };
     });
     assert.ok(geometry.contentWidth <= geometry.width, `No horizontal overflow: ${JSON.stringify(geometry)}`);
-    assert.ok(geometry.badgeRight <= geometry.brandRight + 1, `Version remains visible: ${JSON.stringify(geometry)}`);
+    assert.equal(await page.locator(".version-badge").count(), 0);
+    assert.equal(await page.locator(".brand-name").textContent(), "Practice Mirror");
+    assert.equal(await page.locator("footer").isVisible(), viewport.width > 760);
+    assert.equal(await page.locator("#footerVersion").textContent(), `v${config.version}`);
+    assert.equal(await page.locator(".footer-link").getAttribute("href"), "https://github.com/ttomohisa/htmlapps-practice-mirror");
+    async function checkBuildInfo() {
+      await page.locator("#helpButton").click();
+      const info = page.locator(".build-details");
+      assert.equal(await info.isVisible(), true);
+      assert.equal(await info.getAttribute("open"), null);
+      const lang = await page.locator("html").getAttribute("lang");
+      assert.equal(await info.locator("summary").first().innerText(), lang === "ja" ? "アプリ情報" : "About this app");
+      await info.locator("summary").first().click();
+      assert.equal(await page.locator("#buildVersion").innerText(), config.version);
+      assert.match(await page.locator("#builtAt").innerText(), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/);
+      await info.locator(".license-details summary").click();
+      assert.match(await page.locator("#appLicenseText").innerText(), /MIT License[\s\S]*Copyright \(c\) 2026 ttomohisa/);
+      await info.locator(".license-details summary").click();
+      await info.locator("summary").first().click();
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator("#helpDialog").isVisible(), false);
+    }
+    await checkBuildInfo();
+    await page.locator("#languageButton").click();
+    await checkBuildInfo();
+    await page.locator("#languageButton").click();
     for (const id of ["languageButton", "helpButton"]) {
       const box = await page.locator(`#${id}`).boundingBox();
       assert.ok(box.width >= 44 && box.height >= 44, `${id} retains a 44px hit target`);
@@ -75,7 +99,8 @@ try {
     for (const relative of ["../dist/index.html", "../practice-mirror.html", "../dist/index.self-extract.html"]) {
       await page.goto(new URL(relative, import.meta.url).href, { waitUntil: "networkidle" });
       await page.locator("#reviewSettings summary").waitFor({ state: "visible" });
-      assert.equal(await page.locator(".version-badge").textContent(), `v${config.version}`);
+      assert.equal(await page.locator(".version-badge").count(), 0);
+      await checkBuildInfo();
       await page.locator("#reviewSettings summary").click();
       await page.locator('[data-review-seconds="30"]').click();
       assert.equal(await page.locator("#reviewSecondsInput").inputValue(), "30");
