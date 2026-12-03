@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {readFile, mkdir} from 'node:fs/promises';
 import {chromium} from 'playwright';
-const html=(await readFile('dist/index.html','utf8')).replace('    const savedDelay=', '    window.testMirror={state,els,startReview,stopPractice,seekReview,setReviewRange,playReview,pauseReview,reviewExportWindow,suspendSessionForBackground,resumeSessionFromBackground};\n    const savedDelay=');
+const html=(await readFile('dist/index.html','utf8')).replace('    const savedDelay=', '    window.testMirror={state,els,startReview,stopPractice,seekReview,setReviewRange,playReview,pauseReview,reviewExportWindow,suspendSessionForBackground,resumeSessionFromBackground,reduceQualityForLoad};\n    const savedDelay=');
 const server=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html'});res.end(html);});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
@@ -15,8 +15,8 @@ try{
     const constraints=[];window.cameraRequests=constraints;
     Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async options=>{
       constraints.push(options);
-      const canvas=document.createElement('canvas');canvas.width=360;canvas.height=640;
-      const ctx=canvas.getContext('2d');let frame=0;
+      const canvas=document.createElement('canvas');canvas.width=window.testPortraitLarge?720:360;canvas.height=window.testPortraitLarge?1280:640;
+      const ctx=canvas.getContext('2d');ctx.scale(canvas.width/360,canvas.height/640);let frame=0;
       const paint=()=>{ctx.fillStyle='#e4e7e1';ctx.fillRect(0,0,360,640);ctx.fillStyle='#16624f';ctx.fillRect(0,580,360,4);ctx.strokeStyle='#43534c';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.arc(180,180,24,0,Math.PI*2);ctx.moveTo(180,205);ctx.lineTo(180,370);ctx.moveTo(180,250);ctx.lineTo(85,300+Math.sin(frame/15)*50);ctx.moveTo(180,250);ctx.lineTo(275,300-Math.sin(frame/15)*50);ctx.moveTo(180,370);ctx.lineTo(125,560);ctx.moveTo(180,370);ctx.lineTo(235,560);ctx.stroke();ctx.fillStyle='#24382e';ctx.font='18px sans-serif';ctx.fillText(`TEST ${frame++}`,20,40);};
       paint();const timer=setInterval(paint,66);const stream=canvas.captureStream(15);const track=stream.getVideoTracks()[0];const stop=track.stop.bind(track);track.stop=()=>{clearInterval(timer);stop();};return stream;
     }});
@@ -124,6 +124,34 @@ try{
   assert.equal(await page.locator('#cameraVideo').isVisible(),true,'live position view during warmup');
   await page.evaluate(()=>window.testMirror.stopPractice());
   assert.equal(await page.locator('#startButton').isVisible(),true);
+  // Reproduce the reported portrait session (15s delay / 10s history).
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>{window.testPortraitLarge=true;});
+  await page.locator('[data-delay="15"]').click();
+  await page.locator('#startButton').click();
+  await page.waitForFunction(()=>window.testMirror.state.phase==='preview');
+  await page.locator('#beginPracticeButton').click();
+  await page.waitForFunction(()=>window.testMirror.state.phase==='practice',null,{timeout:25000});
+  await page.evaluate(async()=>{
+    const {state,reduceQualityForLoad}=window.testMirror;
+    const track=state.stream.getVideoTracks()[0];
+    const original=track.getSettings.bind(track);
+    track.getSettings=()=>({...original(),width:1280,height:720});
+    track.applyConstraints=async()=>{throw Error('quality reduction must not renegotiate the camera');};
+    state.qualityIndex=1;
+    await reduceQualityForLoad();
+  });
+  await page.waitForFunction(()=>window.testMirror.state.phase==='practice',null,{timeout:25000});
+  const portrait=await page.evaluate(()=>{
+    const {state,els}=window.testMirror,stage=els.stageShell.getBoundingClientRect();
+    return {width:state.width,height:state.height,canvasWidth:els.delayCanvas.width,canvasHeight:els.delayCanvas.height,aspect:stage.width/stage.height,videoWidth:els.cameraVideo.videoWidth,videoHeight:els.cameraVideo.videoHeight};
+  });
+  assert.equal(portrait.width,540);assert.equal(portrait.height,960);
+  assert.equal(portrait.canvasWidth,540);assert.equal(portrait.canvasHeight,960);
+  assert.equal(portrait.videoWidth,720);assert.equal(portrait.videoHeight,1280);
+  assert.ok(Math.abs(portrait.aspect-9/16)<0.02,JSON.stringify(portrait));
+  await page.evaluate(()=>window.testMirror.stopPractice());
+  console.log('PASS 15s portrait delay survives quality reduction with mismatched track settings');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   console.log('PASS preview → practice → displayed-frame review → loop → 2s seekable export → resume/stop; 14 responsive states; no runtime requests/errors');
   await context.close();
