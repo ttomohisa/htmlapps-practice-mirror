@@ -165,3 +165,36 @@ test("desktop camera switching uses deviceId after facingMode exact selection fa
   assert.equal(stops,1);
   assert.equal(saved[0][1],"environment");
 });
+
+
+test("processing quality preserves displayed portrait, landscape and non-16:9 aspect ratios",()=>{
+  const ctx=execute(extract("    function processingDimensions(","    function chooseInitialQualityIndex("),{});
+  const profile={width:960,height:540,fps:15};
+  const portrait=ctx.processingDimensions({videoWidth:720,videoHeight:1280},{width:1280,height:720},profile);
+  assert.deepEqual({...portrait},{width:540,height:960});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:1280,videoHeight:720},{width:720,height:1280},profile)},{width:960,height:540});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:480,videoHeight:640},{width:640,height:480},profile)},{width:480,height:640});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:0,videoHeight:0},{width:1280,height:720},profile,{width:720,height:1280})},{width:540,height:960});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:360,videoHeight:640},{},profile)},{width:360,height:640});
+});
+
+test("15-second delayed portrait quality reduction rebuilds with portrait codec and canvas without renegotiating the camera",async()=>{
+  const profiles=[{width:1280,height:720,fps:30},{width:1280,height:720,fps:20},{width:960,height:540,fps:15},{width:640,height:360,fps:12}];
+  let applied=0,rebuilds=0,chosen,failed;
+  const track={readyState:"live",getSettings:()=>({width:1280,height:720,frameRate:30}),applyConstraints:async()=>{applied++;}};
+  const state={phase:"practice",delaySeconds:15,reviewSeconds:10,qualityIndex:1,qualityChanging:false,generation:3,width:720,height:1280,stream:{getVideoTracks:()=>[track]},performance:{},reliability:{suspended:false},historyPackets:[1]};
+  const els={cameraVideo:{videoWidth:720,videoHeight:1280},delayCanvas:{},cameraMeta:{},codecMeta:{},engineMeta:{}};
+  const ctx=execute(extract("    function processingDimensions(","    function chooseInitialQualityIndex(")+extract("    async function reduceQualityForLoad(){","    function evaluatePerformanceWindow("),{
+    state,els,QUALITY_PROFILES:profiles,qualityProfile:(index=state.qualityIndex)=>profiles[index],performance:{now:()=>1234},AppToast:{show(){}},t:key=>key,
+    resetPerformanceWindow(){},updateCapabilityDiagnostics(){},cancelLiveLoops(){},disposeLiveCodecs(){},setOverlay(){},showControls(){},resetCanvas(){},
+    chooseCodec:async(...args)=>{chosen=args;return {label:"VP8"};},configureLivePipeline(){rebuilds++;state.phase="warming";},handleRuntimeFailure(error){failed=error;}
+  });
+  await ctx.reduceQualityForLoad();
+  assert.equal(failed,undefined);
+  assert.equal(applied,0);
+  assert.deepEqual(chosen,[540,960,15]);
+  assert.equal(state.width,540);assert.equal(state.height,960);
+  assert.equal(els.delayCanvas.width,540);assert.equal(els.delayCanvas.height,960);
+  assert.equal(state.phase,"warming");assert.equal(rebuilds,1);assert.equal(state.qualityChanging,false);
+  assert.equal(els.cameraMeta.textContent,"720 × 1280 · 30 fps");
+});
