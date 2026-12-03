@@ -19,5 +19,10 @@ test('app information is the unique final Help body item, with no header version
 test('compact and Review states hide only footer metadata, not Help app information',()=>{
  assert.match(source,/@media \(max-width:760px\), \(orientation:landscape\) and \(max-height:620px\) and \(pointer:coarse\)\{\s*:root\{[^}]*\}footer\{display:none\}/);
  assert.match(source,/body\.review-active footer\{display:none\}/);
- assert.doesNotMatch(source,/\.build-details[^{}]*\{[^{}]*display\s*:\s*none/);
+ // Only match rules targeting the disclosure itself, not its native summary marker.
+ for (const rule of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+   if (rule[1].split(',').some(selector=>/\.build-details\s*$/.test(selector.trim()))) {
+     assert.doesNotMatch(rule[2],/display\s*:\s*none\b/);
+   }
+ }
 });
