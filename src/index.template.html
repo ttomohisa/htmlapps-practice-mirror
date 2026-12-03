@@ -840,6 +840,18 @@ SOFTWARE.</pre>
       showControls(); updatePracticeUxButtons();
     }
     function qualityProfile(index=state.qualityIndex){ return QUALITY_PROFILES[Math.max(0,Math.min(QUALITY_PROFILES.length-1,index))]; }
+    // The HTML video dimensions describe the displayed image; track settings may
+    // instead describe the sensor in landscape orientation on mobile devices.
+    function processingDimensions(video,settings,profile,fallback={}){
+      const pair=(width,height)=>Number(width)>0&&Number(height)>0&&Number.isFinite(Number(width))&&Number.isFinite(Number(height));
+      const [width,height]=pair(video.videoWidth,video.videoHeight)?[Number(video.videoWidth),Number(video.videoHeight)]:pair(fallback.width,fallback.height)?[Number(fallback.width),Number(fallback.height)]:pair(settings.width,settings.height)?[Number(settings.width),Number(settings.height)]:[profile.width,profile.height];
+      const portrait=height>width;
+      const maxWidth=portrait?Math.min(profile.width,profile.height):Math.max(profile.width,profile.height);
+      const maxHeight=portrait?Math.max(profile.width,profile.height):Math.min(profile.width,profile.height);
+      const scale=Math.min(1,maxWidth/width,maxHeight/height);
+      const even=value=>Math.max(2,Math.floor(value/2)*2);
+      return {width:even(width*scale),height:even(height*scale)};
+    }
     function chooseInitialQualityIndex(){
       const cores=Number(navigator.hardwareConcurrency)||8;
       const memory=Number(navigator.deviceMemory)||8;
@@ -867,11 +879,10 @@ SOFTWARE.</pre>
       if(activationGeneration!==state.generation||state.phase==="idle"||state.reliability.suspended) return false;
       if(!els.cameraVideo.videoWidth||!els.cameraVideo.videoHeight) await new Promise(resolve=>els.cameraVideo.addEventListener("loadedmetadata",resolve,{once:true}));
       if(activationGeneration!==state.generation||state.phase==="idle"||state.reliability.suspended) return false;
-      state.width=els.cameraVideo.videoWidth||stream.getVideoTracks()[0].getSettings().width||1280;
-      state.height=els.cameraVideo.videoHeight||stream.getVideoTracks()[0].getSettings().height||720;
       const settings=stream.getVideoTracks()[0].getSettings();
       const cameraFps=Math.min(60,Math.max(8,Number(settings.frameRate)||30));
       const profile=qualityProfile();
+      Object.assign(state,processingDimensions(els.cameraVideo,settings,profile));
       state.captureTargetFps=Math.max(8,Math.min(profile.fps,cameraFps));
       state.frameIntervalUs=Math.round(1e6/state.captureTargetFps);
       const codec=await chooseCodec(state.width,state.height,state.captureTargetFps);
@@ -881,7 +892,7 @@ SOFTWARE.</pre>
       els.delayCanvas.width=state.width; els.delayCanvas.height=state.height; resetCanvas(); clearReviewState();
       if(preview){ state.phase="preview"; updatePhaseUI(); }else configureLivePipeline();
       els.startPanel.hidden=true; els.mirrorPanel.classList.add("active"); clearStageError(); if(preview) els.stageOverlay.hidden=true; fitStage();
-      els.cameraMeta.textContent=`${state.width} × ${state.height} · ${Math.round(cameraFps)} fps`;
+      els.cameraMeta.textContent=`${els.cameraVideo.videoWidth||state.width} × ${els.cameraVideo.videoHeight||state.height} · ${Math.round(cameraFps)} fps`;
       els.codecMeta.textContent=state.codec.label; els.engineMeta.textContent=`${state.codec.label} · ${t("localOnly")}`;
       resetPerformanceWindow(); updateCapabilityDiagnostics();
       await refreshCameraDeviceCount(); await requestWakeLock(); updatePracticeUxButtons(); showControls(); if(document.hidden) await suspendSessionForBackground();
@@ -1052,8 +1063,7 @@ SOFTWARE.</pre>
           const activated=await activateCameraStream(stream); if(!activated||rel.suspended||!rel.recovering) return;
         }else{
           const settings=oldTrack.getSettings();
-          state.width=Number(settings.width)||els.cameraVideo.videoWidth||state.width;
-          state.height=Number(settings.height)||els.cameraVideo.videoHeight||state.height;
+          Object.assign(state,processingDimensions(els.cameraVideo,settings,qualityProfile(),state));
           const cameraFps=Math.max(8,Number(settings.frameRate)||state.captureTargetFps||30);
           state.captureTargetFps=Math.max(8,Math.min(qualityProfile().fps,cameraFps));
           state.frameIntervalUs=Math.round(1e6/state.captureTargetFps);
@@ -1085,7 +1095,6 @@ SOFTWARE.</pre>
     }
     async function reduceQualityForLoad(){
       if(state.qualityChanging||state.phase!=="practice"||state.qualityIndex>=QUALITY_PROFILES.length-1) return;
-      const current=qualityProfile();
       const nextIndex=state.qualityIndex+1;
       const next=qualityProfile(nextIndex);
       state.qualityChanging=true;
@@ -1099,7 +1108,11 @@ SOFTWARE.</pre>
         state.captureTargetFps=Math.max(8,Math.min(next.fps,actualCameraFps));
         state.frameIntervalUs=Math.round(1e6/state.captureTargetFps);
 
-        if(current.width===next.width&&current.height===next.height){
+        const track=state.stream?.getVideoTracks?.()[0];
+        if(!track||track.readyState!=="live") throw new Error("Camera track is unavailable");
+        const settings=track.getSettings();
+        const dimensions=processingDimensions(els.cameraVideo,settings,next,state);
+        if(dimensions.width===state.width&&dimensions.height===state.height){
           AppToast.show({message:t("performanceAdjusted"),tone:"warning"});
           resetPerformanceWindow(); updateCapabilityDiagnostics();
           return;
@@ -1108,18 +1121,10 @@ SOFTWARE.</pre>
         state.generation+=1; const adaptationGeneration=state.generation; cancelLiveLoops(); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false;
         setOverlay(t("performanceResolutionReset"),"",{progress:false}); showControls({schedule:false});
 
-        const track=state.stream?.getVideoTracks?.()[0];
-        if(!track||track.readyState!=="live") throw new Error("Camera track is unavailable");
-        try{
-          await track.applyConstraints({width:{ideal:next.width},height:{ideal:next.height},frameRate:{ideal:next.fps,max:next.fps}});
-        }catch(_constraintError){
-          // Continue with software frame-rate reduction if the camera cannot change resolution in place.
-        }
-        if(state.reliability.suspended||state.stopping||state.phase!=="practice"||adaptationGeneration!==state.generation) return;
-
-        const settings=track.getSettings();
-        state.width=Number(settings.width)||els.cameraVideo.videoWidth||state.width||next.width;
-        state.height=Number(settings.height)||els.cameraVideo.videoHeight||state.height||next.height;
+        // Do not renegotiate a live phone camera: that can rotate the source
+        // or return sensor dimensions that disagree with the displayed image.
+        // WebCodecs scales input frames to the configured processing dimensions.
+        Object.assign(state,dimensions);
         const cameraFps=Number(settings.frameRate)||actualCameraFps;
         state.captureTargetFps=Math.max(8,Math.min(next.fps,cameraFps));
         state.frameIntervalUs=Math.round(1e6/state.captureTargetFps);
@@ -1128,7 +1133,7 @@ SOFTWARE.</pre>
         if(!state.codec) throw Object.assign(new Error("No supported encoder/decoder configuration"),{practiceCode:"codec"});
 
         els.delayCanvas.width=state.width; els.delayCanvas.height=state.height; resetCanvas(); configureLivePipeline();
-        els.cameraMeta.textContent=`${state.width} × ${state.height} · ${Math.round(cameraFps)} fps`;
+        els.cameraMeta.textContent=`${els.cameraVideo.videoWidth||state.width} × ${els.cameraVideo.videoHeight||state.height} · ${Math.round(cameraFps)} fps`;
         els.codecMeta.textContent=state.codec.label;
         els.engineMeta.textContent=`${state.codec.label} · ${t("localOnly")}`;
         AppToast.show({message:t("performanceAdjusted"),tone:"warning"});
@@ -1616,8 +1621,7 @@ SOFTWARE.</pre>
         const track=state.stream?.getVideoTracks?.()[0];
         if(track&&track.readyState==="live"){
           const settings=track.getSettings();
-          state.width=Number(settings.width)||els.cameraVideo.videoWidth||state.width||qualityProfile().width;
-          state.height=Number(settings.height)||els.cameraVideo.videoHeight||state.height||qualityProfile().height;
+          Object.assign(state,processingDimensions(els.cameraVideo,settings,qualityProfile(),state));
           const cameraFps=Math.max(8,Number(settings.frameRate)||state.captureTargetFps||qualityProfile().fps);
           state.captureTargetFps=Math.max(8,Math.min(qualityProfile().fps,cameraFps));
           state.frameIntervalUs=Math.round(1e6/state.captureTargetFps);
