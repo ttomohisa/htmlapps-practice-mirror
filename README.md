@@ -69,6 +69,8 @@ Python, Node.js, and a local web server are not required for the normal PowerShe
 8. Open **Save clip** to name and save the selected range as WebM at original speed.
 9. Select **Back to practice** to discard the frozen Review and rebuild the delayed buffer, or **Stop** to release the camera.
 
+**About this app** at the bottom of **How to use & notes** shows the version, MIT license and build date (UTC) on desktop and phones. Expand **Full license text** to read the complete app license offline. The desktop footer shows the version, MIT license and GitHub link and is hidden on phones.
+
 ### Review settings
 
 Review history defaults to 10 seconds. Before starting the camera, choose a 10 / 30 / 60 / 180 second preset or enter any whole-number maximum from 10 through 180 seconds. Presets also clear an invalid draft. Language changes keep your current input and validation message; reloading restores only the last valid setting.
