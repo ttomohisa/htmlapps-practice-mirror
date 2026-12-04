@@ -73,6 +73,25 @@ try{
   await page.waitForFunction(()=>window.testMirror.state.phase==='review');
   const snapshot=await page.evaluate(()=>{const r=window.testMirror.state.review;return {end:r.endUs,pos:r.positionUs,duration:r.durationUs,playing:r.playing};});
   assert.equal(snapshot.end,anchor);assert.equal(snapshot.pos,snapshot.duration);assert.equal(snapshot.playing,false);
+  await page.locator('#zoomInButton').click();
+  assert.equal(await page.locator('#zoomResetButton').innerText(),'1.5×');
+  const originalSize=await page.locator('#delayCanvas').evaluate(c=>[c.width,c.height]);
+  const box=await page.locator('#stageShell').boundingBox();
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.mouse.move(box.x+box.width*.65,box.y+box.height*.65);await page.mouse.up();
+  assert.ok(await page.locator('#stageShell').evaluate(el=>parseFloat(el.style.getPropertyValue('--zoom-x'))>0),'pan moves enlarged view');
+  await page.locator('#zoomResetButton').click();
+  assert.equal(await page.locator('#zoomResetButton').innerText(),'1×');
+  assert.deepEqual(await page.locator('#delayCanvas').evaluate(c=>[c.width,c.height]),originalSize,'zoom is display-only');
+  const cdp=await context.newCDPSession(page);
+  const p=(x,y,id)=>({x,y,id,radiusX:4,radiusY:4,force:1});
+  const cx=box.x+box.width/2,cy=box.y+box.height/2;
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p(cx-15,cy,1),p(cx+15,cy,2)]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[p(cx-45,cy,1),p(cx+45,cy,2)]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await page.waitForFunction(()=>window.testMirror.state.reviewZoom.scale>2);
+  await page.locator('#zoomResetButton').click();
+  await cdp.detach();
+
   await page.locator('#rangeDetails').evaluate(node=>node.open=true);
   await page.locator('#rangeStartInput').fill('1');await page.locator('#rangeStartInput').dispatchEvent('change');
   assert.equal(await page.locator('#rangeError').innerText(),'','editing start must preserve the exact full-clip end');
@@ -139,6 +158,15 @@ try{
     }
   }
   await page.locator('#returnButton').click();await page.waitForFunction(()=>window.testMirror.state.phase==='warming');
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('#delayChip').click();
+  await page.locator('[data-active-delay="5"]').click();
+  await page.locator('#delayApplyButton').click();
+  assert.equal(await page.locator('#delayChip').innerText(),'5秒遅延');
+  assert.equal(await page.evaluate(()=>window.cameraRequests.length),1,'delay change must not reacquire camera');
+  assert.equal(await page.evaluate(()=>window.testMirror.state.delaySeconds),5);
+  await page.waitForFunction(()=>window.testMirror.state.phase==='practice',null,{timeout:12000});
+
   assert.equal(await page.locator('#cameraVideo').isVisible(),true,'live position view during warmup');
   await page.evaluate(()=>window.testMirror.stopPractice());
   assert.equal(await page.locator('#startButton').isVisible(),true);
