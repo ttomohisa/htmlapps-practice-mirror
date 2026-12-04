@@ -211,7 +211,7 @@
     }
 
     /* A focused camera workspace on phones; setup retains the standard site UI. */
-    .session-header-button{display:none}
+    .session-header-button,#sessionExitFullscreenButton{display:none}
     @media(max-width:760px),(orientation:landscape) and (max-height:620px){
       body.session-active{
         color-scheme:dark;--bg:#101514;--surface:#1b2220;--surface-muted:#232c29;--surface-hover:#303b37;
@@ -252,6 +252,9 @@
       body.session-active .app-toast[data-tone="warning"]{border-color:#c58a24}
       body.session-active .mirror-panel:fullscreen{background:var(--bg)}
       body.session-active .mirror-panel:fullscreen .session-side{background:transparent}
+      body.session-active .mirror-panel:fullscreen #sessionExitFullscreenButton{display:inline-grid;place-items:center;position:absolute;z-index:5;right:10px;bottom:10px;width:44px;height:44px;border:1px solid rgba(255,255,255,.26);border-radius:50%;background:rgba(9,15,12,.85);color:#fff}
+      #sessionExitFullscreenButton svg{width:20px;height:20px}
+      #sessionExitFullscreenButton:disabled{opacity:.5}
     }
   </style>
 </head>
@@ -345,6 +348,9 @@
           <video id="cameraVideo" class="camera-source" autoplay muted playsinline aria-hidden="true"></video>
           <canvas id="delayCanvas" class="stage-canvas" aria-hidden="true"></canvas>
           <div id="guideLayer" class="guide-layer"></div>
+          <button id="sessionExitFullscreenButton" class="icon-button" type="button" data-i18n-aria="exitFullscreen" data-i18n-title="exitFullscreen" aria-label="全画面を終了" title="全画面を終了">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4V4M20 8h-4V4M16 20v-4h4M8 20v-4H4"/></svg>
+          </button>
           <div id="stageStatus" class="stage-status" data-state="warming"><span class="status-dot"></span><span id="stageStatusText" data-i18n="warmingStatus">準備中</span></div>
           <div id="stageOverlay" class="stage-overlay">
             <div id="warmupCard" class="warmup-card">
@@ -1298,6 +1304,7 @@ SOFTWARE.</pre>
       els.returnButton.disabled=state.exporting;
       els.stopButton.disabled=state.exporting;
       document.getElementById("sessionStopButton").disabled=state.exporting;
+      document.getElementById("sessionExitFullscreenButton").disabled=state.exporting;
       document.getElementById("sessionFullscreenButton").disabled=state.exporting||typeof els.mirrorPanel.requestFullscreen!=="function"||typeof document.exitFullscreen!=="function";
       els.reviewSeek.disabled=reviewInteractionDisabled;
       document.querySelectorAll(".rate-button").forEach(button=>button.disabled=reviewInteractionDisabled);
@@ -2058,6 +2065,7 @@ SOFTWARE.</pre>
     $("previewStopButton").addEventListener("click",stopPractice);
     $("sessionStopButton").addEventListener("click",()=>stopPractice());
     $("sessionFullscreenButton").addEventListener("click",toggleFullscreen);
+    $("sessionExitFullscreenButton").addEventListener("click",toggleFullscreen);
     els.previewMirrorButton.addEventListener("click",toggleMirror);
     els.editGuidesButton.addEventListener("click",()=>{ state.guideEditing=!state.guideEditing; renderGuides(); showControls(); });
     els.startButton.addEventListener("click",startPractice); els.stopButton.addEventListener("click",()=>stopPractice()); els.reviewButton.addEventListener("click",startReview); els.returnButton.addEventListener("click",returnToPractice); els.saveClipButton.addEventListener("click",saveReviewClip); els.frameBackButton.addEventListener("click",()=>stepReview(-1)); els.frameForwardButton.addEventListener("click",()=>stepReview(1)); els.addVerticalGuideButton.addEventListener("click",()=>addGuide("vertical")); els.addHorizontalGuideButton.addEventListener("click",()=>addGuide("horizontal")); els.clearGuidesButton.addEventListener("click",clearGuides); els.mirrorButton.addEventListener("click",toggleMirror); els.cameraSwitchButton.addEventListener("click",switchCamera); els.fullscreenButton.addEventListener("click",toggleFullscreen); els.wakeButton.addEventListener("click",toggleWakeLock);
