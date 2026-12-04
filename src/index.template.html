@@ -209,11 +209,58 @@
       .review-head,body.review-active .review-head{padding-top:0}
       body.session-active .main{padding-left:env(safe-area-inset-left);padding-right:0}
     }
+
+    /* A focused camera workspace on phones; setup retains the standard site UI. */
+    .session-header-button{display:none}
+    @media(max-width:760px),(orientation:landscape) and (max-height:620px){
+      body.session-active{
+        color-scheme:dark;--bg:#101514;--surface:#1b2220;--surface-muted:#232c29;--surface-hover:#303b37;
+        --text:#f3f6f4;--muted:#b3c1ba;--line:#35423d;--line-strong:#586b62;
+        --accent:#80d7b6;--accent-hover:#a0e6cb;--accent-soft:#263e34;--focus:#9edbc5;
+        --warning-soft:#392e1c;background:var(--bg);color:var(--text)
+      }
+      html:has(body.session-active){background:#101514}
+      body.session-active .app-header{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none}
+      body.session-active .header-inner{gap:4px;padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));min-height:var(--header-height)}
+      body.session-active .brand{flex:1;min-width:0;gap:0}
+      body.session-active .brand-copy{min-width:0}
+      body.session-active .brand-mark,body.session-active .brand-meta{display:none}
+      body.session-active .brand-name{font-size:14px;font-weight:650}
+      body.session-active .header-actions{gap:0;margin-left:0;flex:none}
+      body.session-active .session-header-button{display:inline-grid;place-items:center;flex:0 0 44px;color:var(--text)}
+      body.session-active .session-header-button:disabled{opacity:.4;cursor:not-allowed}
+      body.session-active .header-icon-button,body.session-active .language-button{color:var(--muted)}
+      body.session-active #sessionStopButton{color:var(--text)}
+      body.session-active .workspace,body.session-active .main{background:transparent}
+      body.session-active .stage-shell{background:#080b0a;box-shadow:none}
+      body.session-active .stage-status{border-radius:999px;background:rgba(8,12,10,.76);padding:6px 10px}
+      body.session-active .warmup-card{background:rgba(9,15,12,.82);border-color:rgba(255,255,255,.16);border-radius:16px}
+      body.session-active .progress-bar{background:#80d7b6}
+      body.session-active .session-side{background:var(--bg)}
+      body.session-active .stage-controls{padding:10px 0;gap:12px}
+      body.session-active .delay-chip{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 12px;border-radius:999px;background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums}
+      body.session-active #reviewButton,body.session-active #beginPracticeButton,body.session-active #saveClipButton{background:#16624f;border-color:#16624f;color:#fff;border-radius:12px}
+      body.session-active #reviewButton:disabled{background:var(--surface-muted);border-color:var(--surface-muted);color:var(--muted);opacity:1}
+      body.session-active .preview-controls .secondary-button,body.session-active .tool-button{border-radius:10px;background:var(--surface);color:var(--text)}
+      body.session-active .tool-button[aria-pressed="true"],body.session-active .preview-controls .secondary-button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+      body.session-active #playPauseButton{background:#e8f4ed;border-color:#e8f4ed;color:#15251c}
+      body.session-active #loopButton[aria-pressed="true"]{color:var(--accent)}
+      body.session-active #resetRangeButton{color:var(--accent)}
+      body.session-active .notice.warning{color:#f5d59a;border-color:#b98b49}
+      body.session-active .notice.error{color:#ffd2ce;background:#402624;border-color:#a96661}
+      body.session-active .app-toast{background:#23302b;color:var(--text);border-color:var(--line-strong)}
+      body.session-active .app-toast[data-tone="warning"]{border-color:#c58a24}
+      body.session-active .mirror-panel:fullscreen{background:var(--bg)}
+      body.session-active .mirror-panel:fullscreen .session-side{background:transparent}
+    }
   </style>
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner">
+      <button id="sessionStopButton" class="icon-button header-icon-button session-header-button" type="button" data-i18n-aria="stopButton" data-i18n-title="stopButton" aria-label="終了" title="終了">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
       <div class="brand">
         <span class="brand-mark"><img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt=""></span>
         <div class="brand-copy">
@@ -222,6 +269,9 @@
         </div>
       </div>
       <div class="header-actions">
+        <button id="sessionFullscreenButton" class="icon-button header-icon-button session-header-button" type="button" aria-pressed="false" data-i18n-aria="fullscreen" data-i18n-title="fullscreen" aria-label="全画面" title="全画面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>
+        </button>
         <button id="languageButton" class="language-button" type="button" data-i18n-aria="languageAria" data-i18n-title="languageAria" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
         <button id="helpButton" class="icon-button header-icon-button" type="button" data-i18n-aria="helpAria" data-i18n-title="helpAria" aria-label="使い方と注意事項" title="使い方と注意事項">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 9a2.35 2.35 0 1 1 3.45 2.07c-.94.53-1.25.96-1.25 1.93" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg>
@@ -822,8 +872,15 @@ SOFTWARE.</pre>
       els.previewCameraButton.disabled=els.cameraSwitchButton.disabled; els.beginPracticeButton.disabled=state.cameraSwitching||!state.stream?.getVideoTracks().some(track=>track.readyState==="live");
       const fullscreenSupported=typeof els.mirrorPanel.requestFullscreen==="function"&&typeof document.exitFullscreen==="function";
       els.fullscreenButton.disabled=!active||!fullscreenSupported||state.exporting;
+      document.getElementById("sessionFullscreenButton").disabled=els.fullscreenButton.disabled;
+      document.getElementById("sessionStopButton").disabled=state.exporting;
       const fullscreenActive=document.fullscreenElement===els.mirrorPanel;
       els.fullscreenButton.setAttribute("aria-pressed",String(fullscreenActive));
+      const sessionFullscreen=document.getElementById("sessionFullscreenButton");
+      const fullscreenKey=fullscreenActive?"exitFullscreen":"fullscreen";
+      sessionFullscreen.setAttribute("aria-pressed",String(fullscreenActive));
+      sessionFullscreen.setAttribute("aria-label",t(fullscreenKey));
+      sessionFullscreen.title=t(fullscreenKey);
       const fullscreenLabel=els.fullscreenButton.querySelector("[data-i18n]");
       if(fullscreenLabel) fullscreenLabel.textContent=t(fullscreenActive?"exitFullscreen":"fullscreen");
       const wakeSupported="wakeLock" in navigator;
@@ -1240,6 +1297,8 @@ SOFTWARE.</pre>
       els.outputFilename.disabled=reviewInteractionDisabled;
       els.returnButton.disabled=state.exporting;
       els.stopButton.disabled=state.exporting;
+      document.getElementById("sessionStopButton").disabled=state.exporting;
+      document.getElementById("sessionFullscreenButton").disabled=state.exporting||typeof els.mirrorPanel.requestFullscreen!=="function"||typeof document.exitFullscreen!=="function";
       els.reviewSeek.disabled=reviewInteractionDisabled;
       document.querySelectorAll(".rate-button").forEach(button=>button.disabled=reviewInteractionDisabled);
       if(format){
@@ -1504,6 +1563,10 @@ SOFTWARE.</pre>
     function setWarmupOverlay(){ setOverlay(t("warmupTitle"),t("warmupCopy"),{progress:true}); els.progressBar.style.width="0%"; els.warmupCount.textContent=`0.0 / ${state.delaySeconds.toFixed(1)} s`; }
 
     function historyReady(){ return Boolean(buildReviewSnapshot()); }
+    function updateSessionTheme(){
+      const compact=window.matchMedia("(max-width:760px),(orientation:landscape) and (max-height:620px)").matches;
+      document.querySelector('meta[name="theme-color"]').content=compact&&document.body.classList.contains("session-active")?"#101514":"#f5f5f2";
+    }
     function updatePhaseUI(){
       if(state.phase==="preview"){ els.stageStatus.dataset.state="preview"; els.stageStatusText.textContent=t("previewStatus"); }
       else if(state.phase==="warming"){ els.stageStatus.dataset.state="warming"; els.stageStatusText.textContent=t("warmingStatus"); }
@@ -1517,7 +1580,7 @@ SOFTWARE.</pre>
       els.reviewButton.hidden=reviewActive;
       els.reviewControls.hidden=state.phase!=="review";
       document.body.classList.toggle("review-active",reviewActive);
-      document.body.classList.toggle("session-active",state.phase!=="idle"&&state.phase!=="requesting");
+      document.body.classList.toggle("session-active",state.phase!=="idle"&&state.phase!=="requesting"); updateSessionTheme();
       els.mirrorPanel.dataset.phase=state.phase;
       els.previewControls.hidden=state.phase!=="preview";
       els.stageControls.hidden=state.phase==="preview"||reviewActive;
@@ -1993,6 +2056,8 @@ SOFTWARE.</pre>
     els.beginPracticeButton.addEventListener("click",beginPractice);
     els.previewCameraButton.addEventListener("click",switchCamera);
     $("previewStopButton").addEventListener("click",stopPractice);
+    $("sessionStopButton").addEventListener("click",()=>stopPractice());
+    $("sessionFullscreenButton").addEventListener("click",toggleFullscreen);
     els.previewMirrorButton.addEventListener("click",toggleMirror);
     els.editGuidesButton.addEventListener("click",()=>{ state.guideEditing=!state.guideEditing; renderGuides(); showControls(); });
     els.startButton.addEventListener("click",startPractice); els.stopButton.addEventListener("click",()=>stopPractice()); els.reviewButton.addEventListener("click",startReview); els.returnButton.addEventListener("click",returnToPractice); els.saveClipButton.addEventListener("click",saveReviewClip); els.frameBackButton.addEventListener("click",()=>stepReview(-1)); els.frameForwardButton.addEventListener("click",()=>stepReview(1)); els.addVerticalGuideButton.addEventListener("click",()=>addGuide("vertical")); els.addHorizontalGuideButton.addEventListener("click",()=>addGuide("horizontal")); els.clearGuidesButton.addEventListener("click",clearGuides); els.mirrorButton.addEventListener("click",toggleMirror); els.cameraSwitchButton.addEventListener("click",switchCamera); els.fullscreenButton.addEventListener("click",toggleFullscreen); els.wakeButton.addEventListener("click",toggleWakeLock);
@@ -2012,7 +2077,7 @@ SOFTWARE.</pre>
     els.mirrorPanel.addEventListener("focusin",()=>showControls({schedule:false}));
     els.mirrorPanel.addEventListener("focusout",()=>scheduleControlsAutoHide());
     document.addEventListener("fullscreenchange",()=>{ updatePracticeUxButtons(); fitStage(); showControls(); });
-    window.addEventListener("resize",()=>{fitStage();showControls();});
+    window.addEventListener("resize",()=>{fitStage();updateSessionTheme();showControls();});
     if(screen.orientation?.addEventListener) screen.orientation.addEventListener("change",()=>showControls());
     document.addEventListener("visibilitychange",()=>{ if(document.hidden) void suspendSessionForBackground(); else void resumeSessionFromBackground(); });
     window.addEventListener("pagehide",event=>{ if(event.persisted){ void suspendSessionForBackground(); return; } state.exportGeneration+=1; state.exporting=false; releaseWakeLock(); if(state.phase!=="idle") stopPractice({message:false}); });
