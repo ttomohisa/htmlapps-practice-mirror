@@ -35,7 +35,7 @@ try {
       if (mobile) { check(g.footer === 'none', `${name}/${lang}: footer hidden`); check(g.adjust === '100%', `${name}/${lang}: prevent mobile automatic text enlargement`); }
       if (name === 'desktop' && lang === 'en') check(g.copyHeight <= g.lineHeight + 1, 'Desktop English intro fits one line');
       if (lang === 'ja') {
-        check(await page.locator('[data-i18n="heroTitle"]').textContent() === '動いた直後にさっきの自分を確認する', 'Exact Japanese tagline');
+        check(await page.locator('[data-i18n="heroTitle"]').textContent() === '練習用の遅延ミラー', 'Exact Japanese tagline');
         check(await page.locator('[data-i18n="brandMeta"]').textContent() === '1〜30秒の遅延表示と振り返り', 'Natural Japanese brand subtitle');
       }
       await page.locator('#helpButton').click();
