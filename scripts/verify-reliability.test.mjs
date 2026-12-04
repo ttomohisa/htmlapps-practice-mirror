@@ -186,7 +186,7 @@ test("15-second delayed portrait quality reduction rebuilds with portrait codec 
   const els={cameraVideo:{videoWidth:720,videoHeight:1280},delayCanvas:{},cameraMeta:{},codecMeta:{},engineMeta:{}};
   const ctx=execute(extract("    function processingDimensions(","    function chooseInitialQualityIndex(")+extract("    async function reduceQualityForLoad(){","    function evaluatePerformanceWindow("),{
     state,els,QUALITY_PROFILES:profiles,qualityProfile:(index=state.qualityIndex)=>profiles[index],performance:{now:()=>1234},AppToast:{show(){}},t:key=>key,
-    resetPerformanceWindow(){},updateCapabilityDiagnostics(){},cancelLiveLoops(){},disposeLiveCodecs(){},setOverlay(){},showControls(){},resetCanvas(){},
+    resetPerformanceWindow(){},updateCapabilityDiagnostics(){},updatePracticeUxButtons(){},cancelLiveLoops(){},disposeLiveCodecs(){},setOverlay(){},showControls(){},resetCanvas(){},
     chooseCodec:async(...args)=>{chosen=args;return {label:"VP8"};},configureLivePipeline(){rebuilds++;state.phase="warming";},handleRuntimeFailure(error){failed=error;}
   });
   await ctx.reduceQualityForLoad();
@@ -197,4 +197,31 @@ test("15-second delayed portrait quality reduction rebuilds with portrait codec 
   assert.equal(els.delayCanvas.width,540);assert.equal(els.delayCanvas.height,960);
   assert.equal(state.phase,"warming");assert.equal(rebuilds,1);assert.equal(state.qualityChanging,false);
   assert.equal(els.cameraMeta.textContent,"720 × 1280 · 30 fps");
+});
+
+
+test("Review zoom anchors the image and clamps movement",()=>{
+  const ctx=execute(extract("    function boundedReviewZoom(","    const zoomPointers="),{});
+  assert.deepEqual({...ctx.boundedReviewZoom(1,3,-3)},{scale:1,x:0,y:0});
+  assert.deepEqual({...ctx.boundedReviewZoom(9,9,-9)},{scale:4,x:1.5,y:-1.5});
+  const z=ctx.anchoredReviewZoom({scale:1,x:0,y:0},2,.25,-.25);
+  assert.deepEqual({...z},{scale:2,x:-.25,y:.25});
+  assert.deepEqual({...ctx.anchoredReviewZoom(z,1,.25,-.25)},{scale:1,x:0,y:0});
+});
+
+test("active delay change keeps the camera but restarts the delay buffer exactly once",()=>{
+  const track={readyState:"live"},stream={getVideoTracks:()=>[track]},state={phase:"practice",delaySeconds:15,stream,codec:{},generation:8,reliability:{}};
+  let resets=0,stops=0,clears=0,closed=0;
+  const ctx=execute(extract("    function canChangeActiveDelay(","    function beginPractice("),{
+    state,els:{delayChip:{}},$:(id)=>({close(){closed++;}}),
+    setDelaySeconds(n){state.delaySeconds=n;return true;},
+    cancelLiveLoops(){stops++;},disposeLiveCodecs(){},clearReviewState(){clears++;},resetCanvas(){},
+    configureLivePipeline(){resets++;state.phase="warming";},requestWakeLock(){},focusSafely(){},handleRuntimeFailure(e){throw e;}
+  });
+  assert.equal(ctx.changeActiveDelay(31),false);
+  assert.equal(ctx.changeActiveDelay(15),false);
+  assert.equal(ctx.changeActiveDelay(5),true);
+  assert.equal(state.stream,stream);assert.equal(state.delaySeconds,5);assert.equal(state.generation,9);
+  assert.equal(resets,1);assert.equal(stops,1);assert.equal(clears,1);assert.equal(closed,1);
+  state.phase="review";assert.equal(ctx.changeActiveDelay(10),false);
 });
