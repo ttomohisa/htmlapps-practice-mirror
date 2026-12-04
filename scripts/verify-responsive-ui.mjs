@@ -48,7 +48,7 @@ try {
       check(help.backgroundOverflow === 'hidden', `${name}/${lang}: background page scrollbar is hidden while help is open`);
       check(help.outerOverflow <= 1 && help.outerStyle === 'hidden', `${name}/${lang}: only inner help scrolls ${JSON.stringify(help)}`);
       check(help.bottom <= height + 1, `${name}/${lang}: dialog stays in viewport`);
-      await page.locator('.dialog-body').evaluate(el => { el.scrollTop=el.scrollHeight; });
+      await page.locator('#helpDialog .dialog-body').evaluate(el => { el.scrollTop=el.scrollHeight; });
       const lastVisible = await page.locator(`[data-lang-block="${lang}"] > :last-child`).evaluate(el => {
         const a=el.getBoundingClientRect(), b=el.closest('.dialog-body').getBoundingClientRect(); return a.bottom <= b.bottom + 1;
       });
