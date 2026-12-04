@@ -71,6 +71,8 @@ Python, Node.js, and a local web server are not required for the normal PowerShe
 
 **About this app** at the bottom of **How to use & notes** shows the version, MIT license and build date (UTC) on desktop and phones. Expand **Full license text** to read the complete app license offline. The desktop footer shows the version, MIT license and GitHub link and is hidden on phones.
 
+On phones, starting the camera opens a dark camera workspace. The top bar offers Stop and Fullscreen (when supported); use the on-video exit button to leave fullscreen. Stopping returns to the regular setup screen.
+
 ### Review settings
 
 Review history defaults to 10 seconds. Before starting the camera, choose a 10 / 30 / 60 / 180 second preset or enter any whole-number maximum from 10 through 180 seconds. Presets also clear an invalid draft. Language changes keep your current input and validation message; reloading restores only the last valid setting.
