@@ -162,7 +162,7 @@ try{
   await page.locator('#delayChip').click();
   await page.locator('[data-active-delay="5"]').click();
   await page.locator('#delayApplyButton').click();
-  assert.equal(await page.locator('#delayChip').innerText(),'5秒遅延');
+  assert.equal(await page.locator('#delayChip').innerText(),(await page.locator('html').getAttribute('lang'))==='ja'?'5秒遅延':'5 sec delay');
   assert.equal(await page.evaluate(()=>window.cameraRequests.length),1,'delay change must not reacquire camera');
   assert.equal(await page.evaluate(()=>window.testMirror.state.delaySeconds),5);
   await page.waitForFunction(()=>window.testMirror.state.phase==='practice',null,{timeout:12000});
