@@ -126,7 +126,8 @@ try{
     await page.waitForFunction(()=>{
       const stage=document.querySelector('#stageShell').getBoundingClientRect();
       const landscape=innerWidth>innerHeight&&innerHeight<=620;
-      const limit=Math.max(120,innerHeight-66-(landscape?24:300));
+      const portraitPhone=!landscape&&innerWidth<=760;
+      const limit=Math.max(120,innerHeight-(portraitPhone?54:66)-(landscape?24:portraitPhone?170:300));
       return stage.height<=limit+1&&stage.width<=innerWidth;
     });
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{scrollTo(0,0);document.querySelector(".session-side").scrollTop=0;resolve();}))));
@@ -134,6 +135,12 @@ try{
       if(await page.locator('html').getAttribute('lang')!==lang)await page.locator('#languageButton').click();
       const g=await page.evaluate(()=>{const a=document.querySelector('#stageShell').getBoundingClientRect(),b=document.querySelector('#reviewSeek').getBoundingClientRect();return {overflow:document.documentElement.scrollWidth>innerWidth,aspect:a.width/a.height,seekBottom:b.bottom};});
       assert.equal(g.overflow,false,`${width}/${lang}`);assert.ok(Math.abs(g.aspect-360/640)<0.02,JSON.stringify(g));assert.ok(g.seekBottom<=height+1,`${width}/${lang}: seek must remain on screen ${JSON.stringify(g)}`);
+      if(width<=760&&height>width){
+        const view=await page.evaluate(()=>{const stage=document.querySelector('#stageShell').getBoundingClientRect(),play=document.querySelector('#playPauseButton').getBoundingClientRect();return {stageHeight:stage.height,stageWidth:stage.width,playBottom:play.bottom};});
+        const desired=Math.min(height-54-170,width*640/360);
+        assert.ok(view.stageHeight>=desired-3,`${width}/${lang}: portrait image should use available height ${JSON.stringify(view)}`);
+        assert.ok(view.playBottom<=height+1,`${width}/${lang}: primary playback must remain visible ${JSON.stringify(view)}`);
+      }
       if(width<=760 || (width>height && height<=620)){
         const controls=await page.evaluate(()=>{
           const box=id=>document.getElementById(id).getBoundingClientRect().toJSON();
