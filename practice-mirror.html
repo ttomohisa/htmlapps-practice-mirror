@@ -209,11 +209,58 @@
       .review-head,body.review-active .review-head{padding-top:0}
       body.session-active .main{padding-left:env(safe-area-inset-left);padding-right:0}
     }
+
+    /* A focused camera workspace on phones; setup retains the standard site UI. */
+    .session-header-button{display:none}
+    @media(max-width:760px),(orientation:landscape) and (max-height:620px){
+      body.session-active{
+        color-scheme:dark;--bg:#101514;--surface:#1b2220;--surface-muted:#232c29;--surface-hover:#303b37;
+        --text:#f3f6f4;--muted:#b3c1ba;--line:#35423d;--line-strong:#586b62;
+        --accent:#80d7b6;--accent-hover:#a0e6cb;--accent-soft:#263e34;--focus:#9edbc5;
+        --warning-soft:#392e1c;background:var(--bg);color:var(--text)
+      }
+      html:has(body.session-active){background:#101514}
+      body.session-active .app-header{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none}
+      body.session-active .header-inner{gap:4px;padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));min-height:var(--header-height)}
+      body.session-active .brand{flex:1;min-width:0;gap:0}
+      body.session-active .brand-copy{min-width:0}
+      body.session-active .brand-mark,body.session-active .brand-meta{display:none}
+      body.session-active .brand-name{font-size:14px;font-weight:650}
+      body.session-active .header-actions{gap:0;margin-left:0;flex:none}
+      body.session-active .session-header-button{display:inline-grid;place-items:center;flex:0 0 44px;color:var(--text)}
+      body.session-active .session-header-button:disabled{opacity:.4;cursor:not-allowed}
+      body.session-active .header-icon-button,body.session-active .language-button{color:var(--muted)}
+      body.session-active #sessionStopButton{color:var(--text)}
+      body.session-active .workspace,body.session-active .main{background:transparent}
+      body.session-active .stage-shell{background:#080b0a;box-shadow:none}
+      body.session-active .stage-status{border-radius:999px;background:rgba(8,12,10,.76);padding:6px 10px}
+      body.session-active .warmup-card{background:rgba(9,15,12,.82);border-color:rgba(255,255,255,.16);border-radius:16px}
+      body.session-active .progress-bar{background:#80d7b6}
+      body.session-active .session-side{background:var(--bg)}
+      body.session-active .stage-controls{padding:10px 0;gap:12px}
+      body.session-active .delay-chip{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 12px;border-radius:999px;background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums}
+      body.session-active #reviewButton,body.session-active #beginPracticeButton,body.session-active #saveClipButton{background:#16624f;border-color:#16624f;color:#fff;border-radius:12px}
+      body.session-active #reviewButton:disabled{background:var(--surface-muted);border-color:var(--surface-muted);color:var(--muted);opacity:1}
+      body.session-active .preview-controls .secondary-button,body.session-active .tool-button{border-radius:10px;background:var(--surface);color:var(--text)}
+      body.session-active .tool-button[aria-pressed="true"],body.session-active .preview-controls .secondary-button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+      body.session-active #playPauseButton{background:#e8f4ed;border-color:#e8f4ed;color:#15251c}
+      body.session-active #loopButton[aria-pressed="true"]{color:var(--accent)}
+      body.session-active #resetRangeButton{color:var(--accent)}
+      body.session-active .notice.warning{color:#f5d59a;border-color:#b98b49}
+      body.session-active .notice.error{color:#ffd2ce;background:#402624;border-color:#a96661}
+      body.session-active .app-toast{background:#23302b;color:var(--text);border-color:var(--line-strong)}
+      body.session-active .app-toast[data-tone="warning"]{border-color:#c58a24}
+      body.session-active .mirror-panel:fullscreen{background:var(--bg)}
+      body.session-active .mirror-panel:fullscreen .session-side{background:transparent}
+    }
   </style>
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner">
+      <button id="sessionStopButton" class="icon-button header-icon-button session-header-button" type="button" data-i18n-aria="stopButton" data-i18n-title="stopButton" aria-label="終了" title="終了">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
       <div class="brand">
         <span class="brand-mark"><img id="appBrandIcon" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSI0Mi4yMzg3NyA0NC4zNzc0NCAxMDExLjU5MTggMTAwNS4xNzU3OCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxyZWN0IHg9IjQzIiB5PSI0NSIgd2lkdGg9IjEwMTAiIGhlaWdodD0iMTAwNCIgcng9IjI1MSIgZmlsbD0iIzE2NjI0ZiIvPjxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im01MDYgNTYwYzggMSAxOCAyIDI2IDMgMiA1IDEgMTAgMSAxNXYyNiA4NmMwIDE1LTMgMzkgNiA1MiA3IDEwIDE4IDEyIDI5IDEzIDE3IDMgMzMgNSA0OSA3IDc2IDEyIDE1MiAyMiAyMjcgMzMgMTkgMyAzNyA2IDU1IDggMTIgMiAyNSA0IDM0LTUgMTItMTEgMTEtMjYgMTEtNDB2LTkwLTMxNi04MmMwLTEzIDItMjgtNi00MC0xMC0xNi0yNi0xNC00My0xMi0xNSAxLTMwIDMtNDUgNS0yNSAzLTQ5IDYtNzMgOS01MyA2LTEwNiAxMi0xNTkgMTktMTYgMi0zMyA0LTUwIDYtMTEgMS0yMiAyLTI5IDEyLTYgOS02IDE4LTYgMjl2MzQgMTA4IDM0YzAgNiAxIDEyLTEgMTgtOC0yLTE4LTUtMjYtNy0yLTYtMS0xNC0xLTIxdi0zOC0xMjJjMC0yNS0yLTQ4IDIxLTY1IDExLTggMjItOSAzNS0xMSAxMS0yIDIyLTMgMzItNCA1Mi03IDEwNC0xNCAxNTUtMjAgNTAtNiAxMDAtMTMgMTUwLTE5IDktMSAxOS0zIDI4LTMgMTcgMSAzMyAxMCA0MiAyNCAxMCAxNiA5IDM1IDkgNTR2ODQgMzQ0IDc4YzAgMjYgMSA1MS0yNiA2NS0yMCAxMS00MyA0LTY1IDEtMzgtNi03Ny0xMS0xMTYtMTctNTYtOC0xMTItMTYtMTY5LTI1LTEzLTItMjctNC00MS02LTExLTItMjEtMy0zMC0xMS0xMi05LTIzLTI5LTI1LTQ1LTEtMTEgMC0yMyAwLTM0di03Ni0zOGMwLTYtMS0xNCAxLTIwem0tMTk3IDUwYy0yLTctNS0xNS04LTIzLTQtMTItNy0yNC0xMC0zNy0xLTEwLTMtMjAtNS0zMS0xLTctMS0xNS01LTIxLTMtNi0xMC0xMC0xNC0xNC0xMC0xMC0xOS0xOS0yNy0yOS0yNC0yOS00MS01OC01NC05My01LTE0LTktMjktMTMtNDMtMi04LTUtMTYtNi0yNS0xLTEwIDMtMjAgMTQtMjQgMTctNSAyNCA4IDMwIDIxIDMgNyA2IDEzIDkgMTkgMTMgMjcgMjYgNTQgNDMgODAgMTEgMTcgMjUgMzQgNDUgNDMgMTIgNSAyNiA4IDM5IDEwIDEyIDMgMjMgNiAzNCA5IDggMyAxNiA3IDI0IDExIDkgNCAyMCA5IDMwIDEzIDI5IDExIDU5IDIxIDkwIDI4IDEyIDMgMjQgNSAzNyA3IDYgMSAxNCAxIDIwIDIgNyAzIDE0IDEwIDE0IDE4IDAgMjMtMzIgMTktNDggMTktMjktMS02MC01LTg5LTEyLTEyLTMtMjMtNi0zNC05LTUtMi0xMS00LTE1LTQtMTAgMS04IDEzLTggMTkgMCAxMyAyIDI1IDcgMzcgMyA4IDcgMTYgMTIgMjQgNSA5IDEwIDE5IDE0IDI4IDE3IDM0IDM0IDY3IDUyIDEwMCAxMyAyMyAyNiA0NSAzOCA2NyA4IDE0IDE2IDI4IDIzIDQyIDQgNyA5IDE0IDEyIDIyIDMgOSAxIDIwLTcgMjctOSA3LTIyIDctMzEgMC01LTQtOC0xMS0xMi0xNi01LTgtMTEtMTUtMTYtMjMtMzEtNDUtNjQtODgtOTctMTMyLTktMTEtMTctMjItMjYtMzMtMy01LTctMTEtMTMtMTEtNCAwLTkgMy0xMyA1LTkgNS0xOCAxMC0yNyAxNi0xMSA3LTIzIDE0LTM1IDIxLTcgNS0xNiAxMC0yMCAxOS02IDExIDAgMjggMyA0MCA0IDIwIDggNDEgMTIgNjEgMiA4IDQgMTYgNSAyNCAyIDE5LTE2IDM0LTM1IDI3LTEyLTQtMTYtMTUtMTktMjYtNS0xNS0xMC0zMC0xNC00NC03LTIyLTEzLTQ0LTE5LTY1LTMtMTEtNy0yMi01LTMzIDMtMTcgMTktMzAgMzItNDEgMTgtMTYgMzctMzEgNTYtNDYgMTAtOCAyMS0xNSAzMC0yNHptMzYxLTQ0Yy00LTE1LTktMzAtMTEtNDYtMS0xMC0yLTMwLTYtMzgtMy01LTgtOS0xMS0xMy02LTYtMTItMTMtMTctMjAtMTUtMTktMjctNDEtMzYtNjQtMy05LTYtMTktOS0yOC0yLTYtNC0xMi00LTE3LTEtOCAzLTE1IDEwLTE4IDE4LTYgMjIgMTYgMjggMjggMTEgMjIgMjEgNDQgMzUgNjQgNyA5IDE2IDE5IDI3IDI1IDEzIDcgMzAgOCA0NSAxNCAxMSA1IDIyIDExIDM0IDE3IDI0IDExIDQ4IDIyIDc0IDMwIDggMiAxNyA1IDI2IDcgNCAxIDEwIDEgMTQgMyA2IDMgOSA4IDkgMTQtMSAxNi0xNyAxNS0yOCAxNC0yNy0zLTU0LTEwLTgwLTIwLTQtMi05LTQtMTQtNS04LTMtMTUtNi0xNSA1LTEgMjAgMTAgNDIgMTggNjAgMTcgMzcgMzkgNzMgNTggMTA5IDUgOSAxMSAxOSAxNiAyOCAyIDUgNiAxMCA4IDE2IDIgNyAxIDE1LTMgMjAtMiAyLTQgNC03IDUtMTcgOC0yNy0xNC0zNS0yNi0yMC0zMC00My01OS02Ni04OC01LTYtMTEtMTMtMTYtMjAtMy0zLTUtNy0xMC03LTYtMS0xOSA5LTI0IDEyLTggNS0yNSAxNC0yOSAyMi0zIDcgMCAxNCAyIDIxIDMgMTYgOSAzMiAxMCA0OCAyIDE1LTExIDI3LTI1IDIyLTYtMy05LTgtMTEtMTMtNC0xMC04LTIwLTExLTI5LTUtMTQtMTAtMjctMTMtNDAtMS02LTMtMTEtMi0xNyAxLTEwIDgtMTggMTUtMjYgMTEtMTEgMjQtMjIgMzYtMzIgNi01IDE0LTEwIDE4LTE3em0xMTktMTMwYzUgNCAyMSAxMCAyNyAxNCAyMSAxMCA0MyAxOSA2NiAyNSA2IDEgMTIgMyAxOCA0IDQgMSA5IDEgMTMgMyAxMSA2IDEyIDIxIDIgMjctNyA1LTE4IDQtMjcgNC02LTEyLTE1LTEzLTI3LTE2LTctMi0xMy00LTE5LTYtMjYtNy01My0xOC03My0zNy02LTYtMTQtMTItMTctMjAgMTctMTQgMjYtMzYgMjEtNTgtMi05LTctMTYtMTItMjIgNC01IDExLTYgMTctNyAxNS0yIDMwIDQgMzkgMTYgMTUgMjAgOSA1MC0xMCA2NC01IDQtMTEgNy0xOCA5em0xNCAxMDRjMSA1IDIgMTAgNCAxNSA0IDggOSAxNSAxNCAyMiA3IDkgMTMgMTkgMjAgMjkgMTcgMjYgMzIgNTMgNDggNzkgNSA4IDE2IDI2IDE3IDM1IDEgNy0yIDE2LTEwIDE5LTcgMy0xNSAyLTIxLTQtMy0zLTQtNy03LTEwLTYtMTAtMTMtMjAtMjAtMzAtOC0xMi0xNy0yNC0yNi0zNi03LTktMTUtMTgtMjEtMjctMTAtMTYtMTgtMzMtMjYtNDktOC0xOC0xOS0zOC0yMS01OSAxNyA2IDMzIDExIDQ5IDE2eiIvPjxjaXJjbGUgY3g9IjM3OCIgY3k9IjM3OCIgcj0iNTkiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIzOTIiIHI9IjQ2Ii8+PC9nPjwvc3ZnPgo=" alt=""></span>
         <div class="brand-copy">
@@ -222,6 +269,9 @@
         </div>
       </div>
       <div class="header-actions">
+        <button id="sessionFullscreenButton" class="icon-button header-icon-button session-header-button" type="button" aria-pressed="false" data-i18n-aria="fullscreen" data-i18n-title="fullscreen" aria-label="全画面" title="全画面">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>
+        </button>
         <button id="languageButton" class="language-button" type="button" data-i18n-aria="languageAria" data-i18n-title="languageAria" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
         <button id="helpButton" class="icon-button header-icon-button" type="button" data-i18n-aria="helpAria" data-i18n-title="helpAria" aria-label="使い方と注意事項" title="使い方と注意事項">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 9a2.35 2.35 0 1 1 3.45 2.07c-.94.53-1.25.96-1.25 1.93" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg>
@@ -544,7 +594,7 @@ SOFTWARE.</pre>
     "use strict";
 
     const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Practice Mirror","nameJa":"Practice Mirror","slug":"practice-mirror","version":"1.1.1","description":"A local delayed camera mirror for self-practice with configurable Review history, frame inspection, guides, and seekable local clip saving.","descriptionJa":"数秒遅れの映像でフォームを確認。映っていた場面を見返し、範囲を選んで繰り返し再生・保存できます。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-practice-mirror"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":2,"selfExtractWarningMb":1}}};
-    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-03T23:14:38.371Z","app":{"name":"Practice Mirror","slug":"practice-mirror","version":"1.1.1"},"dependencies":[{"id":"fix-webm-duration","package":"fix-webm-duration","version":"1.0.6","license":"MIT","homepage":"https://github.com/yusitnikov/fix-webm-duration","tarballSha256":"1b35a8f848cc0cc50aeb86e8e739197b026ac9b410c51eb3568db8ba937cc5b5","locked":true,"assets":[{"key":"main","path":"fix-webm-duration.js","mime":"text/javascript","compression":"gzip","bytes":23002,"storedBytes":4744,"sha256":"5cc08779083d4a1129f30e66af75e50a29a7b56df0034046d58902e1d6037112"}]}]};
+    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-04T00:27:05.804Z","app":{"name":"Practice Mirror","slug":"practice-mirror","version":"1.1.1"},"dependencies":[{"id":"fix-webm-duration","package":"fix-webm-duration","version":"1.0.6","license":"MIT","homepage":"https://github.com/yusitnikov/fix-webm-duration","tarballSha256":"1b35a8f848cc0cc50aeb86e8e739197b026ac9b410c51eb3568db8ba937cc5b5","locked":true,"assets":[{"key":"main","path":"fix-webm-duration.js","mime":"text/javascript","compression":"gzip","bytes":23002,"storedBytes":4744,"sha256":"5cc08779083d4a1129f30e66af75e50a29a7b56df0034046d58902e1d6037112"}]}]};
     // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
     const assetBundle = {"schemaVersion":2,"dependencies":{"fix-webm-duration":{"package":"fix-webm-duration","version":"1.0.6","assets":{"main":{"mime":"text/javascript","compression":"gzip","originalBytes":23002,"storedBytes":4744,"base64":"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"}}}}};
     const blobUrls = new Set();
@@ -822,8 +872,15 @@ SOFTWARE.</pre>
       els.previewCameraButton.disabled=els.cameraSwitchButton.disabled; els.beginPracticeButton.disabled=state.cameraSwitching||!state.stream?.getVideoTracks().some(track=>track.readyState==="live");
       const fullscreenSupported=typeof els.mirrorPanel.requestFullscreen==="function"&&typeof document.exitFullscreen==="function";
       els.fullscreenButton.disabled=!active||!fullscreenSupported||state.exporting;
+      document.getElementById("sessionFullscreenButton").disabled=els.fullscreenButton.disabled;
+      document.getElementById("sessionStopButton").disabled=state.exporting;
       const fullscreenActive=document.fullscreenElement===els.mirrorPanel;
       els.fullscreenButton.setAttribute("aria-pressed",String(fullscreenActive));
+      const sessionFullscreen=document.getElementById("sessionFullscreenButton");
+      const fullscreenKey=fullscreenActive?"exitFullscreen":"fullscreen";
+      sessionFullscreen.setAttribute("aria-pressed",String(fullscreenActive));
+      sessionFullscreen.setAttribute("aria-label",t(fullscreenKey));
+      sessionFullscreen.title=t(fullscreenKey);
       const fullscreenLabel=els.fullscreenButton.querySelector("[data-i18n]");
       if(fullscreenLabel) fullscreenLabel.textContent=t(fullscreenActive?"exitFullscreen":"fullscreen");
       const wakeSupported="wakeLock" in navigator;
@@ -1240,6 +1297,8 @@ SOFTWARE.</pre>
       els.outputFilename.disabled=reviewInteractionDisabled;
       els.returnButton.disabled=state.exporting;
       els.stopButton.disabled=state.exporting;
+      document.getElementById("sessionStopButton").disabled=state.exporting;
+      document.getElementById("sessionFullscreenButton").disabled=state.exporting||typeof els.mirrorPanel.requestFullscreen!=="function"||typeof document.exitFullscreen!=="function";
       els.reviewSeek.disabled=reviewInteractionDisabled;
       document.querySelectorAll(".rate-button").forEach(button=>button.disabled=reviewInteractionDisabled);
       if(format){
@@ -1504,6 +1563,10 @@ SOFTWARE.</pre>
     function setWarmupOverlay(){ setOverlay(t("warmupTitle"),t("warmupCopy"),{progress:true}); els.progressBar.style.width="0%"; els.warmupCount.textContent=`0.0 / ${state.delaySeconds.toFixed(1)} s`; }
 
     function historyReady(){ return Boolean(buildReviewSnapshot()); }
+    function updateSessionTheme(){
+      const compact=window.matchMedia("(max-width:760px),(orientation:landscape) and (max-height:620px)").matches;
+      document.querySelector('meta[name="theme-color"]').content=compact&&document.body.classList.contains("session-active")?"#101514":"#f5f5f2";
+    }
     function updatePhaseUI(){
       if(state.phase==="preview"){ els.stageStatus.dataset.state="preview"; els.stageStatusText.textContent=t("previewStatus"); }
       else if(state.phase==="warming"){ els.stageStatus.dataset.state="warming"; els.stageStatusText.textContent=t("warmingStatus"); }
@@ -1517,7 +1580,7 @@ SOFTWARE.</pre>
       els.reviewButton.hidden=reviewActive;
       els.reviewControls.hidden=state.phase!=="review";
       document.body.classList.toggle("review-active",reviewActive);
-      document.body.classList.toggle("session-active",state.phase!=="idle"&&state.phase!=="requesting");
+      document.body.classList.toggle("session-active",state.phase!=="idle"&&state.phase!=="requesting"); updateSessionTheme();
       els.mirrorPanel.dataset.phase=state.phase;
       els.previewControls.hidden=state.phase!=="preview";
       els.stageControls.hidden=state.phase==="preview"||reviewActive;
@@ -1993,6 +2056,8 @@ SOFTWARE.</pre>
     els.beginPracticeButton.addEventListener("click",beginPractice);
     els.previewCameraButton.addEventListener("click",switchCamera);
     $("previewStopButton").addEventListener("click",stopPractice);
+    $("sessionStopButton").addEventListener("click",()=>stopPractice());
+    $("sessionFullscreenButton").addEventListener("click",toggleFullscreen);
     els.previewMirrorButton.addEventListener("click",toggleMirror);
     els.editGuidesButton.addEventListener("click",()=>{ state.guideEditing=!state.guideEditing; renderGuides(); showControls(); });
     els.startButton.addEventListener("click",startPractice); els.stopButton.addEventListener("click",()=>stopPractice()); els.reviewButton.addEventListener("click",startReview); els.returnButton.addEventListener("click",returnToPractice); els.saveClipButton.addEventListener("click",saveReviewClip); els.frameBackButton.addEventListener("click",()=>stepReview(-1)); els.frameForwardButton.addEventListener("click",()=>stepReview(1)); els.addVerticalGuideButton.addEventListener("click",()=>addGuide("vertical")); els.addHorizontalGuideButton.addEventListener("click",()=>addGuide("horizontal")); els.clearGuidesButton.addEventListener("click",clearGuides); els.mirrorButton.addEventListener("click",toggleMirror); els.cameraSwitchButton.addEventListener("click",switchCamera); els.fullscreenButton.addEventListener("click",toggleFullscreen); els.wakeButton.addEventListener("click",toggleWakeLock);
@@ -2012,7 +2077,7 @@ SOFTWARE.</pre>
     els.mirrorPanel.addEventListener("focusin",()=>showControls({schedule:false}));
     els.mirrorPanel.addEventListener("focusout",()=>scheduleControlsAutoHide());
     document.addEventListener("fullscreenchange",()=>{ updatePracticeUxButtons(); fitStage(); showControls(); });
-    window.addEventListener("resize",()=>{fitStage();showControls();});
+    window.addEventListener("resize",()=>{fitStage();updateSessionTheme();showControls();});
     if(screen.orientation?.addEventListener) screen.orientation.addEventListener("change",()=>showControls());
     document.addEventListener("visibilitychange",()=>{ if(document.hidden) void suspendSessionForBackground(); else void resumeSessionFromBackground(); });
     window.addEventListener("pagehide",event=>{ if(event.persisted){ void suspendSessionForBackground(); return; } state.exportGeneration+=1; state.exporting=false; releaseWakeLock(); if(state.phase!=="idle") stopPractice({message:false}); });
