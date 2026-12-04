@@ -60,6 +60,11 @@ async function validateReview(viewport,mobile,name){
   const page=await context.newPage(); await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:"networkidle"}); await forceReview(page);
   const stage=await page.locator("#stageShell").boundingBox();
   const seek=await page.locator("#reviewSeek").boundingBox();
+  if(mobile&&viewport.height>viewport.width){
+    const play=await page.locator("#playPauseButton").boundingBox();
+    if(!play||play.y+play.height>viewport.height+1) throw new Error(`${name}: primary playback not visible`);
+  }
+
   if(!stage||!seek) throw new Error(`${name}: review elements missing`);
   if(seek.y+seek.height>viewport.height+1) throw new Error(`${name}: seek bar below viewport: ${JSON.stringify({stage,seek,viewport})}`);
   const center=Math.abs((stage.x+stage.width/2)-viewport.width/2);
