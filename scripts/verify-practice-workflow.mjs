@@ -40,6 +40,13 @@ try{
     assert.ok(layout.buttons.every(b=>b.width>=44&&b.height>=44&&b.x>=0&&b.right<=width+1),JSON.stringify(layout));
   }
 
+  if(await page.evaluate(()=>document.fullscreenEnabled)){
+    await page.locator('#sessionFullscreenButton').click();
+    await page.waitForFunction(()=>document.fullscreenElement===document.querySelector('#mirrorPanel'));
+    assert.equal(await page.locator('#sessionExitFullscreenButton').isVisible(),true);
+    await page.locator('#sessionExitFullscreenButton').click();
+    await page.waitForFunction(()=>!document.fullscreenElement);
+  }
   assert.equal(await page.evaluate(()=>window.cameraRequests[0].video.facingMode.ideal),'user');
   await page.locator('#beginPracticeButton').click();
   await page.waitForFunction(()=>window.testMirror.state.phase==='practice');
