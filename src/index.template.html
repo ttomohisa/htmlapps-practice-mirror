@@ -1550,6 +1550,7 @@ SOFTWARE.</pre>
     // accumulate pixel offsets. Bounds prevent panning beyond the image edges.
     function boundedReviewZoom(scale,x,y){
       const z=Math.max(1,Math.min(4,Number(scale)||1)),limit=(z-1)/2;
+      if(z===1) return {scale:1,x:0,y:0};
       return {scale:z,x:Math.max(-limit,Math.min(limit,Number(x)||0)),y:Math.max(-limit,Math.min(limit,Number(y)||0))};
     }
     function anchoredReviewZoom(previous,scale,fromX,fromY,toX=fromX,toY=fromY){
