@@ -290,6 +290,22 @@
       body.session-active .delay-dialog-actions .primary-button{background:#16624f;border-color:#16624f;color:#fff}
       body.session-active #activeDelayError{color:#ffb4ab}
     }
+
+    /* Portrait Review: prioritize the uncropped image over secondary controls. */
+    @media(max-width:760px) and (orientation:portrait){
+      body.review-active{--header-height:54px}
+      body.review-active .header-inner{padding-block:2px}
+      body.review-active .review-controls{padding:0;margin:0}
+      body.review-active .review-head{padding:2px 0 0;min-height:44px}
+      body.review-active .review-head-actions{flex-wrap:nowrap;gap:6px}
+      body.review-active .review-zoom-controls{border-color:transparent;border-radius:8px}
+      body.review-active .zoom-button,body.review-active .zoom-reset{background:transparent}
+      body.review-active .review-seek{min-height:32px}
+      body.review-active .review-transport{margin:2px 0 0;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);row-gap:2px}
+      body.review-active #playPauseButton{width:48px;height:48px;min-height:48px}
+      body.review-active .rate-group{padding-inline:0}
+      body.review-active .session-side{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+    }
   </style>
 </head>
 <body>
@@ -860,8 +876,12 @@ SOFTWARE.</pre>
       const ratio=(state.width||16)/(state.height||9);
       const landscape=window.innerWidth>window.innerHeight&&window.innerHeight<=620;
       const review=state.phase==="review"||state.phase==="reviewPreparing";
-      const header=document.fullscreenElement?0:66;
-      const maxHeight=Math.max(120,window.innerHeight-header-(landscape?24:review?300:state.phase==="preview"?210:document.fullscreenElement?240:90));
+      const phoneReview=review&&!landscape&&window.innerWidth<=760;
+      // On a portrait phone, reserve only the essential transport controls.
+      // Playback speed, range, save and settings remain available by scrolling.
+      const header=document.fullscreenElement?0:phoneReview?54:66;
+      const controls=landscape?24:phoneReview?170:review?300:state.phase==="preview"?210:document.fullscreenElement?240:90;
+      const maxHeight=Math.max(120,window.innerHeight-header-controls);
       const width=els.mirrorPanel.clientWidth||window.innerWidth-24;
       const maxWidth=landscape?Math.max(100,width-300):width;
       const height=Math.min(maxHeight,maxWidth/ratio);
