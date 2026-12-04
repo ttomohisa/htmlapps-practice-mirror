@@ -73,6 +73,12 @@ Python, Node.js, and a local web server are not required for the normal PowerShe
 
 On phones, starting the camera opens a dark camera workspace. The top bar offers Stop and Fullscreen (when supported); use the on-video exit button to leave fullscreen. Stopping returns to the regular setup screen.
 
+### Zoom and change delay
+
+During Review, pinch or use the zoom buttons (1–4×), then drag the magnified view. Select the magnification indicator to reset. Editing guides also resets zoom. Exported clips retain the original framing.
+
+During practice, select the delay indicator to change the delay from 1–30 seconds. The camera remains active, but the delay buffer and Review history are rebuilt. The chosen delay is remembered.
+
 ### Review settings
 
 Review history defaults to 10 seconds. Before starting the camera, choose a 10 / 30 / 60 / 180 second preset or enter any whole-number maximum from 10 through 180 seconds. Presets also clear an invalid draft. Language changes keep your current input and validation message; reloading restores only the last valid setting.
