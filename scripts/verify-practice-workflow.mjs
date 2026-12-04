@@ -29,6 +29,17 @@ try{
   await page.locator('[data-delay="3"]').click();await page.locator('#startButton').click();
   await page.waitForFunction(()=>window.testMirror.state.phase==='preview',null,{timeout:5000});
   assert.equal(await page.evaluate(()=>window.testMirror.state.encoder),null,'positioning must not start delayed encoding');
+  assert.equal(await page.locator('#sessionStopButton').isVisible(),true,'direct stop is available in phone preview');
+  assert.equal(await page.locator('#sessionFullscreenButton').isVisible(),true,'direct fullscreen is available in phone preview');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#101514');
+  assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 21, 20)');
+  for(const width of [320,390]){
+    await page.setViewportSize({width,height:844});
+    const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,buttons:['sessionStopButton','sessionFullscreenButton','languageButton','helpButton'].map(id=>document.getElementById(id).getBoundingClientRect().toJSON())}));
+    assert.ok(layout.scroll<=layout.width,JSON.stringify(layout));
+    assert.ok(layout.buttons.every(b=>b.width>=44&&b.height>=44&&b.x>=0&&b.right<=width+1),JSON.stringify(layout));
+  }
+
   assert.equal(await page.evaluate(()=>window.cameraRequests[0].video.facingMode.ideal),'user');
   await page.locator('#beginPracticeButton').click();
   await page.waitForFunction(()=>window.testMirror.state.phase==='practice');
@@ -150,7 +161,11 @@ try{
   assert.equal(portrait.canvasWidth,540);assert.equal(portrait.canvasHeight,960);
   assert.equal(portrait.videoWidth,720);assert.equal(portrait.videoHeight,1280);
   assert.ok(Math.abs(portrait.aspect-9/16)<0.02,JSON.stringify(portrait));
-  await page.evaluate(()=>window.testMirror.stopPractice());
+  await page.locator('#sessionStopButton').click();
+  await page.waitForFunction(()=>window.testMirror.state.phase==='idle');
+  assert.equal(await page.locator('#sessionStopButton').isVisible(),false);
+  assert.equal(await page.locator('#sessionFullscreenButton').isVisible(),false);
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#f5f5f2');
   console.log('PASS 15s portrait delay survives quality reduction with mismatched track settings');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   console.log('PASS preview → practice → displayed-frame review → loop → 2s seekable export → resume/stop; 14 responsive states; no runtime requests/errors');
