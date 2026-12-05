@@ -488,7 +488,7 @@
         </div>
         <div id="practiceTools" class="practice-tools">
           <button id="toolsToggleButton" class="secondary-button tools-toggle-button" type="button" aria-expanded="false" aria-controls="stageToolRow">
-            <span data-i18n="toolsButton">操作</span>
+            <span data-i18n="toolsButton">設定</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div id="stageToolRow" class="stage-tool-row" role="toolbar" data-i18n-aria="viewToolsAria" aria-label="表示とガイド">
@@ -646,7 +646,7 @@
     <!-- APP:END -->
   </main>
 
-  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.1.1</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-practice-mirror" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.2.0</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-practice-mirror" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
   <div id="appLiveRegion" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true" data-tone="default">
     <span class="app-toast-message" id="appToastMessage"></span>
@@ -1007,6 +1007,7 @@ SOFTWARE.</pre>
       const active=["preview","warming","practice","reviewPreparing","review"].includes(state.phase);
       els.cameraSwitchButton.disabled=!["preview","warming","practice"].includes(state.phase)||state.exporting||state.cameraSwitching||state.reliability.recovering||state.qualityChanging||state.cameraDeviceCount<2;
       els.delayChip.disabled=!canChangeActiveDelay();
+      els.reviewButton.disabled=!canStartReview()||!state.reviewReady;
       els.previewCameraButton.disabled=els.cameraSwitchButton.disabled; els.beginPracticeButton.disabled=state.cameraSwitching||!state.stream?.getVideoTracks().some(track=>track.readyState==="live");
       const fullscreenSupported=typeof els.mirrorPanel.requestFullscreen==="function"&&typeof document.exitFullscreen==="function";
       els.fullscreenButton.disabled=!active||!fullscreenSupported||state.exporting;
@@ -1100,7 +1101,7 @@ SOFTWARE.</pre>
       return {audio:false,video:{deviceId:{exact:deviceId},width:{ideal:profile.width},height:{ideal:profile.height},frameRate:{ideal:profile.fps,max:profile.fps}}};
     }
     async function switchCamera(){
-      if(!["preview","warming","practice"].includes(state.phase)||state.exporting||state.cameraSwitching) return;
+      if(!["preview","warming","practice"].includes(state.phase)||state.exporting||state.cameraSwitching||state.qualityChanging||state.reliability.recovering||state.reliability.suspended) return;
       const preview=state.phase==="preview";
       const previous=state.facingMode; const next=previous==="environment"?"user":"environment"; const switchToken=++state.cameraSwitchToken;
       const oldSettings=state.stream?.getVideoTracks?.()[0]?.getSettings?.()||{};
@@ -1274,7 +1275,7 @@ SOFTWARE.</pre>
         handleRuntimeFailure(error);
         return;
       }finally{
-        rel.recovering=false; updateReliabilityDiagnostics();
+        rel.recovering=false; updateReliabilityDiagnostics(); updatePracticeUxButtons();
       }
     }
 
@@ -1289,10 +1290,12 @@ SOFTWARE.</pre>
       if(state.decoder) state.performance.decoderPeak=Math.max(state.performance.decoderPeak,Number(state.decoder.decodeQueueSize)||0);
     }
     async function reduceQualityForLoad(){
-      if(state.qualityChanging||state.phase!=="practice"||state.qualityIndex>=QUALITY_PROFILES.length-1) return;
+      if(state.qualityChanging||state.cameraSwitching||state.reliability.recovering||state.reliability.suspended||state.phase!=="practice"||state.qualityIndex>=QUALITY_PROFILES.length-1) return;
       const nextIndex=state.qualityIndex+1;
       const next=qualityProfile(nextIndex);
       state.qualityChanging=true;
+      updatePracticeUxButtons();
+      let adaptationGeneration=state.generation;
       state.qualityIndex=nextIndex;
       state.performance.lastChangeAt=performance.now();
       state.performance.overloadWindows=0;
@@ -1313,7 +1316,7 @@ SOFTWARE.</pre>
           return;
         }
 
-        state.generation+=1; const adaptationGeneration=state.generation; cancelLiveLoops(); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false;
+        state.generation+=1; adaptationGeneration=state.generation; cancelLiveLoops(); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false;
         setOverlay(t("performanceResolutionReset"),"",{progress:false}); showControls({schedule:false});
 
         // Do not renegotiate a live phone camera: that can rotate the source
@@ -1323,8 +1326,9 @@ SOFTWARE.</pre>
         const cameraFps=Number(settings.frameRate)||actualCameraFps;
         state.captureTargetFps=Math.max(8,Math.min(next.fps,cameraFps));
         state.frameIntervalUs=Math.round(1e6/state.captureTargetFps);
-        state.codec=await chooseCodec(state.width,state.height,state.captureTargetFps);
+        const codec=await chooseCodec(state.width,state.height,state.captureTargetFps);
         if(adaptationGeneration!==state.generation||state.phase!=="practice"||state.reliability.suspended) return;
+        state.codec=codec;
         if(!state.codec) throw Object.assign(new Error("No supported encoder/decoder configuration"),{practiceCode:"codec"});
 
         els.delayCanvas.width=state.width; els.delayCanvas.height=state.height; resetCanvas(); configureLivePipeline();
@@ -1333,7 +1337,7 @@ SOFTWARE.</pre>
         els.engineMeta.textContent=`${state.codec.label} · ${t("localOnly")}`;
         AppToast.show({message:t("performanceAdjusted"),tone:"warning"});
       }catch(error){
-        handleRuntimeFailure(error);
+        if(adaptationGeneration===state.generation&&!state.reliability.suspended&&state.phase!=="idle") handleRuntimeFailure(error);
       }finally{
         state.qualityChanging=false;
         updateCapabilityDiagnostics(); updatePracticeUxButtons();
@@ -1769,6 +1773,7 @@ SOFTWARE.</pre>
     function setWarmupOverlay(){ setOverlay(t("warmupTitle"),t("warmupCopy"),{progress:true}); els.progressBar.style.width="0%"; els.warmupCount.textContent=`0.0 / ${state.delaySeconds.toFixed(1)} s`; }
 
     function historyReady(){ return Boolean(buildReviewSnapshot()); }
+    function canStartReview(){ return state.phase==="practice"&&!state.stopping&&!state.qualityChanging&&!state.cameraSwitching&&!state.reliability.recovering&&!state.reliability.suspended; }
     function updateSessionTheme(){
       const compact=window.matchMedia("(max-width:760px),(orientation:landscape) and (max-height:620px)").matches;
       document.querySelector('meta[name="theme-color"]').content=compact&&document.body.classList.contains("session-active")?"#101514":"#f5f5f2";
@@ -1781,7 +1786,7 @@ SOFTWARE.</pre>
       else if(state.phase==="review"){ els.stageStatus.dataset.state="review"; els.stageStatusText.textContent=t("reviewStatus"); }
       else if(state.phase==="suspended"){ els.stageStatus.dataset.state="warming"; els.stageStatusText.textContent=t("suspendedStatus"); }
       else if(state.phase==="error"){ els.stageStatus.dataset.state="error"; els.stageStatusText.textContent=t("errorStatus"); }
-      els.reviewButton.disabled=state.phase!=="practice"||!state.reviewReady; els.reviewButton.title=state.reviewReady?"":t("reviewNotReadyCopy");
+      els.reviewButton.disabled=!canStartReview()||!state.reviewReady; els.reviewButton.title=state.reviewReady?"":t("reviewNotReadyCopy");
       const reviewActive=state.phase==="review"||state.phase==="reviewPreparing";
       if(!reviewActive&&state.phase!=="suspended") resetReviewZoom(); else applyReviewZoom();
       if(!["warming","practice"].includes(state.phase)&&$("delayDialog").open) $("delayDialog").close();
@@ -2227,7 +2232,7 @@ SOFTWARE.</pre>
     }
 
     async function startReview(){
-      if(state.phase!=="practice") return;
+      if(!canStartReview()) return;
       const focusFromReview=document.activeElement===els.reviewButton;
       if(!historyReady()){ showNotice(els.runtimeNotice,"warning",t("reviewNotReadyTitle"),t("reviewNotReadyCopy")); return; }
       const liveGeneration=state.generation; const anchorUs=state.latestRenderedTimestamp;
@@ -2237,8 +2242,8 @@ SOFTWARE.</pre>
         if(state.reliability.suspended||liveGeneration!==state.generation) return;
         const snapshot=buildReviewSnapshot(anchorUs); if(!snapshot) throw new Error("Review snapshot is not decodable");
         disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false; state.review.packets=snapshot.packets; state.review.visibleStartUs=snapshot.visibleStartUs; state.review.endUs=snapshot.endUs; state.review.durationUs=snapshot.durationUs; state.review.rangeStartUs=0; state.review.rangeEndUs=snapshot.durationUs; state.review.loop=false; state.review.positionUs=snapshot.durationUs; state.review.rate=1; state.review.packetIndex=0; state.review.playbackFloorUs=null; state.review.recoveryAttempts=0; state.review.recovering=false; state.review.degraded=false; state.review.lastDecoderError=null;
-        updateReviewUI(); await seekReview(snapshot.durationUs); if(state.reliability.suspended) return; state.phase="review"; state.reliability.reviewCycles+=1; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); updateReliabilityDiagnostics(); announce(t("reviewOpened")); if(snapshot.durationUs<reviewTargetDurationUs()-state.frameIntervalUs) showNotice(els.runtimeNotice,"",t("shortHistory").replace("{seconds}",(snapshot.durationUs/1e6).toFixed(1)),""); if(focusFromReview) focusSafely(els.playPauseButton);
-      }catch(error){ if(state.reliability.suspended) return; console.error("Practice Mirror review error",error); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false; state.review.degraded=true; state.phase="review"; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); showNotice(els.runtimeNotice,"error",t("reviewFailedTitle"),t("reviewFailedCopy")); if(focusFromReview) focusSafely(els.returnButton); }
+        updateReviewUI(); await seekReview(snapshot.durationUs); if(state.reliability.suspended||liveGeneration!==state.generation||state.phase!=="reviewPreparing") return; state.phase="review"; state.reliability.reviewCycles+=1; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); updateReliabilityDiagnostics(); announce(t("reviewOpened")); if(snapshot.durationUs<reviewTargetDurationUs()-state.frameIntervalUs) showNotice(els.runtimeNotice,"",t("shortHistory").replace("{seconds}",(snapshot.durationUs/1e6).toFixed(1)),""); if(focusFromReview) focusSafely(els.playPauseButton);
+      }catch(error){ if(state.reliability.suspended||liveGeneration!==state.generation||state.phase!=="reviewPreparing") return; console.error("Practice Mirror review error",error); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false; state.review.degraded=true; state.phase="review"; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); showNotice(els.runtimeNotice,"error",t("reviewFailedTitle"),t("reviewFailedCopy")); if(focusFromReview) focusSafely(els.returnButton); }
     }
 
     async function returnToPractice(){
