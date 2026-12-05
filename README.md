@@ -75,7 +75,7 @@ On phones, starting the camera opens a dark camera workspace. The top bar offers
 
 ### Zoom and change delay
 
-During Review, pinch or use the zoom buttons (1–4×), then drag the magnified view. Select the magnification indicator to reset. Editing guides also resets zoom. Exported clips retain the original framing.
+On portrait phones, select **Speed / Save** beside playback to reach speed, loop, range and export controls. During Review, pinch or use the zoom buttons (1–4×), then drag the magnified view. Select the magnification indicator to reset. Editing guides also resets zoom. Exported clips retain the original framing.
 
 During practice, select the delay indicator to change the delay from 1–30 seconds. The camera remains active, but the delay buffer and Review history are rebuilt. The chosen delay is remembered.
 
