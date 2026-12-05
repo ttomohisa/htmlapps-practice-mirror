@@ -34,21 +34,21 @@ try {
     assert.equal(await page.locator("footer").isVisible(), viewport.width > 760);
     await page.locator('[data-delay="5"]').click();
     const lang=await page.locator('html').getAttribute('lang');
-    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5秒後':'5s later');
+    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5秒':'5 sec');
     assert.equal(await page.locator('#delayHint').textContent(),lang==='ja'?'5秒前の映像が表示されます。':'Shows the video from 5 seconds ago.');
     assert.equal(await page.locator('#startButton svg').count(),1);
     async function checkSetupGeometry(){
       const g=await page.evaluate(()=>{
         const rect=id=>document.getElementById(id).getBoundingClientRect().toJSON();
-        return {hint:rect("delayHint"),custom:rect("customDelayTrigger"),start:rect("startButton"),width:innerWidth,scrollWidth:document.documentElement.scrollWidth};
+        return {past:rect("delayDiagramMotion"),now:rect("delayDiagramScreen"),duration:rect("delayDiagramAfter"),custom:rect("customDelayTrigger"),start:rect("startButton"),width:innerWidth,scrollWidth:document.documentElement.scrollWidth};
       });
-      assert.ok(g.hint.right<=g.custom.left+1,JSON.stringify(g));
+      assert.ok(g.past.right<=g.duration.left+1&&g.duration.right<=g.now.left+1,JSON.stringify(g));
       assert.ok(g.custom.height>=44&&g.start.height>=44,JSON.stringify(g));
       assert.ok(g.scrollWidth<=g.width,JSON.stringify(g));
     }
     await checkSetupGeometry();
     await page.locator('#languageButton').click();
-    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5s later':'5秒後');
+    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5 sec':'5秒');
     await checkSetupGeometry();
     await page.locator('#languageButton').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
