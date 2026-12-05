@@ -323,7 +323,8 @@
     .diagram-transfer{display:flex;flex-direction:column;align-items:center;gap:2px;align-self:center;padding-bottom:15px;text-align:center;min-width:0}
     .diagram-transfer span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
     .diagram-transfer svg{width:100%;max-width:54px;height:12px;opacity:.65}
-    .delay-hint{margin:0;text-align:left;color:var(--muted);font-size:12px;line-height:1.5}
+    .delay-hint{grid-column:1/4;margin:0;align-self:center;text-align:left;color:var(--muted);font-size:12px;line-height:1.5;min-width:0}
+    .delay-options>#customDelayTrigger{grid-column:4;justify-self:end;min-width:0;width:auto;white-space:nowrap}
     .review-setting-copy{display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0}
     .review-setting-copy small{font-size:11px;font-weight:400;color:var(--muted);line-height:1.4}
     #reviewSettingsSummary{white-space:nowrap;flex:none}
@@ -336,10 +337,10 @@
       .delay-options{gap:4px;grid-template-columns:repeat(4,minmax(0,1fr));border:0}
       .delay-options .delay-option:not(#customDelayTrigger){border:1px solid transparent;border-radius:8px;background:var(--surface-muted);font-size:15px}
       .delay-options .delay-option[aria-pressed="true"]:not(#customDelayTrigger){background:var(--accent-soft);border-color:#82b5a3;color:var(--accent)}
-      .delay-options>#customDelayTrigger{grid-column:1/-1;justify-self:end;padding:4px 0;min-height:44px;display:flex;align-items:center;gap:7px}
+      .delay-options>#customDelayTrigger{grid-column:4;justify-self:end;padding:4px 0;min-height:44px;display:flex;align-items:center;gap:5px}
       #customDelayTrigger::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-right:3px}
       #customDelayTrigger[aria-pressed="true"]::after{transform:rotate(45deg)}
-      .delay-hint{margin-top:-34px;margin-right:88px;min-height:34px;display:flex;align-items:center;font-size:11px;line-height:1.35;pointer-events:none}
+      .delay-hint{min-height:44px;display:flex;align-items:center;font-size:11px;line-height:1.35}
       .delay-custom{margin-top:10px}
       .delay-fieldset{margin-bottom:12px}
       .start-settings{border-top:1px solid var(--line);margin-bottom:18px}
@@ -347,7 +348,7 @@
       .review-setting-copy small{font-size:11px}
       .privacy-note{margin-top:12px}
     }
-    @media(max-width:360px){.delay-diagram{gap:4px}.diagram-endpoint span{font-size:11px}.delay-hint{margin-right:76px}}
+    @media(max-width:360px){.delay-diagram{gap:4px}.diagram-endpoint span{font-size:11px}.delay-options>#customDelayTrigger{gap:3px;font-size:11px}}
   </style>
 </head>
 <body>
@@ -421,9 +422,9 @@
               <button class="delay-option" type="button" data-delay="5" aria-pressed="false"><span data-i18n="delay5">5秒</span></button>
               <button class="delay-option" type="button" data-delay="10" aria-pressed="true"><span data-i18n="delay10">10秒</span></button>
               <button class="delay-option" type="button" data-delay="15" aria-pressed="false"><span data-i18n="delay15">15秒</span></button>
+              <p id="delayHint" class="delay-hint">10秒前の映像が表示されます。</p>
               <button id="customDelayTrigger" class="delay-option" type="button" aria-pressed="false"><span data-i18n="delayCustom">自由設定</span></button>
             </div>
-            <p id="delayHint" class="delay-hint">10秒前の映像が表示されます。</p>
             <div id="customDelayWrap" class="delay-custom" hidden>
               <input id="customDelayInput" class="delay-custom-input" type="number" min="1" max="30" step="1" value="10" inputmode="numeric" data-i18n-aria="delayCustomAria" aria-label="遅延秒数" aria-describedby="customDelayRange customDelayError" aria-invalid="false">
               <span class="delay-custom-unit" data-i18n="secondsUnit">秒</span>
