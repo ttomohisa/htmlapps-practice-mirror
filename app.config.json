@@ -3,9 +3,9 @@
   "name": "Practice Mirror",
   "nameJa": "Practice Mirror",
   "slug": "practice-mirror",
-  "version": "1.1.1",
-  "description": "A local delayed camera mirror for self-practice with configurable Review history, frame inspection, guides, and seekable local clip saving.",
-  "descriptionJa": "数秒遅れの映像でフォームを確認。映っていた場面を見返し、範囲を選んで繰り返し再生・保存できます。",
+  "version": "1.2.0",
+  "description": "A local delayed camera mirror for self-practice with adjustable live delay, zoomable Review, guides, and seekable local clip saving.",
+  "descriptionJa": "カメラ映像を遅らせてフォームを確認。練習中の遅延変更、拡大表示、区間の繰り返し再生・保存ができます。",
   "defaultLanguage": "auto",
   "repository": {
     "owner": "ttomohisa",
