@@ -225,3 +225,29 @@ test("active delay change keeps the camera but restarts the delay buffer exactly
   assert.equal(resets,1);assert.equal(stops,1);assert.equal(clears,1);assert.equal(closed,1);
   state.phase="review";assert.equal(ctx.changeActiveDelay(10),false);
 });
+
+
+test("Review entry is blocked during overlapping live transitions",()=>{
+  const state={phase:"practice",reliability:{}};
+  const ctx=execute(extract("    function canStartReview(","    function updateSessionTheme("),{state});
+  assert.equal(ctx.canStartReview(),true);
+  for(const key of ["stopping","qualityChanging","cameraSwitching"]){
+    state[key]=true; assert.equal(ctx.canStartReview(),false); state[key]=false;
+  }
+  for(const key of ["recovering","suspended"]){
+    state.reliability[key]=true; assert.equal(ctx.canStartReview(),false); state.reliability[key]=false;
+  }
+  state.phase="warming";assert.equal(ctx.canStartReview(),false);
+});
+
+test("obsolete Review preparation cannot re-enter Review after Stop",async()=>{
+  const state={phase:"practice",generation:5,reliability:{},latestRenderedTimestamp:10,review:{},historyPackets:[1]};
+  let finishSeek,entered=0;
+  const ctx=execute(extract("    async function startReview(){","    async function returnToPractice(){"),{
+    state,els:{reviewButton:{},stageOverlay:{},runtimeNotice:{}},document:{activeElement:null},
+    canStartReview:()=>true,historyReady:()=>true,renderGuides(){},resetReviewZoom(){},hideNotice(){},updatePhaseUI(){if(state.phase==="review")entered++;},setOverlay(){},stopReliabilityWatchdog(){},cancelLiveLoops(){},t:key=>key,
+    buildReviewSnapshot:()=>({packets:[1],visibleStartUs:0,endUs:10,durationUs:10}),disposeLiveCodecs(){},updateReviewUI(){},seekReview:()=>new Promise(resolve=>finishSeek=resolve)
+  });
+  const pending=ctx.startReview(); state.generation++; state.phase="idle";finishSeek();await pending;
+  assert.equal(state.phase,"idle");assert.equal(entered,0);
+});
