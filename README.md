@@ -20,15 +20,15 @@ Mobile screenshot: [assets/screenshot-mobile-en.png](assets/screenshot-mobile-en
 
 ## Features
 
-- **Delayed practice mirror** — Choose 3 / 5 / 10 / 15 seconds, or enter a custom delay from 1–30 seconds.
+- **Delayed practice mirror** — Choose 3 / 5 / 10 / 15 seconds, or enter a custom delay from 1–30 seconds. Change the delay during practice without stopping the camera; the history is rebuilt.
 - **Configurable Review history** — Defaults to 10 seconds, with 10 / 30 / 60 / 180 second presets and custom 10–180 second values. Review becomes available when displayed history is available and keeps growing up to the configured maximum.
 - **Position before practicing** — Check a live camera preview before starting the delayed view.
 - **Select a range** — Set the start/end, loop the selection or save only that range at original speed.
-- **Detailed frame review** — Play at 0.25x / 0.5x / 1x / 2x, seek through the clip, or step one frame backward/forward.
+- **Detailed frame review** — Play at 0.25x / 0.5x / 1x / 2x, seek through the clip, or step one frame backward/forward. Zoom up to 4× and pan without changing saved clips.
 - **Guides for alignment** — Add vertical/horizontal guides, drag them on the video, or adjust them with the keyboard.
 - **Mirror and camera controls** — Flip the displayed image, switch front/rear cameras when multiple inputs are available, enter fullscreen, and optionally keep the screen awake.
 - **Save only the clip you need** — Export the frozen Review as a seekable WebM. Duration metadata is repaired locally before download so normal players can seek.
-- **Mobile-first Practice UI** — Touch targets, safe areas, controls kept close to the video, hidden smartphone footer, stable bilingual title sizing, an always-visible Review action, and auto-hiding auxiliary controls. Tap the video to reveal auxiliary controls; the tools panel starts collapsed on smartphones.
+- **Mobile-first Practice UI** — Dark camera workspace, larger portrait Review video, Speed / Save shortcut, touch targets, safe areas, controls kept close to the video, hidden smartphone footer, stable bilingual title sizing, an always-visible Review action, and auto-hiding auxiliary controls. Tap the video to reveal auxiliary controls; the tools panel starts collapsed on smartphones.
 - **Adaptive and bounded processing** — Sustained load can reduce processing FPS/resolution; compressed queues are bounded and recoverable live failures use limited automatic recovery.
 - **Japanese / English UI** — Both languages are included in the same standalone HTML.
 - **Local processing** — Camera frames, Review media, guides, performance counters, and reliability state stay in the browser.
@@ -79,7 +79,7 @@ On portrait phones, select **Speed / Save** beside playback to reach speed, loop
 
 During practice, select the delay indicator to change the delay from 1–30 seconds. The camera remains active, but the delay buffer and Review history are rebuilt. The chosen delay is remembered.
 
-### Review settings
+### Review duration
 
 Review history defaults to 10 seconds. Before starting the camera, choose a 10 / 30 / 60 / 180 second preset or enter any whole-number maximum from 10 through 180 seconds. Presets also clear an invalid draft. Language changes keep your current input and validation message; reloading restores only the last valid setting.
 
@@ -174,7 +174,7 @@ The GitHub Pages version requires the initial HTML request, but camera frames an
 
 - Core delayed playback requires WebCodecs (`VideoEncoder` / `VideoDecoder`) and `requestVideoFrameCallback()`.
 - Camera access requires a secure/trusted context supported by the browser. Local `file://` camera behavior differs across browsers and operating systems.
-- Review export is WebM-only in v1.0.0 so duration metadata can be repaired locally for reliable seeking.
+- Review export is WebM-only so duration metadata can be repaired locally for reliable seeking.
 - A longer Review history uses more memory; 180 seconds can retain tens of megabytes of compressed video.
 - Saving a long Review can take approximately the clip duration.
 - Fullscreen, Screen Wake Lock, camera switching, and background behavior vary by browser/OS.
