@@ -32,6 +32,16 @@ try {
     assert.equal(await page.locator(".version-badge").count(), 0);
     assert.equal(await page.locator(".brand-name").textContent(), "Practice Mirror");
     assert.equal(await page.locator("footer").isVisible(), viewport.width > 760);
+    await page.locator('[data-delay="5"]').click();
+    const lang=await page.locator('html').getAttribute('lang');
+    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5秒後':'5s later');
+    assert.equal(await page.locator('#delayHint').textContent(),lang==='ja'?'5秒前の映像が表示されます。':'Shows the video from 5 seconds ago.');
+    assert.equal(await page.locator('#startButton svg').count(),1);
+    await page.locator('#languageButton').click();
+    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5s later':'5秒後');
+    await page.locator('#languageButton').click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+
     assert.equal(await page.locator("#footerVersion").textContent(), `v${config.version}`);
     assert.equal(await page.locator(".footer-link").getAttribute("href"), "https://github.com/ttomohisa/htmlapps-practice-mirror");
     async function checkBuildInfo() {
