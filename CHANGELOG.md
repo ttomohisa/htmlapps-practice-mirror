@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.2.0] - 2026-12-05
+
+### Added
+
+- Display-only Review zoom (1–4×), pinch, pan, and reset.
+- Change delay (1–30 seconds) during Practice without reacquiring the camera; rebuild history with the new delay.
+
+### Changed
+
+- Compact delay timeline and clearer bilingual setup labels.
+- Dark phone camera workspace, direct Stop/Fullscreen controls, larger portrait Review and Speed / Save shortcut.
+- Build information in Help; consistent desktop footer and no header version badge.
+
+### Fixed
+
+- Preserve the displayed aspect ratio when reducing processing quality or reconnecting.
+- Prevent conflicting Review and live transitions, stale Review completion after Stop, and disabled delay controls after live recovery.
+
+### Validation
+
+- Added source and synthetic-camera browser regression coverage. Physical-device and long-duration checks remain owner review gates.
+
 ## [1.1.1] - 2026-11-11
 
 ### Fixed

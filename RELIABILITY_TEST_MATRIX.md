@@ -1,4 +1,4 @@
-# Practice Mirror v1.0.0 — Reliability Test Matrix
+# Practice Mirror v1.2.0 — Reliability Test Matrix
 
 This file defines the real-device reliability gate that static CI cannot prove.
 
@@ -78,6 +78,10 @@ Pass when:
 - exported WebM files remain playable and seekable in a normal player,
 - Blob/export memory is released between saves,
 - Review remains usable after each export.
+
+### B3 — Change delay and zoom
+
+Change 15 → 5 → 30 seconds during practice; verify the existing camera stays active and previous Review history is cleared. Enter Review, pinch to 4×, pan, reset, save a clip and confirm the exported framing is unchanged. Repeat on a portrait phone and in fullscreen.
 
 ## C. Camera switching
 

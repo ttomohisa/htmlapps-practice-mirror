@@ -165,3 +165,89 @@ test("desktop camera switching uses deviceId after facingMode exact selection fa
   assert.equal(stops,1);
   assert.equal(saved[0][1],"environment");
 });
+
+
+test("processing quality preserves displayed portrait, landscape and non-16:9 aspect ratios",()=>{
+  const ctx=execute(extract("    function processingDimensions(","    function chooseInitialQualityIndex("),{});
+  const profile={width:960,height:540,fps:15};
+  const portrait=ctx.processingDimensions({videoWidth:720,videoHeight:1280},{width:1280,height:720},profile);
+  assert.deepEqual({...portrait},{width:540,height:960});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:1280,videoHeight:720},{width:720,height:1280},profile)},{width:960,height:540});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:480,videoHeight:640},{width:640,height:480},profile)},{width:480,height:640});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:0,videoHeight:0},{width:1280,height:720},profile,{width:720,height:1280})},{width:540,height:960});
+  assert.deepEqual({...ctx.processingDimensions({videoWidth:360,videoHeight:640},{},profile)},{width:360,height:640});
+});
+
+test("15-second delayed portrait quality reduction rebuilds with portrait codec and canvas without renegotiating the camera",async()=>{
+  const profiles=[{width:1280,height:720,fps:30},{width:1280,height:720,fps:20},{width:960,height:540,fps:15},{width:640,height:360,fps:12}];
+  let applied=0,rebuilds=0,chosen,failed;
+  const track={readyState:"live",getSettings:()=>({width:1280,height:720,frameRate:30}),applyConstraints:async()=>{applied++;}};
+  const state={phase:"practice",delaySeconds:15,reviewSeconds:10,qualityIndex:1,qualityChanging:false,generation:3,width:720,height:1280,stream:{getVideoTracks:()=>[track]},performance:{},reliability:{suspended:false},historyPackets:[1]};
+  const els={cameraVideo:{videoWidth:720,videoHeight:1280},delayCanvas:{},cameraMeta:{},codecMeta:{},engineMeta:{}};
+  const ctx=execute(extract("    function processingDimensions(","    function chooseInitialQualityIndex(")+extract("    async function reduceQualityForLoad(){","    function evaluatePerformanceWindow("),{
+    state,els,QUALITY_PROFILES:profiles,qualityProfile:(index=state.qualityIndex)=>profiles[index],performance:{now:()=>1234},AppToast:{show(){}},t:key=>key,
+    resetPerformanceWindow(){},updateCapabilityDiagnostics(){},updatePracticeUxButtons(){},cancelLiveLoops(){},disposeLiveCodecs(){},setOverlay(){},showControls(){},resetCanvas(){},
+    chooseCodec:async(...args)=>{chosen=args;return {label:"VP8"};},configureLivePipeline(){rebuilds++;state.phase="warming";},handleRuntimeFailure(error){failed=error;}
+  });
+  await ctx.reduceQualityForLoad();
+  assert.equal(failed,undefined);
+  assert.equal(applied,0);
+  assert.deepEqual(chosen,[540,960,15]);
+  assert.equal(state.width,540);assert.equal(state.height,960);
+  assert.equal(els.delayCanvas.width,540);assert.equal(els.delayCanvas.height,960);
+  assert.equal(state.phase,"warming");assert.equal(rebuilds,1);assert.equal(state.qualityChanging,false);
+  assert.equal(els.cameraMeta.textContent,"720 × 1280 · 30 fps");
+});
+
+
+test("Review zoom anchors the image and clamps movement",()=>{
+  const ctx=execute(extract("    function boundedReviewZoom(","    const zoomPointers="),{});
+  assert.deepEqual({...ctx.boundedReviewZoom(1,3,-3)},{scale:1,x:0,y:0});
+  assert.deepEqual({...ctx.boundedReviewZoom(9,9,-9)},{scale:4,x:1.5,y:-1.5});
+  const z=ctx.anchoredReviewZoom({scale:1,x:0,y:0},2,.25,-.25);
+  assert.deepEqual({...z},{scale:2,x:-.25,y:.25});
+  assert.deepEqual({...ctx.anchoredReviewZoom(z,1,.25,-.25)},{scale:1,x:0,y:0});
+});
+
+test("active delay change keeps the camera but restarts the delay buffer exactly once",()=>{
+  const track={readyState:"live"},stream={getVideoTracks:()=>[track]},state={phase:"practice",delaySeconds:15,stream,codec:{},generation:8,reliability:{}};
+  let resets=0,stops=0,clears=0,closed=0;
+  const ctx=execute(extract("    function canChangeActiveDelay(","    function beginPractice("),{
+    state,els:{delayChip:{}},$:(id)=>({close(){closed++;}}),
+    setDelaySeconds(n){state.delaySeconds=n;return true;},
+    cancelLiveLoops(){stops++;},disposeLiveCodecs(){},clearReviewState(){clears++;},resetCanvas(){},
+    configureLivePipeline(){resets++;state.phase="warming";},requestWakeLock(){},focusSafely(){},handleRuntimeFailure(e){throw e;}
+  });
+  assert.equal(ctx.changeActiveDelay(31),false);
+  assert.equal(ctx.changeActiveDelay(15),false);
+  assert.equal(ctx.changeActiveDelay(5),true);
+  assert.equal(state.stream,stream);assert.equal(state.delaySeconds,5);assert.equal(state.generation,9);
+  assert.equal(resets,1);assert.equal(stops,1);assert.equal(clears,1);assert.equal(closed,1);
+  state.phase="review";assert.equal(ctx.changeActiveDelay(10),false);
+});
+
+
+test("Review entry is blocked during overlapping live transitions",()=>{
+  const state={phase:"practice",reliability:{}};
+  const ctx=execute(extract("    function canStartReview(","    function updateSessionTheme("),{state});
+  assert.equal(ctx.canStartReview(),true);
+  for(const key of ["stopping","qualityChanging","cameraSwitching"]){
+    state[key]=true; assert.equal(ctx.canStartReview(),false); state[key]=false;
+  }
+  for(const key of ["recovering","suspended"]){
+    state.reliability[key]=true; assert.equal(ctx.canStartReview(),false); state.reliability[key]=false;
+  }
+  state.phase="warming";assert.equal(ctx.canStartReview(),false);
+});
+
+test("obsolete Review preparation cannot re-enter Review after Stop",async()=>{
+  const state={phase:"practice",generation:5,reliability:{},latestRenderedTimestamp:10,review:{},historyPackets:[1]};
+  let finishSeek,entered=0;
+  const ctx=execute(extract("    async function startReview(){","    async function returnToPractice(){"),{
+    state,els:{reviewButton:{},stageOverlay:{},runtimeNotice:{}},document:{activeElement:null},
+    canStartReview:()=>true,historyReady:()=>true,renderGuides(){},resetReviewZoom(){},hideNotice(){},updatePhaseUI(){if(state.phase==="review")entered++;},setOverlay(){},stopReliabilityWatchdog(){},cancelLiveLoops(){},t:key=>key,
+    buildReviewSnapshot:()=>({packets:[1],visibleStartUs:0,endUs:10,durationUs:10}),disposeLiveCodecs(){},updateReviewUI(){},seekReview:()=>new Promise(resolve=>finishSeek=resolve)
+  });
+  const pending=ctx.startReview(); state.generation++; state.phase="idle";finishSeek();await pending;
+  assert.equal(state.phase,"idle");assert.equal(entered,0);
+});

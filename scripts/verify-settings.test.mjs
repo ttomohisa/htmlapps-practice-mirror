@@ -171,3 +171,18 @@ test("complete app script parses and retains the local, camera-only boundary", (
   assert.match(source, /audio:false/);
   assert.doesNotMatch(source, /<script[^>]+src=["']https?:/);
 });
+
+
+test("delay explanation follows presets, valid custom values and language without accepting invalid drafts",()=>{
+  const app=harness({"practice-mirror-delay":"15"});
+  assert.equal(app.els.delayDiagramAfter.textContent,"15秒後");
+  assert.equal(app.els.delayHint.textContent,"15秒前の映像が表示されます。");
+  assert.equal(app.run("setDelaySeconds(3)"),true);
+  assert.equal(app.els.delayDiagramAfter.textContent,"3秒後");
+  assert.equal(app.run("setDelaySeconds(27,{custom:true})"),true);
+  assert.equal(app.run("setDelaySeconds(31,{custom:true})"),false);
+  assert.equal(app.els.delayDiagramAfter.textContent,"27秒後");
+  app.run("applyLanguage('en')");
+  assert.equal(app.els.delayDiagramAfter.textContent,"27s later");
+  assert.equal(app.els.delayHint.textContent,"Shows the video from 27 seconds ago.");
+});
