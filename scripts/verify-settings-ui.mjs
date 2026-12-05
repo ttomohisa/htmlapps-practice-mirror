@@ -34,7 +34,9 @@ try {
     assert.equal(await page.locator("footer").isVisible(), viewport.width > 760);
     await page.locator('[data-delay="5"]').click();
     const lang=await page.locator('html').getAttribute('lang');
-    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5秒':'5 sec');
+    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5秒後':'5s later');
+    assert.equal(await page.locator('#delayDiagramMotion').textContent(),lang==='ja'?'今の動き':'Your move');
+    assert.equal(await page.locator('#delayDiagramScreen').textContent(),lang==='ja'?'画面に映る':'On screen');
     assert.equal(await page.locator('#delayHint').textContent(),lang==='ja'?'5秒前の映像が表示されます。':'Shows the video from 5 seconds ago.');
     assert.equal(await page.locator('#startButton svg').count(),1);
     async function checkSetupGeometry(){
@@ -48,7 +50,7 @@ try {
     }
     await checkSetupGeometry();
     await page.locator('#languageButton').click();
-    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5 sec':'5秒');
+    assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5s later':'5秒後');
     await checkSetupGeometry();
     await page.locator('#languageButton').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
