@@ -60,7 +60,7 @@ Python, Node.js, and a local web server are not required for the normal PowerShe
 ## Usage
 
 1. Choose the delayed-view time: 3 / 5 / 10 / 15 seconds, or a custom 1–30 second value.
-2. Open **Review settings** if you want more than the default 10-second Review history. The maximum can be set from 10–180 seconds.
+2. Open **Review duration** if you want more than the default 10-second Review history. The maximum can be set from 10–180 seconds.
 3. Select **Start camera** and allow camera access.
 4. Check your position, camera and mirroring in the live preview, then select **Start practice**. Warm-up shows the live view until delayed playback is ready.
 5. On smartphones, open **Controls** only when you need guides, Mirror, camera switching, fullscreen, or screen wake lock.
