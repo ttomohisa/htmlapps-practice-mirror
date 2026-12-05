@@ -73,6 +73,10 @@ try{
   await page.waitForFunction(()=>window.testMirror.state.phase==='review');
   const snapshot=await page.evaluate(()=>{const r=window.testMirror.state.review;return {end:r.endUs,pos:r.positionUs,duration:r.durationUs,playing:r.playing};});
   assert.equal(snapshot.end,anchor);assert.equal(snapshot.pos,snapshot.duration);assert.equal(snapshot.playing,false);
+  await page.locator('#reviewMoreButton').click();
+  await page.waitForFunction(()=>{const r=document.querySelector('#reviewRates').getBoundingClientRect(),header=document.querySelector('.app-header').getBoundingClientRect();return r.top>=header.bottom-1&&r.bottom<=innerHeight+1;});
+  assert.ok(await page.locator('#reviewRates button[aria-pressed="true"]').evaluate(el=>el===document.activeElement),'more controls entry focuses current playback speed');
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   await page.locator('#zoomInButton').click();
   assert.equal(await page.locator('#zoomResetButton').innerText(),'1.5×');
   const originalSize=await page.locator('#delayCanvas').evaluate(c=>[c.width,c.height]);
@@ -140,6 +144,10 @@ try{
         const desired=Math.min(height-54-170,width*640/360);
         assert.ok(view.stageHeight>=desired-3,`${width}/${lang}: portrait image should use available height ${JSON.stringify(view)}`);
         assert.ok(view.playBottom<=height+1,`${width}/${lang}: primary playback must remain visible ${JSON.stringify(view)}`);
+        const more=await page.locator('#reviewMoreButton').boundingBox();
+        assert.ok(more&&more.y+more.height<=height+1&&more.width>=44&&more.height>=44,`${width}/${lang}: additional controls entry must be visible and tappable`);
+        assert.equal(await page.locator('#reviewMoreButton').innerText(),lang==='ja'?'速度・保存':'Speed / Save');
+
       }
       if(width<=760 || (width>height && height<=620)){
         const controls=await page.evaluate(()=>{
