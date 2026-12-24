@@ -350,6 +350,57 @@
       .start-settings summary{gap:9px;padding:12px 0}
       .privacy-note{margin-top:12px}
     }
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    body .header-actions[data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      body .header-actions[data-bk-actions] { column-gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -365,13 +416,13 @@
           <p class="brand-meta" data-i18n="brandMeta">1〜30秒の遅延表示と振り返り</p>
         </div>
       </div>
-      <div class="header-actions">
+      <div class="header-actions" data-bk-actions>
         <button id="sessionFullscreenButton" class="icon-button header-icon-button session-header-button" type="button" aria-pressed="false" data-i18n-aria="fullscreen" data-i18n-title="fullscreen" aria-label="全画面" title="全画面">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>
         </button>
-        <button id="languageButton" class="language-button" type="button" data-i18n-aria="languageAria" data-i18n-title="languageAria" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-        <button id="helpButton" class="icon-button header-icon-button" type="button" data-i18n-aria="helpAria" data-i18n-title="helpAria" aria-label="使い方と注意事項" title="使い方と注意事項">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 9a2.35 2.35 0 1 1 3.45 2.07c-.94.53-1.25.96-1.25 1.93" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg>
+        <button id="languageButton" class="language-button" type="button" data-i18n-aria="languageAria" data-i18n-title="languageAria" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+        <button id="helpButton" class="icon-button header-icon-button" type="button" data-i18n-aria="helpAria" data-i18n-title="helpAria" aria-label="使い方と注意事項" title="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg>
         </button>
       </div>
     </div>
@@ -653,7 +704,7 @@
     <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
   </div>
 
-  <dialog id="helpDialog" aria-labelledby="helpTitle">
+  <dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
     <div class="dialog-head">
       <h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2>
       <button id="helpCloseButton" class="dialog-close" type="button" data-i18n-aria="closeAria" aria-label="閉じる">
@@ -723,7 +774,7 @@ SOFTWARE.</pre>
     "use strict";
 
     const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Practice Mirror","nameJa":"Practice Mirror","slug":"practice-mirror","version":"1.2.0","description":"A local delayed camera mirror for self-practice with adjustable live delay, zoomable Review, guides, and seekable local clip saving.","descriptionJa":"カメラ映像を遅らせてフォームを確認。練習中の遅延変更、拡大表示、区間の繰り返し再生・保存ができます。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-practice-mirror"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":2,"selfExtractWarningMb":1}}};
-    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-05T01:30:28.805Z","app":{"name":"Practice Mirror","slug":"practice-mirror","version":"1.2.0"},"dependencies":[{"id":"fix-webm-duration","package":"fix-webm-duration","version":"1.0.6","license":"MIT","homepage":"https://github.com/yusitnikov/fix-webm-duration","tarballSha256":"1b35a8f848cc0cc50aeb86e8e739197b026ac9b410c51eb3568db8ba937cc5b5","locked":true,"assets":[{"key":"main","path":"fix-webm-duration.js","mime":"text/javascript","compression":"gzip","bytes":23002,"storedBytes":4744,"sha256":"5cc08779083d4a1129f30e66af75e50a29a7b56df0034046d58902e1d6037112"}]}]};
+    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-24T22:41:16.5148033Z","app":{"name":"Practice Mirror","slug":"practice-mirror","version":"1.2.0"},"dependencies":[{"id":"fix-webm-duration","package":"fix-webm-duration","version":"1.0.6","license":"MIT","homepage":"https://github.com/yusitnikov/fix-webm-duration","tarballSha256":"1b35a8f848cc0cc50aeb86e8e739197b026ac9b410c51eb3568db8ba937cc5b5","locked":true,"assets":[{"key":"main","path":"fix-webm-duration.js","mime":"text/javascript","compression":"gzip","bytes":23002,"storedBytes":4744,"sha256":"5cc08779083d4a1129f30e66af75e50a29a7b56df0034046d58902e1d6037112"}]}]};
     // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
     const assetBundle = {"schemaVersion":2,"dependencies":{"fix-webm-duration":{"package":"fix-webm-duration","version":"1.0.6","assets":{"main":{"mime":"text/javascript","compression":"gzip","originalBytes":23002,"storedBytes":4744,"base64":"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"}}}}};
     const blobUrls = new Set();
@@ -782,7 +833,7 @@ SOFTWARE.</pre>
       },
       en: {
         previewStatus:"Positioning · Live", previewCopy:"Position your device so your whole body is visible. This is the live view.", beginPractice:"Start practice", editGuides:"Edit guides", guideDone:"Finish editing", loop:"Loop", reviewTransportAria:"Playback and frame stepping", setRangeStartAria:"Use current position as start", setRangeEndAria:"Use current position as end", selectRange:"Select range", rangeStart:"Start", rangeEnd:"End", setRangeStart:"Use current position", setRangeEnd:"Use current position", resetRange:"Use full clip", rangeInvalid:"Choose an end after the start, within this clip.", selectedRange:"Selected: {seconds} sec", saveRange:"Save selected {seconds} sec", shortHistory:"Showing the available {seconds} seconds.", warmingLive:"Live · delayed view in {seconds}s", previewInterrupted:"Could not reconnect the camera. Stop, then start the camera again.",
-        brandMeta:"1–30 sec delay + Review", languageAria:"Switch to Japanese", stageAria:"Delayed video", detailsAria:"Technical details", delayAria:"Delay time", playbackSpeedAria:"Playback speed", frameStepAria:"Frame stepping", viewToolsAria:"Display and guides", toolsButton:"Settings", saveOptions:"Save clip", detailsLabel:"Technical details", helpAria:"How to use and notes", closeAria:"Close",
+        brandMeta:"1–30 sec delay + Review", languageAria:"Switch to Japanese", stageAria:"Delayed video", detailsAria:"Technical details", delayAria:"Delay time", playbackSpeedAria:"Playback speed", frameStepAria:"Frame stepping", viewToolsAria:"Display and guides", toolsButton:"Settings", saveOptions:"Save clip", detailsLabel:"Technical details", helpAria:"How to use & notes", closeAria:"Close",
         heroTitle:"Delayed camera mirror", heroCopy:"The camera feed is delayed so you can check your form after each movement.", localBadge:"Fully local processing", diagramMotion:"Your move", diagramScreen:"On screen", diagramAfter:"{seconds}s later", delayHint:"Shows the video from {seconds} seconds ago.", reviewHint:"How much video you can pause and review", changeDelay:"Change delay", delayChangeNote:"The camera stays on while the new delay is prepared. Existing Review history will be cleared.", applyDelay:"Apply", cancelDelay:"Cancel", zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Reset zoom", zoomControls:"Video zoom", reviewMore:"Speed / Save", reviewMoreAria:"Show playback speed, range and save controls",
         startTitle:"Start delayed mirror", startCopy:"Place your device, move, then look back at the screen to see yourself a few seconds earlier. Choose the delay first.", delayLabel:"Delay", delay3:"3 sec", delay5:"5 sec", delay10:"10 sec", delay15:"15 sec", delayCustom:"Custom", delayCustomAria:"Delay seconds", secondsUnit:"sec", delayRange:"1–30 sec", delayInvalid:"Enter a whole number from 1 to 30.", reviewSettingsTitle:"Review duration", reviewPresetsAria:"Review duration presets", review10:"10 sec", review30:"30 sec", review60:"60 sec", review180:"180 sec", reviewLengthLabel:"Review duration", reviewLengthAria:"Review duration seconds", reviewLengthHelp:"Choose how far back to review from the frame on screen (10–180 sec). Longer history uses more memory.", reviewLengthInvalid:"Enter a whole number from 10 to 180.", startButton:"Start camera",
         privacyInline:"Video stays on your device. Nothing is uploaded.", warmingStatus:"Preparing", practiceStatus:"Delayed view", reviewPreparingStatus:"Preparing Review", reviewStatus:"Review", errorStatus:"Stopped", warmupTitle:"Preparing delayed video", warmupCopy:"The browser is temporarily buffering the selected amount of video on this device.", stopButton:"Stop", reviewButton:"Review", reviewTitle:"Review recent movement", reviewPreparingTitle:"Preparing Review", reviewPreparingCopy:"The previous video is being frozen and prepared for local playback.", returnButton:"Back to practice", playButton:"Play", pauseButton:"Pause", frameBack:"Previous frame", frameForward:"Next frame", verticalGuide:"Vertical guide", horizontalGuide:"Horizontal guide", clearGuides:"Clear guides", mirrorButton:"Mirror", guideVerticalAria:"Vertical guide", guideHorizontalAria:"Horizontal guide", guidesCleared:"Guides cleared", undo:"Undo", cameraSwitch:"Switch camera", switchingCamera:"Switching camera…", cameraSwitchFailed:"Could not switch to the other camera.", fullscreen:"Fullscreen", exitFullscreen:"Exit fullscreen", keepAwake:"Keep screen awake", wakeUnsupported:"Screen wake lock is not available in this browser.", outputFilenameLabel:"File name", saveClipButton:"Save Review clip", savingClip:"Creating clip…", exportUnsupported:"This browser cannot create a seekable WebM Review clip. Review itself is still available.", exportMeta:"Saves as {format} at original speed, without audio, guides or display mirroring. Creating the file takes about the selected duration.", exportProgress:"Creating clip {percent}%", exportReady:"Review clip created", exportFailedTitle:"Clip could not be saved", exportFailedCopy:"The local video file could not be created. Update the browser or try another browser.", seekLabel:"Review position", cameraLabel:"Camera", codecLabel:"Video processing", delayActualLabel:"Current delay", qualityLabel:"Processing quality", performanceLabel:"Performance", reliabilityLabel:"Session", capabilityFull:"Full", capabilityLimited:"Core", performanceStable:"Stable", performanceWatching:"Watching", performanceBusy:"High load", reliabilityStable:"Stable", reliabilityRecovering:"Recovering", reliabilitySuspended:"Paused", suspendedStatus:"Paused", sessionCounts:"Recovery {recoveries} · Review {reviews}", backgroundPaused:"Video processing is paused while this page is in the background.", backgroundResumed:"Video processing resumed. The delay buffer is warming up again.", liveRecovered:"Video processing recovered automatically. The delay buffer is warming up again.", liveRecoveryFailed:"Video processing could not recover automatically.", cameraInterrupted:"Camera access was interrupted. Reconnecting…", cameraInterruptedReview:"The camera stopped. You can keep reviewing this clip; Back to Practice will reconnect the camera.", reviewRecovered:"Review playback recovered.", reviewDegraded:"Review playback could not recover. You can still return to Practice.", qualityHigh:"High", qualityBalanced:"Balanced", qualityEfficient:"Efficient", qualityLow:"Low load", performanceAdjusted:"Processing quality was reduced to keep Practice stable.", performanceResolutionReset:"The delay buffer is rebuilding after a resolution reduction.", helpTitle:"How to use & notes", buildInfo:"About this app", appVersion:"Version", appLicense:"License", builtAt:"Built at", licenseTextTitle:"Full license text",

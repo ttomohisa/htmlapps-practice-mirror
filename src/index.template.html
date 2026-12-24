@@ -350,6 +350,57 @@
       .start-settings summary{gap:9px;padding:12px 0}
       .privacy-note{margin-top:12px}
     }
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    body .header-actions[data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      body .header-actions[data-bk-actions] { column-gap: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -365,13 +416,13 @@
           <p class="brand-meta" data-i18n="brandMeta">1〜30秒の遅延表示と振り返り</p>
         </div>
       </div>
-      <div class="header-actions">
+      <div class="header-actions" data-bk-actions>
         <button id="sessionFullscreenButton" class="icon-button header-icon-button session-header-button" type="button" aria-pressed="false" data-i18n-aria="fullscreen" data-i18n-title="fullscreen" aria-label="全画面" title="全画面">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>
         </button>
-        <button id="languageButton" class="language-button" type="button" data-i18n-aria="languageAria" data-i18n-title="languageAria" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-        <button id="helpButton" class="icon-button header-icon-button" type="button" data-i18n-aria="helpAria" data-i18n-title="helpAria" aria-label="使い方と注意事項" title="使い方と注意事項">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.8 9a2.35 2.35 0 1 1 3.45 2.07c-.94.53-1.25.96-1.25 1.93" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg>
+        <button id="languageButton" class="language-button" type="button" data-i18n-aria="languageAria" data-i18n-title="languageAria" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+        <button id="helpButton" class="icon-button header-icon-button" type="button" data-i18n-aria="helpAria" data-i18n-title="helpAria" aria-label="使い方と注意事項" title="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg>
         </button>
       </div>
     </div>
@@ -653,7 +704,7 @@
     <button class="app-toast-action" id="appToastAction" type="button" hidden></button>
   </div>
 
-  <dialog id="helpDialog" aria-labelledby="helpTitle">
+  <dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
     <div class="dialog-head">
       <h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2>
       <button id="helpCloseButton" class="dialog-close" type="button" data-i18n-aria="closeAria" aria-label="閉じる">
@@ -782,7 +833,7 @@ SOFTWARE.</pre>
       },
       en: {
         previewStatus:"Positioning · Live", previewCopy:"Position your device so your whole body is visible. This is the live view.", beginPractice:"Start practice", editGuides:"Edit guides", guideDone:"Finish editing", loop:"Loop", reviewTransportAria:"Playback and frame stepping", setRangeStartAria:"Use current position as start", setRangeEndAria:"Use current position as end", selectRange:"Select range", rangeStart:"Start", rangeEnd:"End", setRangeStart:"Use current position", setRangeEnd:"Use current position", resetRange:"Use full clip", rangeInvalid:"Choose an end after the start, within this clip.", selectedRange:"Selected: {seconds} sec", saveRange:"Save selected {seconds} sec", shortHistory:"Showing the available {seconds} seconds.", warmingLive:"Live · delayed view in {seconds}s", previewInterrupted:"Could not reconnect the camera. Stop, then start the camera again.",
-        brandMeta:"1–30 sec delay + Review", languageAria:"Switch to Japanese", stageAria:"Delayed video", detailsAria:"Technical details", delayAria:"Delay time", playbackSpeedAria:"Playback speed", frameStepAria:"Frame stepping", viewToolsAria:"Display and guides", toolsButton:"Settings", saveOptions:"Save clip", detailsLabel:"Technical details", helpAria:"How to use and notes", closeAria:"Close",
+        brandMeta:"1–30 sec delay + Review", languageAria:"Switch to Japanese", stageAria:"Delayed video", detailsAria:"Technical details", delayAria:"Delay time", playbackSpeedAria:"Playback speed", frameStepAria:"Frame stepping", viewToolsAria:"Display and guides", toolsButton:"Settings", saveOptions:"Save clip", detailsLabel:"Technical details", helpAria:"How to use & notes", closeAria:"Close",
         heroTitle:"Delayed camera mirror", heroCopy:"The camera feed is delayed so you can check your form after each movement.", localBadge:"Fully local processing", diagramMotion:"Your move", diagramScreen:"On screen", diagramAfter:"{seconds}s later", delayHint:"Shows the video from {seconds} seconds ago.", reviewHint:"How much video you can pause and review", changeDelay:"Change delay", delayChangeNote:"The camera stays on while the new delay is prepared. Existing Review history will be cleared.", applyDelay:"Apply", cancelDelay:"Cancel", zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Reset zoom", zoomControls:"Video zoom", reviewMore:"Speed / Save", reviewMoreAria:"Show playback speed, range and save controls",
         startTitle:"Start delayed mirror", startCopy:"Place your device, move, then look back at the screen to see yourself a few seconds earlier. Choose the delay first.", delayLabel:"Delay", delay3:"3 sec", delay5:"5 sec", delay10:"10 sec", delay15:"15 sec", delayCustom:"Custom", delayCustomAria:"Delay seconds", secondsUnit:"sec", delayRange:"1–30 sec", delayInvalid:"Enter a whole number from 1 to 30.", reviewSettingsTitle:"Review duration", reviewPresetsAria:"Review duration presets", review10:"10 sec", review30:"30 sec", review60:"60 sec", review180:"180 sec", reviewLengthLabel:"Review duration", reviewLengthAria:"Review duration seconds", reviewLengthHelp:"Choose how far back to review from the frame on screen (10–180 sec). Longer history uses more memory.", reviewLengthInvalid:"Enter a whole number from 10 to 180.", startButton:"Start camera",
         privacyInline:"Video stays on your device. Nothing is uploaded.", warmingStatus:"Preparing", practiceStatus:"Delayed view", reviewPreparingStatus:"Preparing Review", reviewStatus:"Review", errorStatus:"Stopped", warmupTitle:"Preparing delayed video", warmupCopy:"The browser is temporarily buffering the selected amount of video on this device.", stopButton:"Stop", reviewButton:"Review", reviewTitle:"Review recent movement", reviewPreparingTitle:"Preparing Review", reviewPreparingCopy:"The previous video is being frozen and prepared for local playback.", returnButton:"Back to practice", playButton:"Play", pauseButton:"Pause", frameBack:"Previous frame", frameForward:"Next frame", verticalGuide:"Vertical guide", horizontalGuide:"Horizontal guide", clearGuides:"Clear guides", mirrorButton:"Mirror", guideVerticalAria:"Vertical guide", guideHorizontalAria:"Horizontal guide", guidesCleared:"Guides cleared", undo:"Undo", cameraSwitch:"Switch camera", switchingCamera:"Switching camera…", cameraSwitchFailed:"Could not switch to the other camera.", fullscreen:"Fullscreen", exitFullscreen:"Exit fullscreen", keepAwake:"Keep screen awake", wakeUnsupported:"Screen wake lock is not available in this browser.", outputFilenameLabel:"File name", saveClipButton:"Save Review clip", savingClip:"Creating clip…", exportUnsupported:"This browser cannot create a seekable WebM Review clip. Review itself is still available.", exportMeta:"Saves as {format} at original speed, without audio, guides or display mirroring. Creating the file takes about the selected duration.", exportProgress:"Creating clip {percent}%", exportReady:"Review clip created", exportFailedTitle:"Clip could not be saved", exportFailedCopy:"The local video file could not be created. Update the browser or try another browser.", seekLabel:"Review position", cameraLabel:"Camera", codecLabel:"Video processing", delayActualLabel:"Current delay", qualityLabel:"Processing quality", performanceLabel:"Performance", reliabilityLabel:"Session", capabilityFull:"Full", capabilityLimited:"Core", performanceStable:"Stable", performanceWatching:"Watching", performanceBusy:"High load", reliabilityStable:"Stable", reliabilityRecovering:"Recovering", reliabilitySuspended:"Paused", suspendedStatus:"Paused", sessionCounts:"Recovery {recoveries} · Review {reviews}", backgroundPaused:"Video processing is paused while this page is in the background.", backgroundResumed:"Video processing resumed. The delay buffer is warming up again.", liveRecovered:"Video processing recovered automatically. The delay buffer is warming up again.", liveRecoveryFailed:"Video processing could not recover automatically.", cameraInterrupted:"Camera access was interrupted. Reconnecting…", cameraInterruptedReview:"The camera stopped. You can keep reviewing this clip; Back to Practice will reconnect the camera.", reviewRecovered:"Review playback recovered.", reviewDegraded:"Review playback could not recover. You can still return to Practice.", qualityHigh:"High", qualityBalanced:"Balanced", qualityEfficient:"Efficient", qualityLow:"Low load", performanceAdjusted:"Processing quality was reduced to keep Practice stable.", performanceResolutionReset:"The delay buffer is rebuilding after a resolution reduction.", helpTitle:"How to use & notes", buildInfo:"About this app", appVersion:"Version", appLicense:"License", builtAt:"Built at", licenseTextTitle:"Full license text",

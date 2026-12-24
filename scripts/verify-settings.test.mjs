@@ -138,7 +138,7 @@ test("language and Help controls expose localized title and destination labels",
   assert.equal(app.els.languageButton.textContent, "JA");
   assert.equal(app.els.languageButton.getAttribute("aria-label"), "Switch to Japanese");
   assert.equal(app.els.languageButton.getAttribute("title"), "Switch to Japanese");
-  assert.equal(app.els.helpButton.getAttribute("title"), "How to use and notes");
+  assert.equal(app.els.helpButton.getAttribute("title"), "How to use & notes");
 });
 
 test("Review presets do not mutate active-session settings", () => {
