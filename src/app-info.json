@@ -1,0 +1,20 @@
+{
+  "license": "MIT License",
+  "licenseHeading": "MIT License",
+  "copyright": "Copyright (c) 2026 ttomohisa",
+  "repository": "",
+  "includeNotices": true,
+  "bundled": [
+    {
+      "name": "fix-webm-duration 1.0.6",
+      "file": "licenses/bundled/fix-webm-duration-LICENSE.txt",
+      "sha256": "cb0fb4b5fd01978b5f3d4667cf47a9158fec3a7de756c6b56add35e48fc85738"
+    }
+  ],
+  "sources": [
+    {
+      "component": "fix-webm-duration 1.0.6",
+      "sha256": "1b35a8f848cc0cc50aeb86e8e739197b026ac9b410c51eb3568db8ba937cc5b5"
+    }
+  ]
+}

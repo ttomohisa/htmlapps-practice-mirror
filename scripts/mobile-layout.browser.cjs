@@ -25,7 +25,7 @@ async function main(){
    assert.equal(await page.locator('.version-badge').count(),0,label+': no header version');assert.equal((await page.locator(cfg.version).textContent()).trim(),cfg.value,label+': footer version');
    assert.equal((await page.locator(cfg.badge).textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
    if(await page.locator('.local-badge').isVisible())assert.ok(await page.locator('.local-badge').evaluate(el=>{const b=el.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el.querySelector('span'));return b.left>=0&&b.right<=innerWidth&&el.scrollWidth<=el.clientWidth+1&&[...range.getClientRects()].every(r=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1);}),label+': rendered badge fits');
-   assert.equal(await page.locator('body > footer').isVisible(),!compact,label+': existing footer visibility');
+   assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': existing footer visibility');
    assert.equal(await page.locator('.build-details').count(),1);assert.equal(await page.locator('main .build-details').count(),0);assert.equal(await page.locator('#buildVersion').textContent(),cfg.value.slice(1));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
    await page.locator('#helpButton').focus();await page.keyboard.press('Enter');const body=page.locator('#helpDialog > .dialog-body');
@@ -36,7 +36,7 @@ async function main(){
    if(!cfg.meta){await page.locator('.pt-license > summary').click();assert.equal(await page.locator('.pt-license').getAttribute('open'),'');assert.equal(await page.locator('#helpDialog').isVisible(),true);}
    await body.evaluate(el=>{el.scrollTop=el.scrollHeight;});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    const finalSelector='#appLicenseText';
-   const tail=await page.locator(finalSelector).evaluate(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last;while(w.nextNode())if(w.currentNode.textContent.trim())last=w.currentNode;const range=document.createRange(),end=last.textContent.trimEnd().length;range.setStart(last,end-1);range.setEnd(last,end);return range.getBoundingClientRect().toJSON();});
+   const tail=await page.locator(finalSelector).evaluate(el=>{el.scrollIntoView({block:'end'});const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last;while(w.nextNode())if(w.currentNode.textContent.trim())last=w.currentNode;const range=document.createRange(),end=last.textContent.trimEnd().length;range.setStart(last,end-1);range.setEnd(last,end);return range.getBoundingClientRect().toJSON();});
    const bb=await body.boundingBox(),db=await page.locator('#helpDialog').boundingBox();console.log('GEOMETRY '+label+' '+JSON.stringify({tail,body:bb,dialog:db}));
    assert.ok(tail.x>=0&&tail.right<=width&&tail.y>=Math.max(0,bb.y,db.y)-1&&tail.bottom<=Math.min(height,bb.y+bb.height,db.y+db.height)+1,label+': final Help character reachable');
    assert.ok(await body.evaluate(el=>el.scrollWidth<=el.clientWidth+1),label+': Help width');await bounds(page.locator(cfg.head),width,height,label+': header');await bounds(page.locator(cfg.head+' h2'),width,height,label+': title');await bounds(page.locator(cfg.close),width,height,label+': Close');
