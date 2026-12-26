@@ -950,8 +950,8 @@ SOFTWARE.</pre>
     function formatReviewTime(us){ const seconds=Math.max(0,us/1e6); const minutes=Math.floor(seconds/60); return `${minutes}:${(seconds-minutes*60).toFixed(1).padStart(4,"0")}`; }
     function applyLanguage(lang){
       state.language=lang; document.documentElement.lang=lang; writeStorage("practice-mirror-language",lang);
-  const {tone,titleKey,copyKey,detail}=els.preflightNotice.dataset;
-  if(titleKey)showPreflight(tone,titleKey,copyKey,detail);
+      const {tone,titleKey,copyKey,detail}=els.preflightNotice.dataset;
+      if(titleKey)showPreflight(tone,titleKey,copyKey,detail);
       document.querySelectorAll("[data-i18n]").forEach(node=>{ const key=node.dataset.i18n; if(translations[lang][key]) node.textContent=translations[lang][key]; });
       document.querySelectorAll("[data-i18n-aria]").forEach(node=>{ const key=node.dataset.i18nAria; if(translations[lang][key]) node.setAttribute("aria-label",translations[lang][key]); });
       document.querySelectorAll("[data-i18n-title]").forEach(node=>{ const key=node.dataset.i18nTitle; if(translations[lang][key]) node.setAttribute("title",translations[lang][key]); });
@@ -1258,15 +1258,15 @@ SOFTWARE.</pre>
     }
 
     function showPreflight(tone,titleKey,copyKey,detail=""){
-  showNotice(els.preflightNotice,tone,t(titleKey),t(copyKey)+detail);
-  Object.assign(els.preflightNotice.dataset,{tone,titleKey,copyKey,detail});
-}
-function showUnsupported(tone,missing){
-  if(missing.includes("secure-context")) return showPreflight(tone,"unsupportedTitle","secureCopy");
-  if(missing.includes("getUserMedia")) return showPreflight(tone,"cameraDeniedTitle","noCameraApi");
-  showPreflight(tone,"unsupportedTitle","unsupportedCopy"," ("+missing.join(", ")+")");
-}
-function capabilityReport(){
+      showNotice(els.preflightNotice,tone,t(titleKey),t(copyKey)+detail);
+      Object.assign(els.preflightNotice.dataset,{tone,titleKey,copyKey,detail});
+    }
+    function showUnsupported(tone,missing){
+      if(missing.includes("secure-context")) return showPreflight(tone,"unsupportedTitle","secureCopy");
+      if(missing.includes("getUserMedia")) return showPreflight(tone,"cameraDeniedTitle","noCameraApi");
+      showPreflight(tone,"unsupportedTitle","unsupportedCopy"," ("+missing.join(", ")+")");
+    }
+    function capabilityReport(){
       const missing=[];
       if(!window.isSecureContext) missing.push("secure-context");
       if(!navigator.mediaDevices?.getUserMedia) missing.push("getUserMedia");
