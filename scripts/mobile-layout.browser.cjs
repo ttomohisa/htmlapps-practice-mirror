@@ -25,7 +25,7 @@ async function main(){
    assert.equal(await page.locator('.version-badge').count(),0,label+': no header version');assert.equal((await page.locator(cfg.version).textContent()).trim(),cfg.value,label+': footer version');
    assert.equal((await page.locator(cfg.badge).textContent()).trim(),language==='ja'?'完全ローカル処理':'Fully local processing');
    if(await page.locator('.local-badge').isVisible())assert.ok(await page.locator('.local-badge').evaluate(el=>{const b=el.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el.querySelector('span'));return b.left>=0&&b.right<=innerWidth&&el.scrollWidth<=el.clientWidth+1&&[...range.getClientRects()].every(r=>r.left>=b.left-1&&r.right<=b.right+1&&r.top>=b.top-1&&r.bottom<=b.bottom+1);}),label+': rendered badge fits');
-   assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820,label+': existing footer visibility');
+   assert.equal(await page.locator('body > footer').isVisible(),page.viewportSize().width > 820 && !compact,label+': hide footer on phones including short touch landscape');
    assert.equal(await page.locator('.build-details').count(),1);assert.equal(await page.locator('main .build-details').count(),0);assert.equal(await page.locator('#buildVersion').textContent(),cfg.value.slice(1));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
    await page.locator('#helpButton').focus();await page.keyboard.press('Enter');const body=page.locator('#helpDialog > .dialog-body');

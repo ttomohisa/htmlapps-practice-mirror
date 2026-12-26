@@ -17,7 +17,7 @@ test('app information is the unique final Help body item, with no header version
  assert.ok(source.includes(fs.readFileSync(path.join(root,'LICENSE'),'utf8').trimEnd()));
 });
 test('compact and Review states hide only footer metadata, not Help app information',()=>{
- assert.match(source,/@media \(max-width:760px\), \(orientation:landscape\) and \(max-height:620px\) and \(pointer:coarse\)\{\s*:root\{[^}]*\}footer\{display:none\}/);
+ assert.match(source,/@media \(max-width:760px\), \(orientation:landscape\) and \(max-height:620px\) and \(pointer:coarse\)\{\s*:root\{[^}]*\}footer\[data-bk-footer\]\{display:none\}/);
  assert.match(source,/body\.review-active footer\{display:none\}/);
  // Only match rules targeting the disclosure itself, not its native summary marker.
  for (const rule of source.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
