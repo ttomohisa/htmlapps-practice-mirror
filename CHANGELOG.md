@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.1] - 2026-12-26
+
+- Distinguish insecure pages from a missing camera API or denied permission. Refresh the current instructions when switching languages.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.

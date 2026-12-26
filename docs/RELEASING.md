@@ -2,17 +2,17 @@
 
 The owner merges PRs. Never tag the unmerged PR as a release.
 
-## v1.2.0
+## v1.2.1
 
-PR #17 uses the existing `.github/workflows/release.yml`. After merging to `main`, the workflow builds and verifies that exact commit, runs unit and Chromium browser tests, and prepares:
+This release uses the existing `.github/workflows/release.yml`. After merging to `main`, the workflow builds and verifies that exact commit, runs unit and Chromium browser tests, and prepares:
 
 - `practice-mirror.html`
 - `practice-mirror.self-extract.html`
 - `SHA256SUMS`
 
-A separate job with `contents:write` creates `v1.2.0` at the tested main commit. It uploads the three assets to a draft GitHub Release and publishes only after every upload succeeds. PR validation has read-only permissions and cannot publish. No extra repository secret is required beyond `GITHUB_TOKEN`; repository/organization policies must permit the workflow's write permission.
+A separate job with `contents:write` creates `v1.2.1` at the tested main commit. It uploads the three assets to a draft GitHub Release and publishes only after every upload succeeds. PR validation has read-only permissions and cannot publish. No extra repository secret is required beyond `GITHUB_TOKEN`; repository/organization policies must permit the workflow's write permission.
 
-The release notes are `docs/releases/v1.2.0.md`. Read the pending physical-device items in `RELEASE_CHECKLIST.md` before merging. Physical-camera, orientation, pinch and sustained-load checks remain separate from Chromium CI.
+The release notes are `docs/releases/v1.2.1.md`. Read the pending physical-device items in `RELEASE_CHECKLIST.md` before merging. Physical-camera, orientation, pinch and sustained-load checks remain separate from Chromium CI.
 
 ## Subsequent versions and retries
 
