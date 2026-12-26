@@ -3,7 +3,7 @@
   "name": "Practice Mirror",
   "nameJa": "Practice Mirror",
   "slug": "practice-mirror",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A local delayed camera mirror for self-practice with adjustable live delay, zoomable Review, guides, and seekable local clip saving.",
   "descriptionJa": "カメラ映像を遅らせてフォームを確認。練習中の遅延変更、拡大表示、区間の繰り返し再生・保存ができます。",
   "defaultLanguage": "auto",

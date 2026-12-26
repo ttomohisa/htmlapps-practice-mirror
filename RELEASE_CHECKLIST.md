@@ -1,4 +1,4 @@
-# Practice Mirror v1.2.0 — Release Checklist
+# Practice Mirror v1.2.1 — Release Checklist
 
 The checkboxes are owner review gates; current automated results are shown on the PR. Automated Chromium/emulated viewports are distinct from physical-device checks. Do not mark a device item complete without testing it. The owner decides when to merge; merging activates the main-only tag/Release workflow.
 
@@ -33,10 +33,10 @@ The checkboxes are owner review gates; current automated results are shown on th
 
 ## Release preparation
 
-- [ ] README/help/spec/CHANGELOG match v1.2.0 and the final behavior.
+- [ ] README/help/spec/CHANGELOG match v1.2.1 and the final behavior.
 - [ ] Four committed Japanese/English desktop/mobile screenshots are current.
 - [ ] Release notes include the physical-device and Android-noise verification limits.
 - [ ] Main-only publisher validates artifact commit and hashes before creating a tag.
 - [ ] Failed uploads leave a draft; retries never overwrite a published release or move a conflicting tag.
 
-After merge, confirm the release workflow publishes `v1.2.0` at its tested main commit with both HTML files and SHA256SUMS. Actual tag creation and GitHub upload/publication are intentionally not exercised from the unmerged PR.
+After merge, confirm the release workflow publishes `v1.2.1` at its tested main commit with both HTML files and SHA256SUMS. Actual tag creation and GitHub upload/publication are intentionally not exercised from the unmerged PR.
