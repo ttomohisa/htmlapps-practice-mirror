@@ -19,7 +19,7 @@ Target: Browser Kitty
 - Switching Japanese and English keeps the active camera request, stopped notice, pause, warm-up and Review preparation messages in sync with the current state. Preserve progress, durations and technical details.
 - During export, Cancel save discards the pending file and keeps the paused Review, selected range and edited filename. Back to practice cancels the export and rebuilds the delay. Stop cancels the export and releases the camera immediately. Keep Stop reachable on desktop, phones and in fullscreen.
 - Cancel, Stop, returning to practice and background suspension release temporary export resources. An interrupted export must never download a partial file or change the status of a later export, even if recording or WebM duration repair finishes late.
-- A completed WebM must contain playable video even for the shortest valid range. Wait for the recorder to start and capture the last frame before stopping. Keep cancellation available throughout.
+- A completed WebM must contain playable video even for the shortest valid range. Schedule the last frame at the selected endpoint so a slow decoder flush does not extend the clip. Wait for the recorder to start before stopping it. Keep cancellation available throughout.
 
 ## Product definition
 

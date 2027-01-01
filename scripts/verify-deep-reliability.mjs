@@ -487,7 +487,17 @@ try {
       window.VideoDecoder=new Proxy(NativeDecoder,{construct(target,args){
         const decoder=Reflect.construct(target,args);
         const nativeDecode=decoder.decode.bind(decoder);
+        const nativeFlush=decoder.flush.bind(decoder);
         decoder.decode=chunk=>{window.__decodeCalls+=1;return nativeDecode(chunk);};
+        // Delay completion after all output frames have been delivered. This
+        // extra time must not get recorded as a still image at the end.
+        decoder.flush=async()=>{
+          await nativeFlush();
+          if(deepTest.state.exportJob?.recorder?.state==='recording'){
+            __harness.heldFinalFlush=true;
+            await new Promise(resolve=>setTimeout(resolve,550));
+          }
+        };
         return decoder;
       }});
       return {count:r.packets.length,duration:r.durationUs/1e6,tailStart:first+shift,tailEnd:end+shift};
@@ -501,6 +511,7 @@ try {
       f.page.locator('#saveClipButton').click()
     ]);
     const media=await inspectSavedClip(f,file);
+    assert.equal(await f.page.evaluate(()=>__harness.heldFinalFlush),true);
     assert.ok(media.bytes>1000,'empty WebM export');
     assert.ok(media.duration>0.65&&media.duration<1.4,JSON.stringify(media));
     assert.ok(Math.abs(media.seeked-0.5)<0.2,JSON.stringify(media));
