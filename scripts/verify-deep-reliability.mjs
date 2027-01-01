@@ -149,6 +149,31 @@ async function expectRecordingReleased(f){
   assert.deepEqual(f.pageErrors,[]);
   assert.deepEqual(f.external,[]);
 }
+async function inspectSavedClip(f,file){
+  const bytes=await readFile(await file.path());
+  assert.ok(bytes.byteLength>0,'empty WebM export');
+  const media=await f.page.evaluate(async base64=>{
+    const array=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+    const url=URL.createObjectURL(new Blob([array],{type:'video/webm'}));
+    const video=document.createElement('video');video.preload='auto';video.muted=true;video.src=url;
+    try{
+      await new Promise((resolve,reject)=>{
+        const t=setTimeout(()=>reject(new Error('video frame timeout')),8000);
+        video.onloadeddata=()=>{clearTimeout(t);resolve();};
+        video.onerror=()=>{clearTimeout(t);reject(Error('bad WebM'));};
+      });
+      const duration=video.duration,seek=Math.min(0.5,duration/2);
+      await new Promise((resolve,reject)=>{
+        const t=setTimeout(()=>reject(new Error('seek timeout')),8000);
+        video.onseeked=()=>{clearTimeout(t);resolve();};
+        video.currentTime=seek;
+      });
+      return {duration,seeked:video.currentTime,width:video.videoWidth,height:video.videoHeight};
+    }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url);}
+  },bytes.toString('base64'));
+  assert.ok(media.width>0&&media.height>0&&Number.isFinite(media.duration)&&media.duration>0,JSON.stringify(media));
+  return {...media,bytes:bytes.byteLength};
+}
 async function checked(name,fn){
   const started=Date.now();
   await fn();
@@ -409,6 +434,29 @@ try {
     await f.context.close();f=null;
   });
 
+  await checked('the shortest selectable range produces a decodable, seekable WebM',async()=>{
+    f=await fixture();
+    const {page}=f;
+    await openClip(f);
+    const seconds=await page.evaluate(()=>Math.ceil(deepTest.state.frameIntervalUs/1000)/1000);
+    await page.locator('#rangeDetails > summary').click();
+    await page.locator('#rangeEndInput').fill(String(seconds));
+    await page.locator('#rangeEndInput').blur();
+    assert.equal(await page.evaluate(()=>deepTest.state.review.rangeEndUs),Math.round(seconds*1e6));
+    const [file]=await Promise.all([
+      page.waitForEvent('download',{timeout:15000}),
+      page.locator('#saveClipButton').click()
+    ]);
+    const media=await inspectSavedClip(f,file);
+    assert.ok(media.duration<1&&media.seeked>0,JSON.stringify(media));
+    await page.locator('#sessionStopButton').tap();
+    await expectIdle(f);
+    assert.deepEqual(f.downloads,['my-retry.webm']);
+    assert.deepEqual(f.external,[]);
+    assert.deepEqual(f.pageErrors,[]);
+    await f.context.close();f=null;
+  });
+
   await checked('180-second equivalent synthetic history exports a short tail using real WebCodecs and MediaRecorder',async()=>{
     f=await fixture();
     await practice(f,3);
@@ -452,27 +500,8 @@ try {
       f.page.waitForEvent('download',{timeout:25000}),
       f.page.locator('#saveClipButton').click()
     ]);
-    const bytes=await readFile(await file.path());
-    assert.ok(bytes.byteLength>1000,'empty WebM export');
-    const media=await f.page.evaluate(async base64=>{
-      const array=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
-      const url=URL.createObjectURL(new Blob([array],{type:'video/webm'}));
-      const video=document.createElement('video');video.preload='metadata';video.muted=true;video.src=url;
-      try{
-        await new Promise((resolve,reject)=>{
-          const t=setTimeout(()=>reject(new Error('metadata timeout')),8000);
-          video.onloadedmetadata=()=>{clearTimeout(t);resolve();};
-          video.onerror=()=>{clearTimeout(t);reject(Error('bad WebM'));};
-        });
-        const duration=video.duration,seek=Math.min(0.5,duration/2);
-        await new Promise((resolve,reject)=>{
-          const t=setTimeout(()=>reject(new Error('seek timeout')),8000);
-          video.onseeked=()=>{clearTimeout(t);resolve();};
-          video.currentTime=seek;
-        });
-        return {duration,seeked:video.currentTime};
-      }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url);}
-    },bytes.toString('base64'));
+    const media=await inspectSavedClip(f,file);
+    assert.ok(media.bytes>1000,'empty WebM export');
     assert.ok(media.duration>0.65&&media.duration<1.4,JSON.stringify(media));
     assert.ok(Math.abs(media.seeked-0.5)<0.2,JSON.stringify(media));
     const decoded=await f.page.evaluate(()=>window.__decodeCalls);

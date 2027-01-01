@@ -1696,7 +1696,8 @@ SOFTWARE.</pre>
         await drawExportStartFrame(exportCanvas,packets,decoderConfig,visibleStartUs,job);
         if(job!==state.exportJob) return;
         job.stream=exportCanvas.captureStream(fps);
-        if(!job.stream.getVideoTracks().length) throw new Error("Canvas capture track is unavailable");
+        const [captureTrack]=job.stream.getVideoTracks();
+        if(!captureTrack) throw new Error("Canvas capture track is unavailable");
 
         let format=null,mediaError=null;
         for(const candidate of formats){
@@ -1710,6 +1711,7 @@ SOFTWARE.</pre>
         if(!recorder||!format) throw new Error("No usable MediaRecorder format");
 
         const chunks=[];
+        const recorderStarted=new Promise(resolve=>recorder.addEventListener("start",resolve,{once:true}));
         const recorderStopped=new Promise(resolve=>{
           recorder.addEventListener("dataavailable",event=>{
             if(job===state.exportJob&&event.data?.size) chunks.push(event.data);
@@ -1722,6 +1724,12 @@ SOFTWARE.</pre>
         });
 
         const exportContext=exportCanvas.getContext("2d",{alpha:false});
+        function captureCurrentFrame(){
+          // A short range may have no new decoder output between its endpoints.
+          // Canvas capture needs a paint even when the image has not changed.
+          captureTrack.requestFrame?.();
+          exportContext.drawImage(exportCanvas,0,0);
+        }
         const decoder=new VideoDecoder({
           output:frame=>{
             try{
@@ -1745,6 +1753,7 @@ SOFTWARE.</pre>
 
         recorder.start();
         const startPerformance=performance.now();
+        captureCurrentFrame();
 
         for(;packetIndex<packets.length;packetIndex+=1){
           const packet=packets[packetIndex];
@@ -1759,6 +1768,20 @@ SOFTWARE.</pre>
 
         await decoder.flush();
         await waitUntilExport(startPerformance+durationUs/1000,job);
+        // A recorder can still be starting when a one-frame range ends. Stopping
+        // it then can yield a nonempty WebM header with no video. Keep the
+        // original playback clock and only wait here if startup is still pending.
+        let startTimeout;
+        try{
+          await Promise.race([recorderStarted,recorderStopped,new Promise((_,reject)=>{
+            startTimeout=window.setTimeout(()=>reject(new Error("Recorder did not start")),5000);
+          })]);
+        }finally{ clearTimeout(startTimeout); }
+        if(job!==state.exportJob) return;
+        if(mediaError) throw mediaError;
+        if(recorder.state!=="recording") throw new Error("Recorder stopped unexpectedly");
+        captureCurrentFrame();
+        await waitUntilExport(performance.now()+1000/fps,job);
         if(mediaError) throw mediaError;
         setExportProgress(100);
 
