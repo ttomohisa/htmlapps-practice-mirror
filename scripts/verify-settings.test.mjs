@@ -45,7 +45,7 @@ function harness(saved = {}) {
     requestAnimationFrame: callback => callback(), renderGuides() {}, updateReviewUI() {}, applyMirror() {}, setPracticeToolsOpen() {},
   });
   const constants = source.slice(source.indexOf("    const translations ="), source.indexOf("    const $ ="));
-  const functions = ["readStorage", "writeStorage", "t", "applyLanguage", "updateDelayLabels", "setDelaySeconds", "normalizeCustomDelay", "updateReviewSettingsUI", "setReviewSeconds", "normalizeReviewSeconds"].map(declaration).join("\n");
+  const functions = ["readStorage", "writeStorage", "t", "localizeText", "applyLanguage", "updateDelayLabels", "setDelaySeconds", "normalizeCustomDelay", "updateReviewSettingsUI", "setReviewSeconds", "normalizeReviewSeconds"].map(declaration).join("\n");
   vm.runInContext(`${constants}\n${functions}\nfunction updatePhaseUI(){ updateDelayLabels(); }`, context);
   const listeners = source.split("\n").filter(line => /addEventListener/.test(line) && /data-review-seconds|customDelayTrigger\.addEventListener|customDelayInput\.addEventListener|reviewSecondsInput\.addEventListener/.test(line)).join("\n");
   vm.runInContext(listeners, context);

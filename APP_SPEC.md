@@ -1,17 +1,24 @@
 # Practice Mirror — Application Specification
 
-Status: v1.1.0 release candidate (pending owner merge)
-Current version: v1.1.0
+Status: Released
+Current version: v1.2.1
 Target: Browser Kitty
 
-## Current v1.1.0 behavior
+## Current behavior (v1.2.1)
 
-- Start camera opens a live positioning preview; Start practice begins delayed processing.
-- Review freezes the displayed frame and includes preceding history up to the configured maximum. Delay and Review history are independent; retained compressed history includes the delay and is bounded by time, packet count and 64 MiB.
-- Review opens paused at the displayed endpoint. Select a range for looping or original-speed, seekable WebM export. Export excludes audio, guides and display mirroring.
-- Phone controls use a flat media workspace; short landscape puts controls beside the aspect-preserving video. Review stays visible when auxiliary tools auto-hide.
+- Start camera opens a live positioning preview. Start practice begins delayed processing. Changing the delay (1–30 seconds) during practice keeps the camera active and rebuilds the buffer and Review history.
+- Review becomes available once the displayed frame has decodable history spanning at least one frame interval. The 10–180 second setting limits how much can be reviewed and defaults to 10 seconds. Even a short clip can be reviewed. Retained compressed history includes the delay and is bounded by time, packet count and 64 MiB.
+- Review opens paused at the displayed endpoint. Zoom (1–4×) and pan affect only the display. Select a range for looping or original-speed, seekable WebM export. Export excludes audio, guides and display mirroring.
+- Phone sessions use a dark media workspace with direct Stop and Fullscreen controls. Short landscape puts controls beside the aspect-preserving video. Review stays visible when auxiliary tools auto-hide.
 - Guide movement requires explicit editing. Returning to practice rebuilds the delay while showing the live view.
-- Earlier version sections below describe historical behavior; release verification uses the current behavior above and RELEASE_CHECKLIST.md.
+- Distinguish insecure pages from a missing camera API or denied permission. Refresh the current instructions when switching languages.
+- Earlier version sections below describe historical behavior. Release verification uses the current behavior above and RELEASE_CHECKLIST.md.
+
+## Unreleased interaction fixes
+
+- Switching Japanese and English keeps the active camera request, stopped notice, pause, warm-up and Review preparation messages in sync with the current state. Preserve progress, durations and technical details.
+- During export, Cancel save discards the pending file and keeps the paused Review, selected range and edited filename. Back to practice cancels the export and rebuilds the delay. Stop cancels the export and releases the camera immediately. Keep Stop reachable on desktop, phones and in fullscreen.
+- Cancel, Stop, returning to practice and background suspension release temporary export resources. An interrupted export must never download a partial file or change the status of a later export, even if recording or WebM duration repair finishes late.
 
 ## Product definition
 
@@ -23,7 +30,6 @@ Move → delayed view → Review if needed → adjust → move again.
 
 - Show the version in the desktop footer and in About this app at the end of Help. Keep the localized processing note accessible.
 - Make About this app available even when reviewing footage or using a short screen.
-- No camera, codec, export, permission, or version changes.
 
 ## v1.1.0 responsive polish
 
@@ -49,7 +55,7 @@ Move → delayed view → Review if needed → adjust → move again.
 v1.0.0 promotes the validated v0.9.0 release-candidate behavior without adding a new product category.
 
 - Delayed Practice: 3 / 5 / 10 / 15 second presets and custom 1–30 seconds.
-- Review history: default 10 seconds, configurable 10–180 seconds, available after about 10 seconds.
+- Review history: default 10 seconds, configurable 10–180 seconds.
 - Review playback: 0.25x / 0.5x / 1x / 2x, seek, frame stepping, key-frame-safe decoder restart.
 - Review export: seekable WebM with embedded `fix-webm-duration` 1.0.6.
 - Guides, Mirror, camera switching, Fullscreen, Screen Wake Lock.
@@ -110,7 +116,3 @@ Range fields show milliseconds and preserve exact microsecond timestamps when an
 - Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
 - Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
 - Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.
-
-## v1.2.1 — Interaction requirements
-
-Distinguish insecure pages from a missing camera API or denied permission. Refresh the current instructions when switching languages.

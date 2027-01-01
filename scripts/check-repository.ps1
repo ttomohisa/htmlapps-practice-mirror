@@ -246,7 +246,6 @@ $practiceMirrorReviewDurationTokens = @(
   'reviewSeconds:10',
   'id="reviewSecondsInput"',
   'min="10" max="180"',
-  "MIN_REVIEW_READY_US = 10_000_000",
   "REVIEW_HISTORY_MARGIN_US = 4_000_000",
   "reviewTargetDurationUs",
   "reviewHistoryKeepUs",

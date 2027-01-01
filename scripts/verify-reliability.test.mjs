@@ -37,11 +37,11 @@ test("Wake Lock acquisition is deduplicated and released if Stop wins the race",
 test("background phase changes immediately without waiting for Wake Lock release",async()=>{
   const state={
     phase:"practice",reliability:{suspended:false,suspendedFrom:null},
-    exportGeneration:0,exporting:false,generation:3,encodedQueue:[1],historyPackets:[2],reviewReady:true
+    generation:3,encodedQueue:[1],historyPackets:[2],reviewReady:true
   };
   let releases=0,stopped=0;
   const context=execute(extract("    async function suspendSessionForBackground(){","    async function resumeSessionFromBackground(){"),{
-    state,stopReliabilityWatchdog(){stopped+=1;},clearControlsAutoHide(){},
+    state,finishReviewExport(){},stopReliabilityWatchdog(){stopped+=1;},clearControlsAutoHide(){},
     setControlsHidden(){},cancelLiveLoops(){},disposeLiveCodecs(){},
     clearReviewState(){},pauseReview(){},disposeReviewDecoder(){},
     setOverlay(){},updatePhaseUI(){},updateReviewUI(){},updateExportUI(){},
