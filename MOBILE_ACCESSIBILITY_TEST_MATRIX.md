@@ -1,4 +1,4 @@
-# Practice Mirror v1.0.0 — Mobile & Accessibility Test Matrix
+# Practice Mirror — Mobile & Accessibility Test Matrix
 
 Record browser/device, viewport or orientation, language, result, and notes for each case.
 
@@ -61,7 +61,7 @@ Using touch/device emulation and at least one physical phone:
 - Back to Practice,
 - seek bar,
 - filename,
-- Save,
+- Save and Cancel save,
 - guide lines.
 
 Verify practical target size is about 44px or larger.
@@ -126,6 +126,8 @@ Verify:
 - degraded Review disables broken playback/seek/save controls,
 - Back to Practice remains reachable,
 - export progress has an accessible label,
+- Cancel save retains the Review range and filename and returns focus to Save,
+- Stop remains accessible while saving, including in fullscreen, and releases the camera without downloading a file,
 - filename is associated with export explanation.
 
 ## H. Form validation
@@ -165,7 +167,7 @@ Verify:
 
 Repeat core Start → Practice → Review → Back flow in Japanese and English.
 
-Verify visible labels and accessible names change together.
+Verify visible labels and accessible names change together. Switch languages during a camera request, warm-up, background pause, Review preparation and saving, then again after Stop. Verify the current message and progress are preserved.
 
 ## J. Reduced motion
 
@@ -181,4 +183,4 @@ Verify:
 
 Also complete the relevant items in `RELIABILITY_TEST_MATRIX.md`.
 
-This matrix is part of the v1.0.0 release validation and does not replace the long-session reliability gate.
+Run this matrix alongside the long-session reliability checks for each release.

@@ -35,7 +35,7 @@
     .mirror-panel{display:none;min-height:0}.mirror-panel.active{display:block}.stage-shell{position:relative;overflow:hidden;border-radius:15px;background:#111;aspect-ratio:16/9;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}.stage-canvas{display:block;width:100%;height:100%;object-fit:contain;background:#111;transform-origin:center center}.stage-canvas.mirrored{transform:scaleX(-1)}.guide-layer{position:absolute;inset:0;pointer-events:none}.guide-line{position:absolute;z-index:2;margin:0;padding:0;border:0;background:transparent;pointer-events:auto;touch-action:none}.guide-line.vertical{top:0;bottom:0;width:44px;left:calc(var(--guide-position) * 1%);transform:translateX(-50%);cursor:ew-resize;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.96) calc(50% - 1px),rgba(255,255,255,.96) calc(50% + 1px),transparent calc(50% + 1px));filter:drop-shadow(0 0 2px rgba(0,0,0,.78))}.guide-line.horizontal{left:0;right:0;height:44px;top:calc(var(--guide-position) * 1%);transform:translateY(-50%);cursor:ns-resize;background:linear-gradient(180deg,transparent calc(50% - 1px),rgba(255,255,255,.96) calc(50% - 1px),rgba(255,255,255,.96) calc(50% + 1px),transparent calc(50% + 1px));filter:drop-shadow(0 0 2px rgba(0,0,0,.78))}.guide-line:focus-visible{outline:2px solid #fff;outline-offset:-2px}.camera-source{position:absolute;width:1px;height:1px;left:-10000px;top:-10000px;opacity:0;pointer-events:none}.stage-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}.warmup-card,.error-card{width:min(420px,calc(100% - 32px));padding:18px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(20,22,21,.76);color:#fff;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);backdrop-filter:blur(10px)}.warmup-title,.error-title{margin:0;font-size:17px}.warmup-copy,.error-copy{margin:7px 0 0;color:rgba(255,255,255,.78);font-size:13px}.progress{height:7px;margin-top:15px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.14)}.progress-bar{width:0;height:100%;background:#fff;border-radius:inherit;transition:width .16s linear}.warmup-count{margin-top:8px;font-variant-numeric:tabular-nums;font-size:12px;color:rgba(255,255,255,.76)}
     .stage-status{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:999px;background:rgba(20,22,21,.66);color:#fff;font-size:12px;font-weight:760;backdrop-filter:blur(9px);pointer-events:none}.status-dot{width:8px;height:8px;border-radius:50%;background:#fff}.stage-status[data-state="practice"] .status-dot{background:#7ee0b6}.stage-status[data-state="review"] .status-dot{background:#ffd27a}.stage-status[data-state="error"] .status-dot{background:#ffb4ab}.stage-status[data-state="warming"] .status-dot{animation:pulse 1.1s ease-in-out infinite}
     .stage-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.stage-summary{display:flex;align-items:center;gap:10px;min-width:0}.stage-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.delay-chip{display:inline-flex;align-items:center;min-height:38px;padding:7px 11px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800}.engine-meta{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:740;cursor:pointer}.secondary-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.secondary-button:disabled{opacity:.48;cursor:not-allowed}.secondary-button svg{width:17px;height:17px;flex:0 0 auto}.review-button{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-soft);color:var(--accent)}.review-button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 70%,#fff)}
-    .review-controls{margin-top:10px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm)}.review-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.review-head-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}.review-copy{min-width:0}.review-title{display:block;font-size:15px}.review-subtitle{display:block;margin-top:1px;color:var(--muted);font-size:11px}.review-transport{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:10px}.play-button{min-width:132px;border-color:var(--accent);background:var(--accent);color:#fff}.play-button:hover{border-color:var(--accent-hover);background:var(--accent-hover)}.rate-group{display:grid;grid-template-columns:repeat(4,minmax(54px,1fr));gap:5px}.rate-button{min-width:54px;padding-inline:10px}.rate-button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.seek-wrap{display:block;margin-top:8px}.review-seek{width:100%;min-height:36px;margin:0;accent-color:var(--accent);cursor:pointer;touch-action:pan-x}.review-time{display:flex;justify-content:space-between;gap:12px;margin-top:0;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.review-preparing .review-controls{opacity:.65;pointer-events:none}.practice-tools{margin-top:10px}.tools-toggle-button{display:none;width:100%;justify-content:space-between}.tools-toggle-button svg{transition:transform .16s ease}.practice-tools.tools-open .tools-toggle-button svg{transform:rotate(180deg)}.stage-tool-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:0;transition:opacity .2s ease,transform .2s ease}.stage-controls{transition:opacity .2s ease,transform .2s ease}.tool-button{min-height:44px;padding:8px 11px;font-size:12px;min-width:0}.tool-button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.mirror-panel.controls-hidden .practice-tools{opacity:0;transform:translateY(7px);pointer-events:none}.mirror-panel:fullscreen{width:100%;height:100%;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--bg);overflow:auto}.mirror-panel:fullscreen .stage-shell{width:min(100%,calc((100dvh - 180px) * 16 / 9));margin-inline:auto;aspect-ratio:16/9}.mirror-panel:fullscreen .practice-tools,.mirror-panel:fullscreen .stage-controls,.mirror-panel:fullscreen .review-controls,.mirror-panel:fullscreen .notice,.mirror-panel:fullscreen .diagnostics{width:min(100%,calc((100dvh - 180px) * 16 / 9));margin-left:auto;margin-right:auto}.mirror-panel:fullscreen .stage-controls{justify-content:center}.mirror-panel:fullscreen .stage-actions{margin-left:0}.mirror-panel:fullscreen .stage-status{top:14px;left:14px}.frame-group{display:flex;align-items:center;justify-content:center;gap:6px}.frame-button{width:44px;min-width:44px;padding:0}.frame-button svg{width:18px;height:18px}.review-export-details{margin-top:8px;border-top:1px solid var(--line)}.review-export-details summary{padding:9px 2px 2px;color:var(--muted);font-size:11px;font-weight:760;cursor:pointer;list-style:none}.review-export-details summary::-webkit-details-marker{display:none}.review-export-details summary::before{content:"＋";display:inline-block;width:18px;color:var(--accent);font-weight:900}.review-export-details[open] summary::before{content:"−"}.export-panel{margin-top:6px;padding-top:8px}.export-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.export-field{display:grid;gap:5px;flex:1 1 260px;min-width:0}.export-label{color:var(--muted);font-size:11px;font-weight:760}.filename-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.filename-control:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 20%,transparent)}.filename-input{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:0;outline:0;background:transparent;color:var(--text);text-overflow:ellipsis}.filename-extension{padding:0 10px;color:var(--muted);font-size:12px;user-select:none}.save-clip-button{flex:0 0 auto}.export-meta{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.55}.export-progress{display:grid;gap:6px;margin-top:10px}.export-progress progress{width:100%;height:8px;accent-color:var(--accent)}.export-progress-text{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+    .review-controls{margin-top:10px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm)}.review-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}.review-head-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}.review-copy{min-width:0}.review-title{display:block;font-size:15px}.review-subtitle{display:block;margin-top:1px;color:var(--muted);font-size:11px}.review-transport{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:10px}.play-button{min-width:132px;border-color:var(--accent);background:var(--accent);color:#fff}.play-button:hover{border-color:var(--accent-hover);background:var(--accent-hover)}.rate-group{display:grid;grid-template-columns:repeat(4,minmax(54px,1fr));gap:5px}.rate-button{min-width:54px;padding-inline:10px}.rate-button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.seek-wrap{display:block;margin-top:8px}.review-seek{width:100%;min-height:36px;margin:0;accent-color:var(--accent);cursor:pointer;touch-action:pan-x}.review-time{display:flex;justify-content:space-between;gap:12px;margin-top:0;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.review-preparing .review-controls{opacity:.65;pointer-events:none}.practice-tools{margin-top:10px}.tools-toggle-button{display:none;width:100%;justify-content:space-between}.tools-toggle-button svg{transition:transform .16s ease}.practice-tools.tools-open .tools-toggle-button svg{transform:rotate(180deg)}.stage-tool-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:0;transition:opacity .2s ease,transform .2s ease}.stage-controls{transition:opacity .2s ease,transform .2s ease}.tool-button{min-height:44px;padding:8px 11px;font-size:12px;min-width:0}.tool-button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.mirror-panel.controls-hidden .practice-tools{opacity:0;transform:translateY(7px);pointer-events:none}.mirror-panel:fullscreen{width:100%;height:100%;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--bg);overflow:auto}.mirror-panel:fullscreen .stage-shell{width:min(100%,calc((100dvh - 180px) * 16 / 9));margin-inline:auto;aspect-ratio:16/9}.mirror-panel:fullscreen .practice-tools,.mirror-panel:fullscreen .stage-controls,.mirror-panel:fullscreen .review-controls,.mirror-panel:fullscreen .notice,.mirror-panel:fullscreen .diagnostics{width:min(100%,calc((100dvh - 180px) * 16 / 9));margin-left:auto;margin-right:auto}.mirror-panel:fullscreen .stage-controls{justify-content:center}.mirror-panel:fullscreen .stage-actions{margin-left:0}.mirror-panel:fullscreen .stage-status{top:14px;left:14px}.frame-group{display:flex;align-items:center;justify-content:center;gap:6px}.frame-button{width:44px;min-width:44px;padding:0}.frame-button svg{width:18px;height:18px}.review-export-details{margin-top:8px;border-top:1px solid var(--line)}.review-export-details summary{padding:9px 2px 2px;color:var(--muted);font-size:11px;font-weight:760;cursor:pointer;list-style:none}.review-export-details summary::-webkit-details-marker{display:none}.review-export-details summary::before{content:"＋";display:inline-block;width:18px;color:var(--accent);font-weight:900}.review-export-details[open] summary::before{content:"−"}.export-panel{margin-top:6px;padding-top:8px}.export-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.export-field{display:grid;gap:5px;flex:1 1 260px;min-width:0}.export-label{color:var(--muted);font-size:11px;font-weight:760}.filename-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.filename-control:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 20%,transparent)}.filename-input{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:0;outline:0;background:transparent;color:var(--text);text-overflow:ellipsis}.filename-extension{padding:0 10px;color:var(--muted);font-size:12px;user-select:none}.save-clip-button{flex:0 0 auto}.export-meta{margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.55}.export-progress{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;scroll-margin-block:8px}.export-status{display:grid;gap:6px;flex:1 1 128px;min-width:0}.export-progress progress{width:100%;height:8px;accent-color:var(--accent)}.export-progress-text{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
     .review-duration-presets{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.review-duration-preset{min-width:0;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:12px;font-weight:700;cursor:pointer}.review-duration-preset[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
     .notice{display:none;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-muted);font-size:13px}.notice.visible{display:block}.notice.warning{border-color:#e3c782;background:var(--warning-soft);color:#604000}.notice.error{border-color:#e4aaa6;background:#fff1f0;color:#7d231d}.notice strong{display:block;margin-bottom:3px}.notice p{margin:0}.notice-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
     .diagnostics{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}.diagnostics summary{padding:10px 12px;color:var(--muted);font-size:11px;font-weight:760;cursor:pointer}.detail-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:0 10px 10px}.detail-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.detail-card span{display:block;color:var(--muted);font-size:10px}.detail-card strong{display:block;margin-top:3px;font-size:13px;overflow-wrap:anywhere}
@@ -226,7 +226,7 @@
       body.session-active .brand-copy{min-width:0}
       body.session-active .brand-mark,body.session-active .brand-meta{display:none}
       body.session-active .brand-name{font-size:14px;font-weight:650}
-      body.session-active .header-actions{gap:0;margin-left:0;flex:none}
+      body.session-active .header-actions[data-bk-actions]{gap:0;margin-left:0;flex:none;--bk-control-color:var(--muted);--bk-control-hover:var(--text)}
       body.session-active .session-header-button{display:inline-grid;place-items:center;flex:0 0 44px;color:var(--text)}
       body.session-active .session-header-button:disabled{opacity:.4;cursor:not-allowed}
       body.session-active .header-icon-button,body.session-active .language-button{color:var(--muted)}
@@ -286,6 +286,10 @@
     @media(max-width:760px),(orientation:landscape) and (max-height:620px){
       .review-head,body.review-active .review-head{min-width:0}
       body.review-active .review-head-actions{width:100%;justify-content:space-between}
+      /* Compact sessions already have Stop in the header, except in fullscreen. */
+      .mirror-panel:not(:fullscreen) #reviewStopButton{display:none}
+      body.review-active .mirror-panel:fullscreen .review-head-actions{flex-wrap:wrap}
+      .review-head #reviewStopButton{width:auto;padding-inline:10px;font-size:12px}
       body.session-active #delayChip{min-height:44px}
       body.session-active .delay-dialog-actions .primary-button{background:#16624f;border-color:#16624f;color:#fff}
       body.session-active #activeDelayError{color:#ffb4ab}
@@ -521,7 +525,7 @@
               <span id="reviewSecondsError" class="review-length-error" role="status"></span>
             </div>
           </details>
-          <button id="startButton" class="primary-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg><span id="startButtonLabel" data-i18n="startButton">カメラを開始</span></button>
+          <button id="startButton" class="primary-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg><span id="startButtonLabel">カメラを開始</span></button>
           <div class="privacy-note">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.65 3.08 8.62 7.5 9.8 4.42-1.18 7.5-5.15 7.5-9.8V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
             <span data-i18n="privacyInline">カメラ映像は端末内で処理し、外部へ送信しません。</span>
@@ -640,7 +644,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span data-i18n="returnButton">練習に戻る</span>
               </button>
-
+              <button id="reviewStopButton" class="secondary-button" type="button" data-i18n="stopButton">終了</button>
             </div>
           </div>
           <label class="seek-wrap">
@@ -708,8 +712,11 @@
               </button>
             </div>
             <div id="exportProgress" class="export-progress" hidden>
-              <progress id="exportProgressBar" max="100" value="0" aria-labelledby="exportProgressText"></progress>
-              <span id="exportProgressText" class="export-progress-text"></span>
+              <div class="export-status">
+                <progress id="exportProgressBar" max="100" value="0" aria-labelledby="exportProgressText"></progress>
+                <span id="exportProgressText" class="export-progress-text"></span>
+              </div>
+              <button id="cancelExportButton" class="secondary-button" type="button" data-i18n="cancelExport">保存を中止</button>
             </div>
             <p id="exportMeta" class="export-meta"></p>
             </div>
@@ -751,18 +758,18 @@
       <!-- APP:HELP:BEGIN -->
       <div data-lang-block="ja">
         <h3>基本操作</h3>
-        <ol><li>遅延時間を選び、「カメラを開始」で利用を許可します。</li><li>今の映像で立ち位置を合わせます。カメラと左右反転を確認し、「練習を開始」を押します。</li><li>準備中は現在の映像、準備後は指定秒数前の映像が表示されます。練習中は秒数表示を押すと遅延時間を変更できます。カメラは止まりませんが、見返し履歴は消去され、遅延映像を準備し直します。</li><li>「見返す」を押すと、そのとき画面に映っていた場面で一時停止します。シーク・コマ送り・再生速度で確認できます。スマートフォンでは映像の下の再生位置と、中央の再生ボタンで操作します。「速度・保存」を押すと下の操作へ移動できます。履歴が短い場合は残っている範囲だけを使います。</li><li>見返し中はピンチや拡大・縮小ボタンで1〜4倍に拡大し、ドラッグで移動できます。倍率表示を押すと元に戻ります。拡大は表示だけに適用され、ガイド編集時は解除されます。</li><li>開始・終了を指定すると、その範囲を繰り返し再生・WebM保存できます。「繰り返す」はON／OFFで状態を表示します。保存は元の速度で、音声・ガイド・左右反転を含みません。</li><li>「設定」で終了やガイド編集を選べます。ガイドは編集を有効にしたときだけ移動できます。「練習に戻る」で遅延映像を作り直します。</li></ol>
+        <ol><li>遅延時間を選び、「カメラを開始」で利用を許可します。</li><li>今の映像で立ち位置を合わせます。カメラと左右反転を確認し、「練習を開始」を押します。</li><li>準備中は現在の映像、準備後は指定秒数前の映像が表示されます。練習中は秒数表示を押すと遅延時間を変更できます。カメラは止まりませんが、見返し履歴は消去され、遅延映像を準備し直します。</li><li>「見返す」を押すと、そのとき画面に映っていた場面で一時停止します。シーク・コマ送り・再生速度で確認できます。スマートフォンでは映像の下の再生位置と、中央の再生ボタンで操作します。「速度・保存」を押すと下の操作へ移動できます。履歴が短い場合は残っている範囲だけを使います。</li><li>見返し中はピンチや拡大・縮小ボタンで1〜4倍に拡大し、ドラッグで移動できます。倍率表示を押すと元に戻ります。拡大は表示だけに適用され、ガイド編集時は解除されます。</li><li>開始・終了を指定すると、その範囲を繰り返し再生・WebM保存できます。「繰り返す」はON／OFFで状態を表示します。保存は元の速度で、音声・ガイド・左右反転を含みません。</li><li>「保存を中止」を押すと、区間とファイル名を保ったまま見返しを続けられます。保存中に「練習に戻る」か「終了」を押しても、途中のファイルはダウンロードされません。「終了」でカメラが止まります。</li><li>「設定」でガイド編集を選べます。ガイドは編集を有効にしたときだけ移動できます。「練習に戻る」で遅延映像を作り直します。</li></ol>
         <h3>プライバシー</h3><p>カメラ映像とReview保存処理はブラウザ内だけで行います。外部API送信やアップロードは行いません。保存はユーザーが押したReviewクリップだけを端末へ書き出します。ランタイム通信はCSPで禁止しています。</p>
         <h3>対応ブラウザ</h3><p>カメラ、WebCodecs、<code>requestVideoFrameCallback()</code> が利用できるブラウザが必要です。必要な機能がない場合は開始前に案内します。</p>
-        <h3>キーボード・読み上げ</h3><p>「見返す」は練習中、常に表示します。設定などの補助操作は約4秒後に隠れ、映像をタップすると再表示します。Tabキーなどのキーボード操作中は補助操作も隠しません。ガイド線はフォーカス後に矢印キーで移動でき、Shift + 矢印で大きく移動、Home / Endで端へ移動、Delete / Backspaceで削除できます。Review開始や利用可能になったタイミングなど、重要な状態は読み上げ用の通知でも伝えます。</p><h3>現在の制限</h3><p>Review履歴を長くすると端末メモリ使用量が増えます。Review保存はシーク可能なWebMで、長いクリップは作成にクリップ時間と同程度かかる場合があります。カメラ・全画面・画面スリープ防止の挙動にはブラウザやOSによる差があります。</p>
+        <h3>キーボード・読み上げ</h3><p>「見返す」は練習中、常に表示します。設定などの補助操作は約4秒後に隠れ、映像をタップすると再表示します。Tabキーなどのキーボード操作中は補助操作も隠しません。ガイド線はフォーカス後に矢印キーで移動でき、Shift + 矢印で大きく移動、Home / Endで端へ移動、Delete / Backspaceで削除できます。Review開始や利用可能になったタイミングなど、重要な状態は読み上げ用の通知でも伝えます。</p><h3>現在の制限</h3><p>Review履歴を長くすると端末メモリ使用量が増えます。Review保存はシーク可能なWebMで、長いクリップは作成にクリップ時間と同程度かかる場合があります。端末の負荷が高いと、動画の長さが選択区間とずれることがあります。動画を読み取れない場合や、末尾が大きく欠けた場合はダウンロードせずにお知らせします。区間とファイル名はそのままで再度保存できます。カメラ・全画面・画面スリープ防止の挙動にはブラウザやOSによる差があります。</p>
         <h3>データ消失について</h3><p>遅延用の映像バッファは一時メモリにだけ保持されます。終了・再読み込み・タブを閉じると失われます。</p>
       </div>
       <div data-lang-block="en" hidden>
         <h3>Basic use</h3>
-        <ol><li>Choose a delay, select “Start camera”, and allow camera access.</li><li>Check your position in the live preview, camera and mirroring, then select “Start practice”.</li><li>Warm-up shows the live view. The delayed view appears when ready. Select the delay indicator during practice to change the delay. The camera stays on, but Review history is cleared while the new buffer is prepared.</li><li>“Review” pauses on the frame you were viewing. Seek, step frames or change playback speed. On phones, seek and playback controls sit below the video. Select “Speed / Save” to reach the additional controls. If less history is available, only the retained part is shown.</li><li>During Review, pinch or use the zoom buttons to magnify 1–4× and drag to pan. Select the magnification indicator to reset. Zoom affects the display only and resets when editing guides.</li><li>Set a start and end to loop or save that range as WebM. Loop displays ON or OFF. Exports use original speed without audio, guides or mirroring.</li><li>Open Settings to stop or edit guides. Guides move only in edit mode. “Back to practice” rebuilds the delay buffer.</li></ol>
+        <ol><li>Choose a delay, select “Start camera”, and allow camera access.</li><li>Check your position in the live preview, camera and mirroring, then select “Start practice”.</li><li>Warm-up shows the live view. The delayed view appears when ready. Select the delay indicator during practice to change the delay. The camera stays on, but Review history is cleared while the new buffer is prepared.</li><li>“Review” pauses on the frame you were viewing. Seek, step frames or change playback speed. On phones, seek and playback controls sit below the video. Select “Speed / Save” to reach the additional controls. If less history is available, only the retained part is shown.</li><li>During Review, pinch or use the zoom buttons to magnify 1–4× and drag to pan. Select the magnification indicator to reset. Zoom affects the display only and resets when editing guides.</li><li>Set a start and end to loop or save that range as WebM. Loop displays ON or OFF. Exports use original speed without audio, guides or mirroring.</li><li>Choose “Cancel save” to keep reviewing with the same range and filename. “Back to practice” and “Stop” also cancel a pending save without downloading a partial file. “Stop” turns off the camera.</li><li>Open Settings to edit guides. Guides move only in edit mode. “Back to practice” rebuilds the delay buffer.</li></ol>
         <h3>Privacy</h3><p>Camera frames and Review export are processed only in this browser. Nothing is uploaded or sent to an external API. A file is created only when you explicitly save a Review clip. Runtime network access is blocked by CSP.</p>
         <h3>Browser requirements</h3><p>A browser with camera access, WebCodecs, and <code>requestVideoFrameCallback()</code> is required. Missing capabilities are reported before the camera starts.</p>
-        <h3>Keyboard & screen readers</h3><p>Review remains visible throughout practice. Auxiliary controls hide after about 4 seconds; tap the video to reveal them. They stay visible during keyboard navigation. Focus a guide and use Arrow keys to move it, Shift + Arrow for larger moves, Home / End for an edge, and Delete / Backspace to remove it. Important state changes such as Review availability and Review start are also announced through a dedicated status region.</p><h3>Current limitations</h3><p>Longer Review history uses more device memory. Review export produces seekable WebM and a long clip can take about its duration to create. Camera, fullscreen, screen wake lock, and background behavior can vary by browser and operating system.</p>
+        <h3>Keyboard & screen readers</h3><p>Review remains visible throughout practice. Auxiliary controls hide after about 4 seconds; tap the video to reveal them. They stay visible during keyboard navigation. Focus a guide and use Arrow keys to move it, Shift + Arrow for larger moves, Home / End for an edge, and Delete / Backspace to remove it. Important state changes such as Review availability and Review start are also announced through a dedicated status region.</p><h3>Current limitations</h3><p>Longer Review history uses more device memory. Review export produces seekable WebM and a long clip can take about its duration to create. A busy device can affect recording time. If the video cannot be read or ends too early, the app shows a message and skips the download. You can retry with the same range and filename. Camera, fullscreen, screen wake lock, and background behavior can vary by browser and operating system.</p>
         <h3>Temporary data</h3><p>The delay buffer exists only in memory. It is discarded when you stop, reload, or close the tab.</p>
       </div>
       <details data-bk-about class="build-details">
@@ -800,9 +807,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="Practice Mirror" data-version="1.2.1" data-built="2026-12-26 03:02 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Practice Mirror" data-version="1.2.1" data-built="2027-01-01 02:31 UTC" data-revision="6bbdd2d685ec6ae8b53869a62e8ee795fbfd0a98" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
-          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-practice-mirror" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-practice-mirror</a></div>
+          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-practice-mirror/tree/6bbdd2d685ec6ae8b53869a62e8ee795fbfd0a98" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-practice-mirror/tree/6bbdd2d685ec6ae8b53869a62e8ee795fbfd0a98</a></div>
           <div class="bk-actions">
             <button type="button" data-bk-copy>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
@@ -816,7 +823,7 @@ SOFTWARE.</pre>
           <summary><span data-bk-ja>同梱ソフトウェアの原文と帰属表示</span><span data-bk-en>Bundled licenses and credits</span></summary>
           <pre># Third-party notices
 
-Practice Mirror v1.0.0 embeds one runtime helper through the repository&#39;s pinned dependency pipeline.
+Practice Mirror embeds one runtime helper through the repository&#39;s pinned dependency pipeline.
 
 ## fix-webm-duration
 
@@ -863,9 +870,9 @@ THE SOFTWARE.</pre></details>
     "use strict";
 
     const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Practice Mirror","nameJa":"Practice Mirror","slug":"practice-mirror","version":"1.2.1","description":"A local delayed camera mirror for self-practice with adjustable live delay, zoomable Review, guides, and seekable local clip saving.","descriptionJa":"カメラ映像を遅らせてフォームを確認。練習中の遅延変更、拡大表示、区間の繰り返し再生・保存ができます。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-practice-mirror"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":2,"selfExtractWarningMb":1}}};
-    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2026-12-26T03:02:28.5564440Z","app":{"name":"Practice Mirror","slug":"practice-mirror","version":"1.2.1"},"dependencies":[{"id":"fix-webm-duration","package":"fix-webm-duration","version":"1.0.6","license":"MIT","homepage":"https://github.com/yusitnikov/fix-webm-duration","tarballSha256":"1b35a8f848cc0cc50aeb86e8e739197b026ac9b410c51eb3568db8ba937cc5b5","locked":true,"assets":[{"key":"main","path":"fix-webm-duration.js","mime":"text/javascript","compression":"gzip","bytes":23002,"storedBytes":4744,"sha256":"5cc08779083d4a1129f30e66af75e50a29a7b56df0034046d58902e1d6037112"}]}]};
+    const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.3","generatedAtUtc":"2027-01-01T02:31:54.1220506Z","app":{"name":"Practice Mirror","slug":"practice-mirror","version":"1.2.1"},"dependencies":[{"id":"fix-webm-duration","package":"fix-webm-duration","version":"1.0.6","license":"MIT","homepage":"https://github.com/yusitnikov/fix-webm-duration","tarballSha256":"1b35a8f848cc0cc50aeb86e8e739197b026ac9b410c51eb3568db8ba937cc5b5","locked":true,"assets":[{"key":"main","path":"fix-webm-duration.js","mime":"text/javascript","compression":"gzip","bytes":23002,"storedBytes":4744,"sha256":"5cc08779083d4a1129f30e66af75e50a29a7b56df0034046d58902e1d6037112"}]}]};
     // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
-    const assetBundle = {"schemaVersion":2,"dependencies":{"fix-webm-duration":{"package":"fix-webm-duration","version":"1.0.6","assets":{"main":{"mime":"text/javascript","compression":"gzip","originalBytes":23002,"storedBytes":4744,"base64":"H4sIAAAAAAAACrVca3fbuNH+vr8C29Ou5Vi2LFHXOG6Pb2ncxhsf28l+yMk5BcmRjIYitCRoS2+a//4egDcABAk43eqDLyKemcHMYDAzINlbZnHACI1RL8Zr6KMQliQm/Jt99O0nhBAiS9Rjuw3QZX4R0OnpKdorgXvol1+KC0d4He6jb2gwQHfwe0YS+Mc9GqCzm0tBiH/ygT2Jy4m49h1BlILMa03DLAL0M+eVxTkuFMzyK0ew3dCEpQXDC7pe01jw+5WGcPTvtOKpjken0hx7KntB6ZIkEDBE4iDKQqioPJM4pM9Hu/Qt2f4G/voyS7BQnJHeT9/3e3tLsj18Bn99GBZj9/qo1nep38GrnMcr9PBIUkRSxB4BRSRliC7RhqYp8SNAv12d36AliQClICikyN/xoSRB15fpUUnktgRwPaav0QWNGSYxJH10TmKc7ProI4lZH13zH/csIfGqj95GFLM+usSsmPGrgfj9hJOa32khMf8cb/F4Ei6x9xp9Q9x1XqO9q/Ob93t9wfg12qsY76HvfQk3mk81zCdI0lw7BZQLqKOWMw11Bzh0Q4405A3eXl++h3jFHi1IfXY3eHtP/g9csHOZ6yUNHnYbqBG53huYWRPjNMX5pAl01c80kLCfKAnr0bnDaOO9pTT+4u7i0BtZEP7Em0+n8tzuySrGLEvgPqLM7jIezLEJfRataOfcPFgYge9w2m0+D/DEBLzN/IgE/4SdTUngG/FW2MQ3wa4iWEPMUhdVzboovCepg75HE2+kEYGwoGCZwXzizY9VW8NKxbVxHY7DhT8bK1D4+g5waMeGvjJrgK8O/Dysg64vLdMbejjQMLc0FbG/058m4wVeTOXAdx0vqYM5PTxu6vKjVU7Pmxtwb0kE/BtLHBoG/mIkh77bBJ7sPIfBXNUoh7myBI3lr7B1mOYQ5p5ieQ5zZDkemzSE1ySyLe7RYiRDLx7xhkHykOA4jTADh/W1WAYdBK5C4VDK9E1Rf+EvO6hc0BACCwElyOkErNrH4cwfSgQeyBoCGsJ9gCPo5DyeL+QNq06PCohIR3TMVObFM5WPDxc1hH+hLwIfy2weCItsThHOjyXETbYl8epss7F572wsy/ZbQpgDbjBAx9vl2POnM8UMUZYySOxepETZUvedah/OJ4rP84XCHhIcfHXYWYbzcGYG/5qtfVlgk6vJUKeIOdIjCU+8uhFy/Lgn600E5xENvtpWs2xxAfh7QrONwyqWbe7EaaQDPpGEZTiyBfMJbrA6C/Mg4WC40VQH31A5E2n1LzAwtcWkSZug1lkOfR3ajAsGjjM5wbuDJSQQB3CbEJoQtuuG+iaoZsnrJiw0wRqmbALVXYOH53um7Bdt1ldKCZIGOAlvcRjygNLBTjbffUQCcPCV6VyLKQJox43l/ew9DsAhJoxlPb5N8NoJ5Lc5mMUzx7I6LiHC3b4xlrdWoQQnbxzPTb4hJuegxIUJ/GG5TIF1czWuAW4+7mWWGlcuceMg2W0YhC7RbDoZY5jK5nDdSUagg65iluzswImy4zluPZ4XTHSYLbXydIBavZsQsu3eRnh1FWM/grATNNcwl7DEWdRt6+EEYw32liaBhdMw0DDvcaCED5NrhCDr+4bEFzh4tLhTuJQndYO3dowH3lxWeKEFp/XmjUHZAEqsyIXCtwSi0I2ON1RWfG50cz5rSk6H3qwB1xduM0IPJyAvhRu8fUlEG3rKDv2rveQZ+ZOFGqjjVYZXNthU37ZkwcyMPGXPEqDbhDzZd7vJfDqf61CHqXnjsSzmGWM4eMw7HvHXbjXixXQxa+zMwHgOn9oyf398PD5u6Cde0o93721q9UdN6CV9jiOKQzt8hBtY4a1nUWSJ+EqRnrvqEyS2HXE4xQaOdlSjM3ObwB21CTlVkqV8Ob6gwJ4qBbYKdy2vp0p5rdJwKK6nSnGtwsV/1vp6KnvHJxKCQ8NoqG8O1zHjtrVuEJ4vL7t7BgnQG2tB6QWyjGfR5hE7gHx5s/wQhY7cPJnXLdlC9BsJLX14D+uYd0BWj5Y9dowbsIuEbs4pY3RtgSr+XkEf6MaCCwIT7j0sbbKGoQl45zBLX1boJUk3Ed7ZVToc+7iJc1KrP2oCP8bECpPTg7N0AwG743u6NSsDf6IVXRHNkvsNlmsa49pb+hOln/B3vF7jTzjKLImAN/dAxonU/04JWiaY0ts6y0Li0htWThjwehORePU2gd8ziIOdTUzlfOJDxjYZeyGNodZ9jGOI0u7FGCold4Ep20GptX0ylW15TtglbCy+Oh01troN6PlgazHcKAMu6NonMdxGOHaqpht7mEA6ACdGoG3LUg4Yaph1mUwXOu4flMQiF3WZZWhC22RVUp+HhIjd0V6ZKY3WGuZ8MKJkiTWe75TdfNXSkwRfbzBv07oJPe4AO4s+UpvT3BwQs6s4oLwT5FJ36/mmQsAhtzj2hu34D0loqcSHx8qxooa/D6jFTYfHnteOt3r58NgbN+EXdL1JIFWPydsPRlsoWE+iR5OJGdksNMzd0WMl3Ndz5w0bJ9lnYDaeVfQZmK32T9hZfXambIYF1vU0fAYGbd+TlRtjg7ruycphtlMjkN8yYAUHE8/3lZ7YReayUXga5JZy2naYotxMdPy6N2Clzs3yOsSw/7b6kAnfrU7F6TIoTrecjoBmSrTK4A4izMgTOIHVUJO5tW+H3kxpPmT5aYBDl3Gq1MYZmNr7pvsCNMNXzVuHaDxtQK32H2r2u4Nl47jRqJbJsgF0UUpzdo56WYyHeKykJXVHx2WnG+JZA8v7gXIfr/1cVW6rccwlpEFCtDhr7ulMdaxD72qqFPocdEPWWtZmBk4CXVLMsK2rgHURrWmlcj7NEcJNE+uR3lQpawSrFMJ7hhNmddWpkrqX2Ks4tCLHHp6poSO/scHBbyZKZ6JoFLkeTviyMRybTBM/bIJ4MvqOhCFY7ikKfTPW5RhhonQNJLBI4yzNIm/a1O6Z0hlp37ECw60zNi0NpxMDKl8SCtbcox0abnLhR5vcD7v5jszIq9jSTJs3ca5GXbRgXc6TRqDcE1LqybnAAMWFVbhr19QLvCaN28ddSgIcXf2ekadOvPmOJjnJaHOtRQvSYZ8yBIuiOeWw7DVs4YKW04qZrmjHoxhP2Zs48IJmanwyHxYslBqUA28TGkDqspku1NqlxjYOg0wOfRyawW7nQaNFY/lWzNdrLC/EdvmVG28kEtatZLRQU+wa6rDRjibjwFNv0sIuZbrnzZTGk9yZaJ2j2oh/wMkKnBKleYAbOHHbudrqNK90M9R6Nqiex+OVUw9l5AVKlwqv3COS0n7BK8ddZ+QFSrMIr+oc1IqdBfPG3WhOlpwoj1Q84JVDAjlWzsAf+Om+UzQZKzcJP7hlDmPlKYUHvHKKeGPlEYUHvCqWTHMJCdD3k5/E7+pxmZBex4+QENaL4fkiwmnaRz5OQfxZPkrDP+Xlo01CGeXE0Sn64P8bAnYUJIAZ9CpcPaZ4bsdM4CigccqSLGA0QafVgPJRH1VQ/mzQOU6heJ5KEJfEY48kPeKXOCH+6z//QXsf468xfY73TtRhhfDiV3NYrqiSnSRttgkxg/PdPc2SgBMoZeOPHHHNtuBSYE1IKr5pzCD/Gp2i/A9NcFWC6qGoVs7leB5UXySvDggxww1Z+Zf8KS3McIucnIwkZdOgfBm0GLQSLMBR1ONk+6gemduNL6LqyTD+s/bmknq/IlQMrPhvcPgOtr1H2MpsE2BZEqNH2B5F4mkk9Bc0Ek/mDdHf0N7xHjrgF9Fr/lN3GM7Q1WEqjoMBylIQRBPgLVOIWf4EHF0ijGKRZiESpwxwyL8rvnniO4nRInuSwy9pgnr8aTOCTtHxCSLojexpxSRPEDk4kIXiH47iUp3KgM/kyxGjeSjqDafS+lalODiVFVyPqsKQRWcGl/1JFqwwzmnNsrTXAI1OWhZVDM/iIb35WZLgXS8H7Hcry11BQog081OW9Ah6hUZ9NDLpp1Ik4jpKUriOGddSHyn6tGlqBUwkE21aKjy54lDJKPFpp54aqAuPa4asPFz0CnOLQYqL7HdFAHEA+uMhID8/7YgBxQOYWhCorqj6FF8J3+D5lkWxsmv98othUYmoMUZ/yx8C9UaCMHqd/zsdi38bZtClcosh3BP9HYOchbJgjxJ4giStdoty+FKfq8A0lNAOK9aTSqdXSXHkZ8slJBJcDlE16vPxF2cl2ILC/2hOnyXRv2hYWetaeKmptOiiiku10jRjdejEcflXklsJvnzF51c7FneVi//4Aq/T+Y5FLj2LbVjo1VVpsgng8HzHXrDGP4u/qbj39OCg6bNtXLhDdPosSVJWiCJYlKLpXsqdhD8rPkeHNagOtKP9ci9XUMJGnH/F5hD1hujNG9SbocOcaBmg27ZAMci4Aw4GKKTxHhMZjE8YouIuEJqkiFGUZhv+agC0nU+1fZPL9OoUjSbTE8OVgw5NfNdNJCBO1nALpXKU+vxFU4zkA7l65C/MiZUKgTg0ZREklK0vsmItcyhyHpdhEHNqN5g9Hq1JrMh8wGn0DXIayBQ6kMem/HkNmWBfTKhY+sqE4iXlVUzxioPPJPzCl3NVqJYlV10QF1+URpSJBYyXh+XKVq+nz4QFj6jHGYrCTlcv/wQ4BTmUvG6MEKMqNtVIlVf58RPAX09auIiixMaAD/oB2nm2YyMuRjlTrxeU9l6KYkMLeDbLlZsH5lrPmh1yUF3s5jVjS3lwtMnSx17TUCR8jUjYN3z/Drb8kpJYNsdx2q9LWdRpdmXWpmjxnBAGevDe9lGY4CWTnayKmGWAHvbRMsIrHiC28+MTtEV/5QkPXvE0MR/0Bs1P8j8PDorRr/LhojSv1xN/ccvPDZaN4M4JHKCiHjWG8pzvIRrykP7XPLQfHpoWy4/F9FKkAJ0WYv2lGd4rH2huqegAiYIoaCLKWeb5BjpEwT4v8nTitSNL+lM4FFo4cTb/ff2GlroVohtD3xPspbdUrbbWlfUirCCfyZemxwf5jTR1rC3KUKHg1uH5i1a4uvP/G6lDNbFqGfRK+iQsF0HncIWTGdHu3Jqj8KhSEuzLCt/vimWa7RWBOhIKCfaitKKrOBkMUJLF6JmwR5oxhAN+1EHilVIHMIpCYJCs+bugGGU4KrschygGCPkAvkkiwvifedNVKjg6+iOKN/f2hM7LhPrlbZLBAHExEsBRtEOCtoi8KjmV576TLlfACsT57jqUtUmUvOl/sLSarlk7vKjkVQk0p5EXX3tY0kBxFkVdrRESgaFPrOpOqpzEzRx75e+GdauNuSDZ0TMhEfRVPnLfhERyt3hJttIru+owWXzXR1Tc36OcJQgHpasV8JSluM43x+LPo/xaPQFujXL86SmqXlumG6SiWYmxhjTFK3NSSOOURsCZVcM000lRon6P2s85Fztvqcuea1qZf5of/xfuLvUqpAXQq977I0kmZFDRZll6e58bb0r7gorbDqpVQFK0JiIYyS4jeekSR3LSrU2D54P1HFSxmrMpXtejz0Yi8pKp8McB/6h5MH7jCn8etZ6MJFVzJuIdLfo8dCIvmYzyUOwfNauSvOOkxvOFNiWNgD4hw5CqMdXbR29O0bFp6RV6+JdJD1UwkVRQnIr0kZ8x8Ra/PBMkKfrzt3b23/+lqYx/9OFl16uahh4DijcY/nFzwHH4X87BbPrc/J1yd/mfSeYW1xsMEN5seJtBBynDms7HE4u66S+/n0ht5P+osWTntpWZwtvbKkiNcUclKSdFPNEM85N+EU9QKtYyo2iI1iSKSAoBjUPUGx6LD4pxTPPv0v16t9aCSD3rAiYvUWnCpkNX/tFictsw48FtIzdODL02LSFg9DyivrIJF3fdGhqs3CP48LLHXuT7eb8cfemjb0WDqKQhmsJP/JndAXfgvcocjRRqqb5PtOdH1O9Xlu0jnjn5OPhqzFAGA/TwCNUYtMY75AOia8IYhOiQr2BeKgAXOwkRTlaZ2FZJWpJT4iifBF3W9Hga8ycq7p74kx4hy4TotBquenlNpM6EjC4p9qRytM5FMsBtQtckhV5lsARSGj0ZsyabVgtordQTl8XDkp0hUedNTpFScSHz26P5F3rPMx92RMXz/Xnz01iEtTOTmYpXwUqhiifhWkFUMEwgzSImN8/lD1c+pyUnyIas2CRg+eG6Fa37qFxVQt2m9lut08Y3KMCiQ6re5yB/BgNEVjFN6rsJ2skFhTsJSdrzZf6p1ITDs1Ro7lwsax3aIWEbt6KDlzvQYIDui67U2c0lImvxZxGI85igOu1RGaS5bpUrRQwpN1j9Ivfe/wdncTAC2lkAAA=="}}}}};
+    const assetBundle = {"schemaVersion":2,"dependencies":{"fix-webm-duration":{"package":"fix-webm-duration","version":"1.0.6","assets":{"main":{"mime":"text/javascript","compression":"gzip","originalBytes":23002,"storedBytes":4744,"base64":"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"}}}}};
     const blobUrls = new Set();
     const assetByteCache = new Map();
 
@@ -893,7 +900,6 @@ THE SOFTWARE.</pre></details>
     window.addEventListener("pagehide",()=>{ blobUrls.forEach(url=>URL.revokeObjectURL(url)); blobUrls.clear(); });
 
     const MAX_HISTORY_BYTES = 64 * 1024 * 1024;
-    const MIN_REVIEW_READY_US = 10_000_000;
     const REVIEW_HISTORY_MARGIN_US = 4_000_000;
     const PERF_WINDOW_MS = 4000;
     const PERF_CHANGE_COOLDOWN_MS = 12000;
@@ -909,6 +915,8 @@ THE SOFTWARE.</pre></details>
 
     const translations = {
       ja: {
+        cancelExport:"保存を中止", exportCanceled:"保存を中止しました。見返しは続けられます。",
+        exportIncomplete:"選択した区間を最後まで記録できませんでした。ほかの処理を減らしてから、もう一度保存してください。",
         previewStatus:"位置合わせ · ライブ", previewCopy:"全身が入る位置に置いてください。今の映像を表示しています。", beginPractice:"練習を開始", editGuides:"ガイドを編集", guideDone:"編集を終える", loop:"繰り返す", reviewTransportAria:"再生とコマ送り", setRangeStartAria:"現在位置を使う：開始", setRangeEndAria:"現在位置を使う：終了", selectRange:"区間を選ぶ", rangeStart:"開始", rangeEnd:"終了", setRangeStart:"現在位置を使う", setRangeEnd:"現在位置を使う", resetRange:"全範囲に戻す", rangeInvalid:"開始より後の終了位置を、映像の範囲内で指定してください。", selectedRange:"選択 {seconds}秒", saveRange:"選択した{seconds}秒を保存", shortHistory:"残っている{seconds}秒を表示しています。", warmingLive:"ライブ · あと{seconds}秒で遅延表示", previewInterrupted:"カメラを再接続できませんでした。一度終了し、もう一度カメラを開始してください。",
         brandMeta:"1〜30秒の遅延表示と振り返り", languageAria:"英語に切り替え", stageAria:"遅延映像", detailsAria:"動作情報", delayAria:"遅延時間", playbackSpeedAria:"再生速度", frameStepAria:"コマ送り", viewToolsAria:"表示とガイド", toolsButton:"設定", saveOptions:"クリップ保存", detailsLabel:"動作情報", helpAria:"使い方と注意事項", closeAria:"閉じる",
         heroTitle:"練習用の遅延ミラー", heroCopy:"カメラ映像が少し遅れて映るので、動き終わってから自分のフォームを確認できます。", localBadge:"完全ローカル処理", diagramMotion:"今の動き", diagramScreen:"画面に映る", diagramAfter:"{seconds}秒後", delayHint:"{seconds}秒前の映像が表示されます。", reviewHint:"一時停止して見返せる映像の長さ", changeDelay:"遅延時間を変更", delayChangeNote:"カメラはそのまま、変更した秒数で映像を準備し直します。現在の見返し履歴は消去されます。", applyDelay:"変更する", cancelDelay:"キャンセル", zoomIn:"拡大", zoomOut:"縮小", zoomReset:"拡大をリセット", zoomControls:"映像の拡大・縮小", reviewMore:"速度・保存", reviewMoreAria:"再生速度・区間指定・保存などの操作を表示",
@@ -921,6 +929,8 @@ THE SOFTWARE.</pre></details>
         cameraStarting:"カメラを準備しています…", stopped:"カメラを終了しました。", cameraReady:"カメラを開始しました。遅延映像を準備しています。", reviewAvailable:"見返しを使えるようになりました。", reviewOpened:"見返しを開始しました。", practiceReturned:"練習表示へ戻りました。遅延映像を準備しています。", guideAdded:"ガイドを追加しました。", guideRemoved:"ガイドを削除しました。", localOnly:"外部通信なし", seconds:"秒遅延", actualPending:"準備中", reviewChip:"見返し", reviewDuration:"見ていた時点までの {seconds} 秒", practiceRestarting:"遅延表示を準備しています"
       },
       en: {
+        cancelExport:"Cancel save", exportCanceled:"Save canceled. You can continue reviewing the clip.",
+        exportIncomplete:"The full clip could not be recorded. Close other busy apps and try saving again.",
         previewStatus:"Positioning · Live", previewCopy:"Position your device so your whole body is visible. This is the live view.", beginPractice:"Start practice", editGuides:"Edit guides", guideDone:"Finish editing", loop:"Loop", reviewTransportAria:"Playback and frame stepping", setRangeStartAria:"Use current position as start", setRangeEndAria:"Use current position as end", selectRange:"Select range", rangeStart:"Start", rangeEnd:"End", setRangeStart:"Use current position", setRangeEnd:"Use current position", resetRange:"Use full clip", rangeInvalid:"Choose an end after the start, within this clip.", selectedRange:"Selected: {seconds} sec", saveRange:"Save selected {seconds} sec", shortHistory:"Showing the available {seconds} seconds.", warmingLive:"Live · delayed view in {seconds}s", previewInterrupted:"Could not reconnect the camera. Stop, then start the camera again.",
         brandMeta:"1–30 sec delay + Review", languageAria:"Switch to Japanese", stageAria:"Delayed video", detailsAria:"Technical details", delayAria:"Delay time", playbackSpeedAria:"Playback speed", frameStepAria:"Frame stepping", viewToolsAria:"Display and guides", toolsButton:"Settings", saveOptions:"Save clip", detailsLabel:"Technical details", helpAria:"How to use & notes", closeAria:"Close",
         heroTitle:"Delayed camera mirror", heroCopy:"The camera feed is delayed so you can check your form after each movement.", localBadge:"Fully local processing", diagramMotion:"Your move", diagramScreen:"On screen", diagramAfter:"{seconds}s later", delayHint:"Shows the video from {seconds} seconds ago.", reviewHint:"How much video you can pause and review", changeDelay:"Change delay", delayChangeNote:"The camera stays on while the new delay is prepared. Existing Review history will be cleared.", applyDelay:"Apply", cancelDelay:"Cancel", zoomIn:"Zoom in", zoomOut:"Zoom out", zoomReset:"Reset zoom", zoomControls:"Video zoom", reviewMore:"Speed / Save", reviewMoreAria:"Show playback speed, range and save controls",
@@ -939,7 +949,9 @@ THE SOFTWARE.</pre></details>
       codec:null, decoderConfig:null, decoderConfigured:false, encodedQueue:[], historyPackets:[], frameRequestId:0,
       schedulerId:0, firstEncodedTimestamp:null, latestEncodedTimestamp:null, latestRenderedTimestamp:null,
       startPerformanceUs:0, lastKeyframeUs:0, lastFrameUs:0, frameIntervalUs:33333,
-      width:0, height:0, stopping:false, generation:0, runtimeErrorShown:false, reviewReady:false, historyPruneTimestamp:0, mirror:false, guideEditing:false, guides:[], nextGuideId:1, exporting:false, exportGeneration:0, facingMode:"user", cameraDeviceCount:0, cameraSwitching:false, cameraSwitchToken:0, wakeEnabled:true, wakeLock:null, controlsTimer:0, keyboardMode:false, lastAnnouncement:"", qualityIndex:0, captureTargetFps:30, qualityChanging:false, capabilityTier:"unsupported", performance:{windowStart:0,captureDue:0,encoded:0,rendered:0,backpressureSkips:0,encoderPeak:0,decoderPeak:0,overloadWindows:0,lastChangeAt:0,measuredFps:0,status:"watching"}, reliability:{suspended:false,suspendedFrom:null,recovering:false,recoveryWindowStart:0,recoveryAttempts:0,liveRecoveries:0,reviewRecoveries:0,reviewCycles:0,lastEncodedAt:0,lastRenderedAt:0,watchdogId:0,trackEndHandler:null,trackLifecycleTrack:null},
+      width:0, height:0, stopping:false, generation:0, runtimeErrorShown:false, reviewReady:false, historyPruneTimestamp:0, mirror:false, guideEditing:false, guides:[], nextGuideId:1, facingMode:"user", cameraDeviceCount:0, cameraSwitching:false, cameraSwitchToken:0, wakeEnabled:true, wakeLock:null, controlsTimer:0, keyboardMode:false, lastAnnouncement:"", qualityIndex:0, captureTargetFps:30, qualityChanging:false, capabilityTier:"unsupported", performance:{windowStart:0,captureDue:0,encoded:0,rendered:0,backpressureSkips:0,encoderPeak:0,decoderPeak:0,overloadWindows:0,lastChangeAt:0,measuredFps:0,status:"watching"}, reliability:{suspended:false,suspendedFrom:null,recovering:false,recoveryWindowStart:0,recoveryAttempts:0,liveRecoveries:0,reviewRecoveries:0,reviewCycles:0,lastEncodedAt:0,lastRenderedAt:0,watchdogId:0,trackEndHandler:null,trackLifecycleTrack:null},
+      exportJob:null,
+      get exporting(){ return this.exportJob!==null; },
       reviewZoom:{scale:1,x:0,y:0},
       review:{packets:[], visibleStartUs:0, endUs:0, durationUs:0, decoder:null, decoderGeneration:0, rafId:0,
         rangeStartUs:0, rangeEndUs:0, loop:false, playing:false, rate:1, positionUs:0, playbackBasePerfUs:0, playbackBasePositionUs:0, packetIndex:0,
@@ -958,7 +970,7 @@ THE SOFTWARE.</pre></details>
       stageErrorCard:$("stageErrorCard"), stageErrorTitle:$("stageErrorTitle"), stageErrorCopy:$("stageErrorCopy"), stageStatus:$("stageStatus"), stageStatusText:$("stageStatusText"), delayChip:$("delayChip"),
       engineMeta:$("engineMeta"), cameraMeta:$("cameraMeta"), codecMeta:$("codecMeta"), delayActualMeta:$("delayActualMeta"), qualityMeta:$("qualityMeta"), performanceMeta:$("performanceMeta"), reliabilityMeta:$("reliabilityMeta"),
       reviewControls:$("reviewControls"), reviewDurationMeta:$("reviewDurationMeta"), returnButton:$("returnButton"), reviewExportDetails:$("reviewExportDetails"), playPauseButton:$("playPauseButton"), playPauseIcon:$("playPauseIcon"), playPauseLabel:$("playPauseLabel"), frameBackButton:$("frameBackButton"), frameForwardButton:$("frameForwardButton"),
-      reviewSeek:$("reviewSeek"), reviewCurrentTime:$("reviewCurrentTime"), reviewTotalTime:$("reviewTotalTime"), outputFilename:$("outputFilename"), outputExtension:$("outputExtension"), saveClipButton:$("saveClipButton"), saveClipLabel:$("saveClipLabel"), exportMeta:$("exportMeta"), exportProgress:$("exportProgress"), exportProgressBar:$("exportProgressBar"), exportProgressText:$("exportProgressText")
+      reviewSeek:$("reviewSeek"), reviewCurrentTime:$("reviewCurrentTime"), reviewTotalTime:$("reviewTotalTime"), outputFilename:$("outputFilename"), outputExtension:$("outputExtension"), saveClipButton:$("saveClipButton"), saveClipLabel:$("saveClipLabel"), exportMeta:$("exportMeta"), cancelExportButton:$("cancelExportButton"), exportProgress:$("exportProgress"), exportProgressBar:$("exportProgressBar"), exportProgressText:$("exportProgressText")
     };
     // Present complete video frames through the compositor. Low-latency/front-buffer
     // rendering (desynchronized:true) can tear during scanout on Android displays.
@@ -968,8 +980,21 @@ THE SOFTWARE.</pre></details>
     function writeStorage(key,value){ try{localStorage.setItem(key,value);}catch{/* Storage may be unavailable. */} }
     const AppToast=(()=>{
       const root=els.appToast,message=els.appToastMessage,action=els.appToastAction; let timer=0,actionHandler=null;
-      function dismiss(){ clearTimeout(timer); timer=0; root.classList.remove("show"); actionHandler=null; }
-      function show({message:text="",actionLabel="",onAction=null,duration=3200,tone="default"}={}){ clearTimeout(timer); message.textContent=String(text); root.dataset.tone=tone; actionHandler=typeof onAction==="function"?onAction:null; action.textContent=actionLabel||""; action.hidden=!actionHandler||!actionLabel; root.classList.add("show"); if(duration>0) timer=window.setTimeout(dismiss,duration); return Object.freeze({dismiss}); }
+      function dismiss(){
+        clearTimeout(timer); timer=0; root.classList.remove("show"); actionHandler=null;
+        delete message.dataset.i18n; delete action.dataset.i18n;
+      }
+      function show({message:text="",actionLabel="",messageKey,actionKey,onAction=null,duration=3200,tone="default"}={}){
+        dismiss();
+        if(messageKey) localizeText(message,messageKey); else message.textContent=String(text);
+        if(actionKey) localizeText(action,actionKey); else action.textContent=actionLabel;
+        root.dataset.tone=tone;
+        actionHandler=typeof onAction==="function"?onAction:null;
+        action.hidden=!actionHandler||!action.textContent;
+        root.classList.add("show");
+        if(duration>0) timer=window.setTimeout(dismiss,duration);
+        return Object.freeze({dismiss});
+      }
       action.addEventListener("click",()=>{ const handler=actionHandler; dismiss(); if(handler) handler(); }); return Object.freeze({show,dismiss});
     })();
     window.AppToast=AppToast;
@@ -985,11 +1010,18 @@ THE SOFTWARE.</pre></details>
     function focusSafely(node){ window.requestAnimationFrame(()=>{ if(node&&!node.disabled&&!node.hidden) node.focus({preventScroll:true}); }); }
     function detectLanguage(){ const saved=readStorage("practice-mirror-language"); if(saved==="ja"||saved==="en") return saved; if(APP_CONFIG.defaultLanguage==="ja"||APP_CONFIG.defaultLanguage==="en") return APP_CONFIG.defaultLanguage; return navigator.language&&navigator.language.toLowerCase().startsWith("ja")?"ja":"en"; }
     function formatReviewTime(us){ const seconds=Math.max(0,us/1e6); const minutes=Math.floor(seconds/60); return `${minutes}:${(seconds-minutes*60).toFixed(1).padStart(4,"0")}`; }
+    // Dynamic messages use the same translation pass as static labels. Change
+    // their key when the state changes, keeping numeric and diagnostic data.
+    function localizeText(node,key=node.dataset.i18n){
+      if(node.dataset.i18n!==key) node.dataset.i18n=key;
+      const {seconds,detail}=node.dataset;
+      const text=t(key);
+      node.textContent=(seconds===undefined?text:text.replace("{seconds}",seconds))+(detail||"");
+    }
     function applyLanguage(lang){
       state.language=lang; document.documentElement.lang=lang; writeStorage("practice-mirror-language",lang);
-      const {tone,titleKey,copyKey,detail}=els.preflightNotice.dataset;
-      if(titleKey)showPreflight(tone,titleKey,copyKey,detail);
-      document.querySelectorAll("[data-i18n]").forEach(node=>{ const key=node.dataset.i18n; if(translations[lang][key]) node.textContent=translations[lang][key]; });
+      document.querySelectorAll("[data-i18n]").forEach(node=>localizeText(node));
+      if(els.rangeError.textContent) els.rangeError.textContent=t("rangeInvalid");
       document.querySelectorAll("[data-i18n-aria]").forEach(node=>{ const key=node.dataset.i18nAria; if(translations[lang][key]) node.setAttribute("aria-label",translations[lang][key]); });
       document.querySelectorAll("[data-i18n-title]").forEach(node=>{ const key=node.dataset.i18nTitle; if(translations[lang][key]) node.setAttribute("title",translations[lang][key]); });
       document.querySelectorAll("[data-lang-block]").forEach(node=>{ node.hidden=node.dataset.langBlock!==lang; });
@@ -1154,7 +1186,6 @@ THE SOFTWARE.</pre></details>
       const fullscreenSupported=typeof els.mirrorPanel.requestFullscreen==="function"&&typeof document.exitFullscreen==="function";
       els.fullscreenButton.disabled=!active||!fullscreenSupported||state.exporting;
       document.getElementById("sessionFullscreenButton").disabled=els.fullscreenButton.disabled;
-      document.getElementById("sessionStopButton").disabled=state.exporting;
       const fullscreenActive=document.fullscreenElement===els.mirrorPanel;
       els.fullscreenButton.setAttribute("aria-pressed",String(fullscreenActive));
       const sessionFullscreen=document.getElementById("sessionFullscreenButton");
@@ -1231,7 +1262,7 @@ THE SOFTWARE.</pre></details>
       if(preview){ state.phase="preview"; updatePhaseUI(); }else configureLivePipeline();
       els.startPanel.hidden=true; els.mirrorPanel.classList.add("active"); clearStageError(); if(preview) els.stageOverlay.hidden=true; fitStage();
       els.cameraMeta.textContent=`${els.cameraVideo.videoWidth||state.width} × ${els.cameraVideo.videoHeight||state.height} · ${Math.round(cameraFps)} fps`;
-      els.codecMeta.textContent=state.codec.label; els.engineMeta.textContent=`${state.codec.label} · ${t("localOnly")}`;
+      els.codecMeta.textContent=state.codec.label;
       resetPerformanceWindow(); updateCapabilityDiagnostics();
       await refreshCameraDeviceCount(); await requestWakeLock(); updatePracticeUxButtons(); showControls(); if(document.hidden) await suspendSessionForBackground();
       if(focusFromStart) focusSafely(preview?els.beginPracticeButton:els.reviewButton);
@@ -1257,7 +1288,7 @@ THE SOFTWARE.</pre></details>
         }catch(_error){}
         if(switchToken!==state.cameraSwitchToken||state.reliability.suspended||state.phase==="idle") return;
         state.generation+=1; cancelLiveLoops(); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false;
-        setOverlay(t("switchingCamera"),"",{progress:false}); showControls({schedule:false});
+        setOverlay("switchingCamera"); showControls({schedule:false});
         stopStream();
         try{
           let stream=null;
@@ -1284,7 +1315,7 @@ THE SOFTWARE.</pre></details>
             const recovery=await navigator.mediaDevices.getUserMedia(cameraConstraints(previous));
             if(switchToken!==state.cameraSwitchToken||state.reliability.suspended||state.phase==="idle"){ recovery.getTracks().forEach(track=>track.stop()); return; }
             state.facingMode=previous; const recovered=await activateCameraStream(recovery,{preview}); if(!recovered) return;
-            showNotice(els.runtimeNotice,"warning",t("cameraSwitchFailed"),normalizedCameraError(error).copy);
+            showNotice(els.runtimeNotice,"warning","cameraSwitchFailed",cameraErrorCopyKey(error));
           }catch(recoveryError){
             if(state.phase!=="idle"&&!state.reliability.suspended) handleRuntimeFailure(recoveryError);
           }
@@ -1294,14 +1325,10 @@ THE SOFTWARE.</pre></details>
       }
     }
 
-    function showPreflight(tone,titleKey,copyKey,detail=""){
-      showNotice(els.preflightNotice,tone,t(titleKey),t(copyKey)+detail);
-      Object.assign(els.preflightNotice.dataset,{tone,titleKey,copyKey,detail});
-    }
     function showUnsupported(tone,missing){
-      if(missing.includes("secure-context")) return showPreflight(tone,"unsupportedTitle","secureCopy");
-      if(missing.includes("getUserMedia")) return showPreflight(tone,"cameraDeniedTitle","noCameraApi");
-      showPreflight(tone,"unsupportedTitle","unsupportedCopy"," ("+missing.join(", ")+")");
+      if(missing.includes("secure-context")) return showNotice(els.preflightNotice,tone,"unsupportedTitle","secureCopy");
+      if(missing.includes("getUserMedia")) return showNotice(els.preflightNotice,tone,"cameraDeniedTitle","noCameraApi");
+      showNotice(els.preflightNotice,tone,"unsupportedTitle","unsupportedCopy",{detail:" ("+missing.join(", ")+")"});
     }
     function capabilityReport(){
       const missing=[];
@@ -1349,9 +1376,9 @@ THE SOFTWARE.</pre></details>
       if(!track) return;
       const handler=()=>{
         if(state.stopping||state.phase==="idle"||state.reliability.suspended) return;
-        if(state.phase==="preview"){ showNotice(els.runtimeNotice,"warning",t("cameraDeniedTitle"),t("previewInterrupted")); els.beginPracticeButton.disabled=true; return; }
+        if(state.phase==="preview"){ showNotice(els.runtimeNotice,"warning","cameraDeniedTitle","previewInterrupted"); els.beginPracticeButton.disabled=true; return; }
         if(state.phase==="review"){
-          showNotice(els.runtimeNotice,"warning",t("cameraInterrupted"),t("cameraInterruptedReview"));
+          showNotice(els.runtimeNotice,"warning","cameraInterrupted","cameraInterruptedReview");
           return;
         }
         if(state.phase==="warming"||state.phase==="practice") void attemptLiveRecovery("camera-ended",{reacquire:true});
@@ -1398,12 +1425,12 @@ THE SOFTWARE.</pre></details>
       const rel=state.reliability;
       if(rel.recovering||rel.suspended||state.stopping||state.phase==="idle"||state.phase==="review"||state.phase==="reviewPreparing") return;
       if(!takeRecoverySlot()){ handleRuntimeFailure(new Error(`Recovery limit reached after ${reason}`)); return; }
-      rel.recovering=true; state.phase="warming"; setOverlay(t("reliabilityRecovering"),t("practiceRestarting"),{progress:false}); updatePhaseUI(); updateReliabilityDiagnostics(); showControls({schedule:false});
+      rel.recovering=true; state.phase="warming"; setOverlay("reliabilityRecovering","practiceRestarting"); updatePhaseUI(); updateReliabilityDiagnostics(); showControls({schedule:false});
       const oldTrack=state.stream?.getVideoTracks?.()[0];
       try{
         state.generation+=1; cancelLiveLoops(); disposeLiveCodecs(); state.encodedQueue.length=0; state.historyPackets.length=0; state.reviewReady=false;
         if(reacquire||!oldTrack||oldTrack.readyState!=="live"){
-          showNotice(els.runtimeNotice,"warning",t("cameraInterrupted"),t("practiceRestarting"));
+          showNotice(els.runtimeNotice,"warning","cameraInterrupted","practiceRestarting");
           stopStream();
           const stream=await navigator.mediaDevices.getUserMedia(cameraConstraints(state.facingMode));
           if(rel.suspended||!rel.recovering||state.phase==="idle"||document.visibilityState!=="visible"){ stream.getTracks().forEach(track=>track.stop()); return; }
@@ -1419,7 +1446,7 @@ THE SOFTWARE.</pre></details>
           if(!state.codec) throw Object.assign(new Error("No supported codec during recovery"),{practiceCode:"codec"});
           els.delayCanvas.width=state.width; els.delayCanvas.height=state.height; resetCanvas(); configureLivePipeline();
         }
-        rel.liveRecoveries+=1; hideNotice(els.runtimeNotice); AppToast.show({message:t("liveRecovered"),tone:"warning"}); requestWakeLock();
+        rel.liveRecoveries+=1; hideNotice(els.runtimeNotice); AppToast.show({messageKey:"liveRecovered",tone:"warning"}); requestWakeLock();
       }catch(error){
         console.error("Practice Mirror live recovery failed",reason,error);
         rel.recovering=false; updateReliabilityDiagnostics();
@@ -1462,13 +1489,13 @@ THE SOFTWARE.</pre></details>
         const settings=track.getSettings();
         const dimensions=processingDimensions(els.cameraVideo,settings,next,state);
         if(dimensions.width===state.width&&dimensions.height===state.height){
-          AppToast.show({message:t("performanceAdjusted"),tone:"warning"});
+          AppToast.show({messageKey:"performanceAdjusted",tone:"warning"});
           resetPerformanceWindow(); updateCapabilityDiagnostics();
           return;
         }
 
         state.generation+=1; adaptationGeneration=state.generation; cancelLiveLoops(); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false;
-        setOverlay(t("performanceResolutionReset"),"",{progress:false}); showControls({schedule:false});
+        setOverlay("performanceResolutionReset"); showControls({schedule:false});
 
         // Do not renegotiate a live phone camera: that can rotate the source
         // or return sensor dimensions that disagree with the displayed image.
@@ -1485,8 +1512,7 @@ THE SOFTWARE.</pre></details>
         els.delayCanvas.width=state.width; els.delayCanvas.height=state.height; resetCanvas(); configureLivePipeline();
         els.cameraMeta.textContent=`${els.cameraVideo.videoWidth||state.width} × ${els.cameraVideo.videoHeight||state.height} · ${Math.round(cameraFps)} fps`;
         els.codecMeta.textContent=state.codec.label;
-        els.engineMeta.textContent=`${state.codec.label} · ${t("localOnly")}`;
-        AppToast.show({message:t("performanceAdjusted"),tone:"warning"});
+        AppToast.show({messageKey:"performanceAdjusted",tone:"warning"});
       }catch(error){
         if(adaptationGeneration===state.generation&&!state.reliability.suspended&&state.phase!=="idle") handleRuntimeFailure(error);
       }finally{
@@ -1517,8 +1543,17 @@ THE SOFTWARE.</pre></details>
       if(perf.overloadWindows>=2&&cooldownElapsed&&state.qualityIndex<QUALITY_PROFILES.length-1) void reduceQualityForLoad();
       resetPerformanceWindow(now);
     }
-    function showNotice(element,tone,title,copy){ delete element.dataset.titleKey; element.className=`notice visible ${tone||""}`; element.innerHTML=""; const strong=document.createElement("strong"); strong.textContent=title; const p=document.createElement("p"); p.textContent=copy; element.append(strong,p); }
-    function hideNotice(element){ delete element.dataset.titleKey; element.className="notice"; element.textContent=""; }
+    function showNotice(element,tone,titleKey,copyKey="",{seconds,detail}={}){
+      const title=document.createElement("strong");
+      const copy=document.createElement("p");
+      if(seconds!==undefined) title.dataset.seconds=seconds;
+      if(detail) copy.dataset.detail=detail;
+      localizeText(title,titleKey);
+      localizeText(copy,copyKey);
+      element.className=`notice visible ${tone||""}`;
+      element.replaceChildren(title,copy);
+    }
+    function hideNotice(element){ element.className="notice"; element.replaceChildren(); }
 
     async function chooseCodec(width,height,framerate){
       const candidates=[
@@ -1560,6 +1595,29 @@ THE SOFTWARE.</pre></details>
       if(!(fixed instanceof Blob)||!fixed.size) throw new Error("WebM metadata repair failed");
       return fixed;
     }
+    function recordedDuration(blob,job){
+      // A nonempty Blob can still contain only a header or a truncated video.
+      const video=document.createElement("video");
+      const url=URL.createObjectURL(blob);
+      return new Promise(resolve=>{
+        const timeout=window.setTimeout(finish,8000);
+        function finish(){
+          const seconds=video.videoWidth&&video.videoHeight?video.duration:0;
+          clearTimeout(timeout);
+          job.cancelCheck=null;
+          video.onloadedmetadata=video.onerror=null;
+          video.removeAttribute("src");
+          video.load();
+          URL.revokeObjectURL(url);
+          resolve(seconds);
+        }
+        job.cancelCheck=finish;
+        video.preload="metadata";
+        video.muted=true;
+        video.onloadedmetadata=video.onerror=finish;
+        video.src=url;
+      });
+    }
     function supportedExportFormats(){
       if(typeof MediaRecorder!=="function"||typeof MediaRecorder.isTypeSupported!=="function"||typeof HTMLCanvasElement.prototype.captureStream!=="function") return [];
       const candidates=[
@@ -1586,15 +1644,10 @@ THE SOFTWARE.</pre></details>
       const available=state.phase==="review"&&!state.exporting&&!state.review.degraded&&Boolean(format)&&state.review.packets.length>0;
       els.saveClipButton.disabled=!available;
       const reviewInteractionDisabled=state.exporting||state.review.degraded;
-      els.reviewControls.setAttribute("aria-busy",String(state.exporting));
+      els.saveClipButton.setAttribute("aria-busy",String(state.exporting));
       els.outputFilename.disabled=reviewInteractionDisabled;
-      els.returnButton.disabled=state.exporting;
-      els.stopButton.disabled=state.exporting;
-      document.getElementById("sessionStopButton").disabled=state.exporting;
       document.getElementById("sessionExitFullscreenButton").disabled=state.exporting;
       document.getElementById("sessionFullscreenButton").disabled=state.exporting||typeof els.mirrorPanel.requestFullscreen!=="function"||typeof document.exitFullscreen!=="function";
-      els.reviewSeek.disabled=reviewInteractionDisabled;
-      document.querySelectorAll(".rate-button").forEach(button=>button.disabled=reviewInteractionDisabled);
       if(format){
         els.outputExtension.textContent="."+format.extension;
         els.exportMeta.textContent=t("exportMeta").replace("{format}",format.label);
@@ -1603,12 +1656,34 @@ THE SOFTWARE.</pre></details>
         els.exportMeta.textContent=t("exportUnsupported");
       }
       els.exportProgress.hidden=!state.exporting;
+      if(state.exporting) setExportProgress(els.exportProgressBar.value);
       els.saveClipLabel.textContent=state.exporting?t("savingClip"):t("saveRange").replace("{seconds}",((state.review.rangeEndUs-state.review.rangeStartUs)/1e6).toFixed(1));
     }
-    function waitUntilExport(targetPerformanceMs,generation){
+    function setExportProgress(percent){
+      els.exportProgressBar.value=percent;
+      els.exportProgressText.textContent=t("exportProgress").replace("{percent}",String(percent));
+    }
+    function releaseExportMedia(job){
+      job.cancelCheck?.();
+      const {recorder,decoder,stream}=job;
+      if(recorder&&recorder.state!=="inactive") try{ recorder.stop(); }catch(_error){}
+      if(decoder&&decoder.state!=="closed") try{ decoder.close(); }catch(_error){}
+      stream?.getTracks().forEach(track=>track.stop());
+      job.recorder=job.decoder=job.stream=null;
+    }
+    function finishReviewExport(job=state.exportJob){
+      // Invalidate this save before stop/close can deliver any late callbacks.
+      if(!job||state.exportJob!==job) return;
+      state.exportJob=null;
+      releaseExportMedia(job);
+      const restoreFocus=document.activeElement===els.cancelExportButton;
+      updateReviewUI();
+      if(restoreFocus) els.saveClipButton.focus({preventScroll:true});
+    }
+    function waitUntilExport(targetPerformanceMs,job){
       return new Promise((resolve,reject)=>{
         const tick=()=>{
-          if(generation!==state.exportGeneration||state.phase!=="review"){ reject(new Error("Export interrupted")); return; }
+          if(job!==state.exportJob||state.phase!=="review"){ reject(new Error("Export interrupted")); return; }
           const remaining=targetPerformanceMs-performance.now();
           if(remaining<=0){ resolve(); return; }
           window.setTimeout(tick,Math.min(remaining,40));
@@ -1626,7 +1701,7 @@ THE SOFTWARE.</pre></details>
       }
       return lastKey>=0?lastKey:firstKey;
     }
-    async function drawExportStartFrame(canvas,packets,decoderConfig,visibleStartUs){
+    async function drawExportStartFrame(canvas,packets,decoderConfig,visibleStartUs,job){
       const exportContext=canvas.getContext("2d",{alpha:false});
       let bestFrame=null,bestDistance=Infinity,decodeError=null;
       const decoder=new VideoDecoder({
@@ -1639,6 +1714,7 @@ THE SOFTWARE.</pre></details>
         },
         error:error=>{ decodeError=error; }
       });
+      job.decoder=decoder;
       try{
         decoder.configure(decoderConfig);
         const limit=visibleStartUs+state.frameIntervalUs*2;
@@ -1655,52 +1731,71 @@ THE SOFTWARE.</pre></details>
       }finally{
         if(bestFrame) try{bestFrame.close();}catch(_error){}
         try{if(decoder.state!=="closed") decoder.close();}catch(_error){}
+        job.decoder=null;
       }
     }
     async function saveReviewClip(){
       if(state.phase!=="review"||state.exporting||state.review.degraded||!state.review.packets.length||state.review.rangeEndUs<=state.review.rangeStartUs) return;
       const formats=supportedExportFormats();
       if(!formats.length){ updateExportUI(); return; }
-      pauseReview();
-      state.exporting=true;
-      const generation=++state.exportGeneration;
-      els.exportProgressBar.value=0;
-      els.exportProgressText.textContent=t("exportProgress").replace("{percent}","0");
-      updateExportUI();
-
-      const packets=state.review.packets;
-      const {visibleStartUs,endUs,durationUs}=reviewExportWindow();
-      const decoderConfig=cloneDecoderConfig(state.decoderConfig||state.codec.decoder);
-      const exportCanvas=document.createElement("canvas");
-      exportCanvas.width=state.width;
-      exportCanvas.height=state.height;
-      const fps=Math.max(10,Math.min(30,Math.round(1e6/state.frameIntervalUs)));
-      let mediaStream=null,recorder=null,decoder=null,recorderStopped=null,format=null,decodeError=null;
-
+      // Each save owns its resources. A canceled job may still be awaiting
+      // decoder flush, recorder stop or WebM repair when the next save starts.
+      const job={decoder:null,recorder:null,stream:null,cancelCheck:null};
+      state.exportJob=job;
       try{
-        await drawExportStartFrame(exportCanvas,packets,decoderConfig,visibleStartUs);
-        mediaStream=exportCanvas.captureStream(fps);
-        const track=mediaStream.getVideoTracks()[0];
-        if(!track) throw new Error("Canvas capture track is unavailable");
+        if(els.appToastMessage.dataset.i18n==="exportReady") AppToast.dismiss();
+        if(els.runtimeNotice.querySelector('[data-i18n="exportFailedTitle"]')) hideNotice(els.runtimeNotice);
+        const focusFromSave=document.activeElement===els.saveClipButton;
+        els.exportProgressBar.value=0;
+        pauseReview();
+        if(focusFromSave) els.cancelExportButton.focus({preventScroll:true});
+        els.exportProgress.scrollIntoView({block:"nearest"});
 
+        const packets=state.review.packets;
+        const {visibleStartUs,endUs,durationUs}=reviewExportWindow();
+        const decoderConfig=cloneDecoderConfig(state.decoderConfig||state.codec.decoder);
+        const exportCanvas=document.createElement("canvas");
+        exportCanvas.width=state.width;
+        exportCanvas.height=state.height;
+        const fps=Math.max(10,Math.min(30,Math.round(1e6/state.frameIntervalUs)));
+        await drawExportStartFrame(exportCanvas,packets,decoderConfig,visibleStartUs,job);
+        if(job!==state.exportJob) return;
+        job.stream=exportCanvas.captureStream(fps);
+        const [captureTrack]=job.stream.getVideoTracks();
+        if(!captureTrack) throw new Error("Canvas capture track is unavailable");
+
+        let format=null,mediaError=null;
         for(const candidate of formats){
           try{
-            recorder=new MediaRecorder(mediaStream,{mimeType:candidate.mimeType,videoBitsPerSecond:1800000});
+            job.recorder=new MediaRecorder(job.stream,{mimeType:candidate.mimeType,videoBitsPerSecond:1800000});
             format=candidate;
             break;
           }catch(_error){}
         }
+        const {recorder}=job;
         if(!recorder||!format) throw new Error("No usable MediaRecorder format");
 
         const chunks=[];
-        recorderStopped=new Promise((resolve,reject)=>{
-          recorder.addEventListener("dataavailable",event=>{ if(event.data&&event.data.size>0) chunks.push(event.data); });
+        const recorderStarted=new Promise(resolve=>recorder.addEventListener("start",resolve,{once:true}));
+        const recorderStopped=new Promise(resolve=>{
+          recorder.addEventListener("dataavailable",event=>{
+            if(job===state.exportJob&&event.data?.size) chunks.push(event.data);
+          });
           recorder.addEventListener("stop",resolve,{once:true});
-          recorder.addEventListener("error",event=>reject(event.error||new Error("MediaRecorder error")),{once:true});
+          recorder.addEventListener("error",event=>{
+            mediaError=event.error||new Error("MediaRecorder error");
+            resolve();
+          },{once:true});
         });
 
         const exportContext=exportCanvas.getContext("2d",{alpha:false});
-        decoder=new VideoDecoder({
+        function captureCurrentFrame(){
+          // A short range may have no new decoder output between its endpoints.
+          // Canvas capture needs a paint even when the image has not changed.
+          captureTrack.requestFrame?.();
+          exportContext.drawImage(exportCanvas,0,0);
+        }
+        const decoder=new VideoDecoder({
           output:frame=>{
             try{
               if(frame.timestamp>=visibleStartUs&&frame.timestamp<=endUs){
@@ -1708,8 +1803,9 @@ THE SOFTWARE.</pre></details>
               }
             }finally{ frame.close(); }
           },
-          error:error=>{ decodeError=error; }
+          error:error=>{ mediaError=error; }
         });
+        job.decoder=decoder;
         decoder.configure(decoderConfig);
 
         let packetIndex=keyPacketIndexAt(packets,visibleStartUs);
@@ -1722,30 +1818,63 @@ THE SOFTWARE.</pre></details>
 
         recorder.start();
         const startPerformance=performance.now();
+        captureCurrentFrame();
 
         for(;packetIndex<packets.length;packetIndex+=1){
           const packet=packets[packetIndex];
           if(packet.timestamp>endUs) break;
           const dueMs=Math.max(0,(packet.timestamp-visibleStartUs)/1000);
-          await waitUntilExport(startPerformance+dueMs,generation);
-          if(decodeError) throw decodeError;
+          await waitUntilExport(startPerformance+dueMs,job);
+          if(mediaError) throw mediaError;
           decoder.decode(chunkFromPacket(packet));
           const percent=Math.max(0,Math.min(100,Math.round((dueMs/(durationUs/1000))*100)));
-          els.exportProgressBar.value=percent;
-          els.exportProgressText.textContent=t("exportProgress").replace("{percent}",String(percent));
+          setExportProgress(percent);
         }
 
-        await decoder.flush();
-        if(decodeError) throw decodeError;
-        await waitUntilExport(startPerformance+durationUs/1000,generation);
-        els.exportProgressBar.value=100;
-        els.exportProgressText.textContent=t("exportProgress").replace("{percent}","100");
+        // Capture on the clip clock. Waiting for flush to settle before
+        // painting this frame would include decoder latency in the WebM.
+        async function captureEndFrame(){
+          await waitUntilExport(startPerformance+durationUs/1000,job);
+          // A recorder can still be starting when a one-frame range ends. Stopping
+          // it then can yield a nonempty WebM header with no video. Keep the
+          // original playback clock and only wait here if startup is still pending.
+          let startTimeout;
+          try{
+            await Promise.race([recorderStarted,recorderStopped,new Promise((_,reject)=>{
+              startTimeout=window.setTimeout(()=>reject(new Error("Recorder did not start")),5000);
+            })]);
+          }finally{ clearTimeout(startTimeout); }
+          if(job!==state.exportJob) return;
+          if(mediaError) throw mediaError;
+          if(recorder.state!=="recording") throw new Error("Recorder stopped unexpectedly");
+          captureCurrentFrame();
+        }
+        await Promise.all([decoder.flush(),captureEndFrame()]);
+        if(job!==state.exportJob) return;
+        if(mediaError) throw mediaError;
+        setExportProgress(100);
 
+        // stop() can discard frames still queued by a busy encoder. Leave the
+        // canvas unchanged while it drains, keeping Cancel and Stop available.
+        await waitUntilExport(performance.now()+500,job);
+        if(mediaError) throw mediaError;
         recorder.stop();
         await recorderStopped;
+        if(job!==state.exportJob) return;
+        if(mediaError) throw mediaError;
+        releaseExportMedia(job);
         const rawBlob=new Blob(chunks,{type:recorder.mimeType||format.mimeType});
         if(!rawBlob.size) throw new Error("Export produced an empty file");
         const blob=await makeSeekableWebm(rawBlob,durationUs);
+        if(job!==state.exportJob) return;
+        const seconds=await recordedDuration(blob,job);
+        if(job!==state.exportJob) return;
+        // Allow up to three frame intervals at the slowest capture rate (10 fps).
+        if(!Number.isFinite(seconds)||seconds<=0||seconds+0.3<durationUs/1e6){
+          showNotice(els.runtimeNotice,"error","exportFailedTitle","exportIncomplete");
+          els.runtimeNotice.scrollIntoView({block:"nearest"});
+          return;
+        }
 
         const url=URL.createObjectURL(blob);
         blobUrls.add(url);
@@ -1757,24 +1886,20 @@ THE SOFTWARE.</pre></details>
         anchor.click();
         anchor.remove();
         window.setTimeout(()=>{ URL.revokeObjectURL(url); blobUrls.delete(url); },1500);
-        AppToast.show({message:t("exportReady"),tone:"success"});
+        AppToast.show({messageKey:"exportReady",tone:"success"});
       }catch(error){
+        if(job!==state.exportJob) return;
         console.error("Practice Mirror export error",error);
-        if(recorder&&recorder.state!=="inactive"){
-          try{ recorder.stop(); if(recorderStopped) await recorderStopped; }catch(_error){}
-        }
-        showNotice(els.runtimeNotice,"error",t("exportFailedTitle"),error&&error.message?t("exportFailedCopy")+" ("+error.message+")":t("exportFailedCopy"));
+        showNotice(els.runtimeNotice,"error","exportFailedTitle","exportFailedCopy",{detail:error?.message?` (${error.message})`:""});
       }finally{
-        try{if(decoder&&decoder.state!=="closed") decoder.close();}catch(_error){}
-        if(mediaStream) mediaStream.getTracks().forEach(track=>track.stop());
-        if(generation===state.exportGeneration){ state.exporting=false; updateReviewUI(); updateExportUI(); }
+        finishReviewExport(job);
       }
     }
-    function normalizedCameraError(error){
-      const name=error?.name||"";
-      if(name==="NotAllowedError"||name==="SecurityError") return {title:t("cameraDeniedTitle"),copy:t("cameraDeniedCopy"),copyKey:"cameraDeniedCopy"};
-      if(name==="NotFoundError"||name==="DevicesNotFoundError") return {title:t("cameraDeniedTitle"),copy:t("cameraMissingCopy"),copyKey:"cameraMissingCopy"};
-      return {title:t("cameraDeniedTitle"),copy:t("cameraBusyCopy"),copyKey:"cameraBusyCopy"};
+    function cameraErrorCopyKey(error){
+      const name=error?.name;
+      if(name==="NotAllowedError"||name==="SecurityError") return "cameraDeniedCopy";
+      if(name==="NotFoundError"||name==="DevicesNotFoundError") return "cameraMissingCopy";
+      return "cameraBusyCopy";
     }
 
     function resetCanvas(){ context.save(); context.fillStyle="#111"; context.fillRect(0,0,els.delayCanvas.width||1,els.delayCanvas.height||1); context.restore(); }
@@ -1906,7 +2031,7 @@ THE SOFTWARE.</pre></details>
       if(!state.guides.length) return;
       const previous=state.guides.map(guide=>({...guide})); state.guides=[]; renderGuides();
       announce(t("guidesCleared"));
-      AppToast.show({message:t("guidesCleared"),actionLabel:t("undo"),onAction:()=>{
+      AppToast.show({messageKey:"guidesCleared",actionKey:"undo",onAction:()=>{
         // Keep guides added since Clear when restoring the previous guide set.
         const currentIds=new Set(state.guides.map(guide=>guide.id));
         state.guides=[...previous.filter(guide=>!currentIds.has(guide.id)),...state.guides];
@@ -1918,10 +2043,16 @@ THE SOFTWARE.</pre></details>
       els.delayCanvas.classList.toggle("mirrored",state.mirror); els.mirrorButton.setAttribute("aria-pressed",String(state.mirror));
     }
     function toggleMirror(){ state.mirror=!state.mirror; writeStorage("practice-mirror-mirror",state.mirror?"1":"0"); applyMirror(); }
-    function setStageError(title,copy){ els.warmupCard.hidden=true; els.stageErrorCard.hidden=false; els.stageErrorTitle.textContent=title; els.stageErrorCopy.textContent=copy; els.stageOverlay.hidden=false; els.stageStatus.dataset.state="error"; els.stageStatusText.textContent=t("errorStatus"); }
+    function setStageError(titleKey,copyKey){ els.warmupCard.hidden=true; els.stageErrorCard.hidden=false; localizeText(els.stageErrorTitle,titleKey); localizeText(els.stageErrorCopy,copyKey); els.stageOverlay.hidden=false; els.stageStatus.dataset.state="error"; els.stageStatusText.textContent=t("errorStatus"); }
     function clearStageError(){ els.stageErrorCard.hidden=true; els.warmupCard.hidden=false; els.stageOverlay.hidden=false; }
-    function setOverlay(title,copy,{progress=false}={}){ clearStageError(); els.warmupCard.querySelector(".warmup-title").textContent=title; els.warmupCard.querySelector(".warmup-copy").textContent=copy; els.progressBar.parentElement.hidden=!progress; els.warmupCount.hidden=!progress; els.stageOverlay.hidden=false; }
-    function setWarmupOverlay(){ setOverlay(t("warmupTitle"),t("warmupCopy"),{progress:true}); els.progressBar.style.width="0%"; els.warmupCount.textContent=`0.0 / ${state.delaySeconds.toFixed(1)} s`; }
+    function setOverlay(titleKey,copyKey="",{progress=false}={}){
+      clearStageError();
+      localizeText(els.warmupCard.querySelector(".warmup-title"),titleKey);
+      localizeText(els.warmupCard.querySelector(".warmup-copy"),copyKey);
+      els.progressBar.parentElement.hidden=!progress;
+      els.warmupCount.hidden=!progress;
+    }
+    function setWarmupOverlay(){ setOverlay("warmupTitle","warmupCopy",{progress:true}); els.progressBar.style.width="0%"; els.warmupCount.textContent=`0.0 / ${state.delaySeconds.toFixed(1)} s`; }
 
     function historyReady(){ return Boolean(buildReviewSnapshot()); }
     function canStartReview(){ return state.phase==="practice"&&!state.stopping&&!state.qualityChanging&&!state.cameraSwitching&&!state.reliability.recovering&&!state.reliability.suspended; }
@@ -1929,7 +2060,18 @@ THE SOFTWARE.</pre></details>
       const compact=window.matchMedia("(max-width:760px),(orientation:landscape) and (max-height:620px)").matches;
       document.querySelector('meta[name="theme-color"]').content=compact&&document.body.classList.contains("session-active")?"#101514":"#f5f5f2";
     }
+    function updateStartButton(){
+      els.startButton.disabled=state.phase!=="idle";
+      els.startButtonLabel.textContent=t(state.phase==="requesting"?"cameraStarting":"startButton");
+    }
     function updatePhaseUI(){
+      updateStartButton();
+      if(state.codec){
+        const rebuilding=state.phase==="warming"&&state.reliability.reviewCycles>0;
+        els.engineMeta.textContent=`${state.codec.label} · ${t(rebuilding?"practiceRestarting":"localOnly")}`;
+      }
+      if(state.phase==="warming") els.delayActualMeta.textContent=t("actualPending");
+      if(state.phase==="preview") els.delayActualMeta.textContent="—";
       if(state.phase==="preview"){ els.stageStatus.dataset.state="preview"; els.stageStatusText.textContent=t("previewStatus"); }
       else if(state.phase==="warming"){ els.stageStatus.dataset.state="warming"; els.stageStatusText.textContent=t("warmingStatus"); }
       else if(state.phase==="practice"){ els.stageStatus.dataset.state="practice"; els.stageStatusText.textContent=t("practiceStatus"); }
@@ -1949,7 +2091,7 @@ THE SOFTWARE.</pre></details>
       els.previewControls.hidden=state.phase!=="preview";
       els.stageControls.hidden=state.phase==="preview"||reviewActive;
       els.cameraVideo.classList.toggle("live-preview",state.phase==="preview"||state.phase==="warming");
-      if(state.phase==="preview") els.stageOverlay.hidden=true;
+      if(state.phase==="preview"&&!state.cameraSwitching) els.stageOverlay.hidden=true;
       fitStage();
       els.mirrorPanel.classList.toggle("review-mode",reviewActive);
       if(state.phase==="reviewPreparing") setPracticeToolsOpen(false);
@@ -2006,7 +2148,7 @@ THE SOFTWARE.</pre></details>
       const rel=state.reliability;
       rel.suspended=true;
       rel.suspendedFrom=state.phase==="preview"?"preview":state.phase==="review"&&state.review.packets.length?"review":"practice";
-      state.exportGeneration+=1; state.exporting=false; stopReliabilityWatchdog(); clearControlsAutoHide(); setControlsHidden(false);
+      finishReviewExport(); stopReliabilityWatchdog(); clearControlsAutoHide(); setControlsHidden(false);
 
       // Commit the phase transition before releasing Wake Lock asynchronously.
       if(rel.suspendedFrom==="review"){
@@ -2015,7 +2157,7 @@ THE SOFTWARE.</pre></details>
         state.generation+=1; cancelLiveLoops(); disposeLiveCodecs(); clearReviewState(); state.encodedQueue.length=0; state.historyPackets.length=0; state.reviewReady=false;
       }
       state.phase="suspended";
-      setOverlay(t("suspendedStatus"),t("backgroundPaused"),{progress:false});
+      setOverlay("suspendedStatus","backgroundPaused");
       updatePhaseUI(); updateReviewUI(); updateExportUI(); updateReliabilityDiagnostics(); announce(t("backgroundPaused"));
       void releaseWakeLock();
     }
@@ -2037,7 +2179,7 @@ THE SOFTWARE.</pre></details>
             await seekReview(state.review.positionUs,{recoveryAttempt:true});
             if(state.phase!=="review"||rel.suspended) return;
             if(state.review.lastDecoderError) throw state.review.lastDecoderError;
-            await requestWakeLock(); AppToast.show({message:t("reviewRecovered"),tone:"success"});
+            await requestWakeLock(); AppToast.show({messageKey:"reviewRecovered",tone:"success"});
           }catch(error){
             if(rel.suspended||state.phase!=="review") return;
             degradeReview(error);
@@ -2063,7 +2205,7 @@ THE SOFTWARE.</pre></details>
           if(state.phase==="idle"||resumeGeneration!==state.generation){ stream.getTracks().forEach(track=>track.stop()); return; }
           const activated=await activateCameraStream(stream); if(!activated||state.reliability.suspended) return;
         }
-        await requestWakeLock(); AppToast.show({message:t("backgroundResumed"),tone:"success"}); announce(t("backgroundResumed"));
+        await requestWakeLock(); AppToast.show({messageKey:"backgroundResumed",tone:"success"}); announce(t("backgroundResumed"));
       }catch(error){
         if(rel.suspended||state.phase==="suspended"||state.phase==="idle") return;
         rel.suspended=false; rel.suspendedFrom=null; updateReliabilityDiagnostics();
@@ -2072,17 +2214,26 @@ THE SOFTWARE.</pre></details>
     }
 
     async function stopPractice({message=true}={}){
-      if(state.exporting) return; state.stopping=true; state.generation+=1; state.cameraSwitchToken+=1; state.cameraSwitching=false; state.qualityChanging=false; stopReliabilityWatchdog(); clearControlsAutoHide(); setControlsHidden(false); cancelLiveLoops(); disposeLiveCodecs(); clearReviewState(); state.historyPackets.length=0; state.encodedQueue.length=0; stopStream(); state.phase="idle"; state.reliability.suspended=false; state.reliability.suspendedFrom=null; state.reliability.recovering=false; state.stopping=false;
+      state.stopping=true; state.generation+=1; state.cameraSwitchToken+=1;
+      state.cameraSwitching=false; state.qualityChanging=false;
+      finishReviewExport();
+      stopReliabilityWatchdog(); clearControlsAutoHide(); setControlsHidden(false);
+      cancelLiveLoops(); disposeLiveCodecs(); clearReviewState();
+      state.historyPackets.length=0; state.encodedQueue.length=0;
+      stopStream();
+      state.phase="idle"; state.reliability.suspended=false; state.reliability.suspendedFrom=null;
+      state.reliability.recovering=false; state.stopping=false;
       await releaseWakeLock();
       if(document.fullscreenElement===els.mirrorPanel){ try{await document.exitFullscreen();}catch(_error){} }
-      els.mirrorPanel.classList.remove("active"); els.startPanel.hidden=false; els.startButton.disabled=false; clearStageError(); hideNotice(els.runtimeNotice); resetCanvas(); updatePhaseUI(); updateReviewUI(); updatePracticeUxButtons();
-      if(message){ showNotice(els.preflightNotice,"",t("stopped"),t("localOnly")); announce(t("stopped")); focusSafely(els.startButton); }
+      els.mirrorPanel.classList.remove("active"); els.startPanel.hidden=false; clearStageError(); hideNotice(els.runtimeNotice); resetCanvas(); updatePhaseUI(); updateReviewUI(); updatePracticeUxButtons();
+      if(message){ showNotice(els.preflightNotice,"","stopped","localOnly"); announce(t("stopped")); focusSafely(els.startButton); }
     }
 
     function handleRuntimeFailure(error){
       if(state.stopping||state.runtimeErrorShown) return;
-      state.runtimeErrorShown=true; console.error("Practice Mirror runtime error",error); state.phase="error"; updatePhaseUI(); setStageError(t("runtimeTitle"),t("runtimeCopy"));
-      showNotice(els.runtimeNotice,"error",t("runtimeTitle"),error?.message?`${t("runtimeCopy")} (${error.message})`:t("runtimeCopy")); stopReliabilityWatchdog(); clearControlsAutoHide(); cancelLiveLoops(); disposeLiveCodecs(); clearReviewState(); stopStream(); releaseWakeLock(); updateReliabilityDiagnostics();
+      finishReviewExport();
+      state.runtimeErrorShown=true; console.error("Practice Mirror runtime error",error); state.phase="error"; updatePhaseUI(); setStageError("runtimeTitle","runtimeCopy");
+      showNotice(els.runtimeNotice,"error","runtimeTitle","runtimeCopy",{detail:error?.message?` (${error.message})`:""}); stopReliabilityWatchdog(); clearControlsAutoHide(); cancelLiveLoops(); disposeLiveCodecs(); clearReviewState(); stopStream(); releaseWakeLock(); updateReliabilityDiagnostics();
     }
     function handleLiveCodecFailure(error,generation){
       if(generation!==state.generation||state.stopping||state.reliability.suspended||state.reliability.recovering) return;
@@ -2144,7 +2295,7 @@ THE SOFTWARE.</pre></details>
       state.encoder=new VideoEncoder({output:(chunk,metadata)=>encoderOutput(chunk,metadata,generation),error:error=>handleLiveCodecFailure(error,generation)}); state.encoder.configure(state.codec.encoder);
       state.encodedQueue.length=0; state.historyPackets.length=0; state.reviewReady=false; state.historyPruneTimestamp=0; state.firstEncodedTimestamp=null; state.latestEncodedTimestamp=null; state.latestRenderedTimestamp=null; state.lastKeyframeUs=0; state.lastFrameUs=0;
       state.startPerformanceUs=Math.round(performance.now()*1000); state.phase="warming"; const now=performance.now(); state.reliability.lastEncodedAt=now; state.reliability.lastRenderedAt=now;
-      resetPerformanceWindow(); setWarmupOverlay(); updatePhaseUI(); els.delayActualMeta.textContent=t("actualPending"); updateCapabilityDiagnostics(); startReliabilityWatchdog(); scheduleCapture(generation); scheduleDecode(generation);
+      resetPerformanceWindow(); setWarmupOverlay(); updatePhaseUI(); startReliabilityWatchdog(); scheduleCapture(generation); scheduleDecode(generation);
     }
 
     async function startPractice(){
@@ -2156,15 +2307,17 @@ THE SOFTWARE.</pre></details>
       state.qualityIndex=chooseInitialQualityIndex(); state.qualityChanging=false; state.performance.overloadWindows=0; state.performance.lastChangeAt=performance.now(); state.performance.measuredFps=0; state.performance.status="watching"; updateCapabilityDiagnostics();
       const caps=capabilityReport();
       if(!caps.ok){ showUnsupported("error",caps.missing); return; }
-      state.phase="requesting"; state.stopping=false; state.generation+=1; const generation=state.generation; els.startButton.disabled=true; els.startButtonLabel.textContent=t("cameraStarting");
+      state.phase="requesting"; state.stopping=false; state.generation+=1; const generation=state.generation; updateStartButton();
       try{
         const stream=await navigator.mediaDevices.getUserMedia(cameraConstraints(state.facingMode));
         if(generation!==state.generation){ stream.getTracks().forEach(track=>track.stop()); return; }
         await activateCameraStream(stream,{preview:true});
       }catch(error){
-        stopStream(); disposeLiveCodecs(); state.phase="idle"; els.startButton.disabled=false;
-        if(error?.practiceCode==="codec") showPreflight("error","codecTitle","codecCopy"); else { const friendly=normalizedCameraError(error); showPreflight("error","cameraDeniedTitle",friendly.copyKey); }
-      }finally{ els.startButtonLabel.textContent=t("startButton"); }
+        if(generation!==state.generation) return;
+        stopStream(); disposeLiveCodecs(); state.phase="idle"; updateStartButton();
+        if(error?.practiceCode==="codec") showNotice(els.preflightNotice,"error","codecTitle","codecCopy");
+        else showNotice(els.preflightNotice,"error","cameraDeniedTitle",cameraErrorCopyKey(error));
+      }
     }
 
     function canChangeActiveDelay(){
@@ -2249,7 +2402,7 @@ THE SOFTWARE.</pre></details>
     function degradeReview(error){
       console.error("Practice Mirror Review degraded",error);
       state.review.recovering=false; state.review.degraded=true; pauseReview({update:false}); disposeReviewDecoder(); state.phase="review"; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); updateReliabilityDiagnostics();
-      showNotice(els.runtimeNotice,"warning",t("reviewDegraded"),error?.message?error.message:t("reviewFailedCopy"));
+      showNotice(els.runtimeNotice,"warning","reviewDegraded",error?.message?"":"reviewFailedCopy",{detail:error?.message});
       focusSafely(els.returnButton);
     }
     async function attemptReviewRecovery(error){
@@ -2262,7 +2415,7 @@ THE SOFTWARE.</pre></details>
         await seekReview(position,{recoveryAttempt:true});
         if(state.phase!=="review"||!state.review.recovering) return;
         if(state.review.lastDecoderError) throw state.review.lastDecoderError;
-        hideNotice(els.runtimeNotice); AppToast.show({message:t("reviewRecovered"),tone:"warning"});
+        hideNotice(els.runtimeNotice); AppToast.show({messageKey:"reviewRecovered",tone:"warning"});
       }catch(recoveryError){
         degradeReview(recoveryError);
       }finally{
@@ -2385,20 +2538,22 @@ THE SOFTWARE.</pre></details>
     async function startReview(){
       if(!canStartReview()) return;
       const focusFromReview=document.activeElement===els.reviewButton;
-      if(!historyReady()){ showNotice(els.runtimeNotice,"warning",t("reviewNotReadyTitle"),t("reviewNotReadyCopy")); return; }
+      if(!historyReady()){ showNotice(els.runtimeNotice,"warning","reviewNotReadyTitle","reviewNotReadyCopy"); return; }
       const liveGeneration=state.generation; const anchorUs=state.latestRenderedTimestamp;
-      state.guideEditing=false; renderGuides(); resetReviewZoom(); hideNotice(els.runtimeNotice); state.phase="reviewPreparing"; updatePhaseUI(); setOverlay(t("reviewPreparingTitle"),t("reviewPreparingCopy")); stopReliabilityWatchdog(); cancelLiveLoops();
+      state.guideEditing=false; renderGuides(); resetReviewZoom(); hideNotice(els.runtimeNotice); state.phase="reviewPreparing"; updatePhaseUI(); setOverlay("reviewPreparingTitle","reviewPreparingCopy"); stopReliabilityWatchdog(); cancelLiveLoops();
       try{
         if(state.encoder?.state==="configured") await state.encoder.flush();
         if(state.reliability.suspended||liveGeneration!==state.generation) return;
         const snapshot=buildReviewSnapshot(anchorUs); if(!snapshot) throw new Error("Review snapshot is not decodable");
         disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false; state.review.packets=snapshot.packets; state.review.visibleStartUs=snapshot.visibleStartUs; state.review.endUs=snapshot.endUs; state.review.durationUs=snapshot.durationUs; state.review.rangeStartUs=0; state.review.rangeEndUs=snapshot.durationUs; state.review.loop=false; state.review.positionUs=snapshot.durationUs; state.review.rate=1; state.review.packetIndex=0; state.review.playbackFloorUs=null; state.review.recoveryAttempts=0; state.review.recovering=false; state.review.degraded=false; state.review.lastDecoderError=null;
-        updateReviewUI(); await seekReview(snapshot.durationUs); if(state.reliability.suspended||liveGeneration!==state.generation||state.phase!=="reviewPreparing") return; state.phase="review"; state.reliability.reviewCycles+=1; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); updateReliabilityDiagnostics(); announce(t("reviewOpened")); if(snapshot.durationUs<reviewTargetDurationUs()-state.frameIntervalUs) showNotice(els.runtimeNotice,"",t("shortHistory").replace("{seconds}",(snapshot.durationUs/1e6).toFixed(1)),""); if(focusFromReview) focusSafely(els.playPauseButton);
-      }catch(error){ if(state.reliability.suspended||liveGeneration!==state.generation||state.phase!=="reviewPreparing") return; console.error("Practice Mirror review error",error); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false; state.review.degraded=true; state.phase="review"; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); showNotice(els.runtimeNotice,"error",t("reviewFailedTitle"),t("reviewFailedCopy")); if(focusFromReview) focusSafely(els.returnButton); }
+        updateReviewUI(); await seekReview(snapshot.durationUs); if(state.reliability.suspended||liveGeneration!==state.generation||state.phase!=="reviewPreparing") return; state.phase="review"; state.reliability.reviewCycles+=1; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); updateReliabilityDiagnostics(); announce(t("reviewOpened")); if(snapshot.durationUs<reviewTargetDurationUs()-state.frameIntervalUs) showNotice(els.runtimeNotice,"","shortHistory","",{seconds:(snapshot.durationUs/1e6).toFixed(1)}); if(focusFromReview) focusSafely(els.playPauseButton);
+      }catch(error){ if(state.reliability.suspended||liveGeneration!==state.generation||state.phase!=="reviewPreparing") return; console.error("Practice Mirror review error",error); disposeLiveCodecs(); state.historyPackets.length=0; state.reviewReady=false; state.review.degraded=true; state.phase="review"; els.stageOverlay.hidden=true; updatePhaseUI(); updateReviewUI(); showNotice(els.runtimeNotice,"error","reviewFailedTitle","reviewFailedCopy"); if(focusFromReview) focusSafely(els.returnButton); }
     }
 
     async function returnToPractice(){
-      if(state.phase!=="review"||state.exporting) return; const focusFromReturn=document.activeElement===els.returnButton; pauseReview(); clearReviewState(); hideNotice(els.runtimeNotice); state.runtimeErrorShown=false;
+      if(state.phase!=="review") return;
+      finishReviewExport();
+      const focusFromReturn=document.activeElement===els.returnButton; pauseReview(); clearReviewState(); hideNotice(els.runtimeNotice); state.runtimeErrorShown=false;
       const transitionGeneration=state.generation; const track=state.stream?.getVideoTracks?.()[0];
       try{
         if(!track||track.readyState!=="live"){
@@ -2407,7 +2562,7 @@ THE SOFTWARE.</pre></details>
           if(transitionGeneration!==state.generation||state.phase==="idle"){ stream.getTracks().forEach(item=>item.stop()); return; }
           const activated=await activateCameraStream(stream); if(!activated) return;
         }else{
-          configureLivePipeline(); els.engineMeta.textContent=`${state.codec.label} · ${t("practiceRestarting")}`; requestWakeLock(); updateReviewUI(); showControls();
+          configureLivePipeline(); requestWakeLock(); updateReviewUI(); showControls();
         }
         announce(t("practiceReturned")); if(focusFromReturn) focusSafely(els.stopButton);
       }catch(error){ handleRuntimeFailure(error); }
@@ -2448,6 +2603,12 @@ THE SOFTWARE.</pre></details>
     els.previewCameraButton.addEventListener("click",switchCamera);
     $("previewStopButton").addEventListener("click",stopPractice);
     $("sessionStopButton").addEventListener("click",()=>stopPractice());
+    $("reviewStopButton").addEventListener("click",()=>stopPractice());
+    els.cancelExportButton.addEventListener("click",()=>{
+      if(!state.exporting) return;
+      finishReviewExport();
+      announce(t("exportCanceled"));
+    });
     $("sessionFullscreenButton").addEventListener("click",toggleFullscreen);
     $("sessionExitFullscreenButton").addEventListener("click",toggleFullscreen);
     els.previewMirrorButton.addEventListener("click",toggleMirror);
@@ -2493,7 +2654,7 @@ THE SOFTWARE.</pre></details>
     window.addEventListener("resize",()=>{fitStage();zoomPointers.clear();zoomGesture=null;updateSessionTheme();showControls();});
     if(screen.orientation?.addEventListener) screen.orientation.addEventListener("change",()=>showControls());
     document.addEventListener("visibilitychange",()=>{ if(document.hidden) void suspendSessionForBackground(); else void resumeSessionFromBackground(); });
-    window.addEventListener("pagehide",event=>{ if(event.persisted){ void suspendSessionForBackground(); return; } state.exportGeneration+=1; state.exporting=false; releaseWakeLock(); if(state.phase!=="idle") stopPractice({message:false}); });
+    window.addEventListener("pagehide",event=>{ if(event.persisted){ void suspendSessionForBackground(); return; } if(state.phase!=="idle") void stopPractice({message:false}); });
     window.addEventListener("pageshow",event=>{ if(event.persisted) void resumeSessionFromBackground(); });
 
     const savedDelay=Number(readStorage("practice-mirror-delay")); if(Number.isInteger(savedDelay)&&savedDelay>=1&&savedDelay<=30) state.delaySeconds=savedDelay; const savedReviewSeconds=Number(readStorage("practice-mirror-review-seconds")); if(Number.isInteger(savedReviewSeconds)&&savedReviewSeconds>=10&&savedReviewSeconds<=180) state.reviewSeconds=savedReviewSeconds; els.customDelayInput.value=String(state.delaySeconds); state.customDelayMode=![3,5,10,15].includes(state.delaySeconds); els.reviewSecondsInput.value=String(state.reviewSeconds); const savedFacing=readStorage("practice-mirror-facing"); if(savedFacing==="user"||savedFacing==="environment") state.facingMode=savedFacing; const savedWake=readStorage("practice-mirror-wake"); if(savedWake==="0") state.wakeEnabled=false; state.mirror=readStorage("practice-mirror-mirror")==="1"; applyMirror(); renderGuides(); setPracticeToolsOpen(false);

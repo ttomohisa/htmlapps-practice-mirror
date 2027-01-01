@@ -11,8 +11,9 @@ function fn(name){
 }
 function app(extra={}){
   const state={phase:'review',delaySeconds:15,reviewSeconds:10,latestEncodedTimestamp:40e6,latestRenderedTimestamp:25e6,historyPruneTimestamp:0,captureTargetFps:30,frameIntervalUs:1e6/30,exporting:false,review:{durationUs:10e6,visibleStartUs:15e6,endUs:25e6,rangeStartUs:0,rangeEndUs:10e6,positionUs:5e6,degraded:false},historyPackets:Array.from({length:1201},(_,i)=>({timestamp:Math.round(i*1e6/30),type:i%60===0?'key':'delta',data:new Uint8Array(1)})),...extra};
-  const context=vm.createContext({state,MIN_REVIEW_READY_US:10e6,REVIEW_HISTORY_MARGIN_US:3e6,MAX_HISTORY_BYTES:64*1024*1024,pauseReview(){},updateReviewUI(){},seekReview(){},announce(){},t:k=>k});
+  const context=vm.createContext({state,pauseReview(){},updateReviewUI(){},seekReview(){},announce(){},t:k=>k});
   const run=code=>vm.runInContext(code,context);
+  run(source.match(/const (?:REVIEW_HISTORY_MARGIN_US|MAX_HISTORY_BYTES) = [^;]+;/g).join('\n'));
   run(['reviewTargetDurationUs','reviewHistoryKeepUs','historyReady','pruneHistory','buildReviewSnapshot'].map(fn).join('\n'));
   return {state,run,add:name=>run(fn(name))};
 }
@@ -24,6 +25,17 @@ test('15s delay / 10s review keeps the displayed 25s frame and the preceding mov
 test('snapshot freezes its requested anchor even if newer frames arrive',()=>{
   const a=app();a.state.latestRenderedTimestamp=26e6;
   assert.equal(a.run('buildReviewSnapshot(25e6)').endUs,25e6);
+});
+test('Review requires a displayed, decodable interval even when the maximum is 180 seconds',()=>{
+  const a=app({reviewSeconds:180,latestRenderedTimestamp:null,frameIntervalUs:50_000,
+    historyPackets:[{type:'key',timestamp:0},{type:'delta',timestamp:40_000},{type:'delta',timestamp:100_000}]});
+  assert.equal(a.run('historyReady()'),false);
+  a.state.latestRenderedTimestamp=40_000;
+  assert.equal(a.run('historyReady()'),false);
+  a.state.latestRenderedTimestamp=100_000;
+  assert.equal(a.run('historyReady()'),true);
+  a.state.historyPackets.shift();
+  assert.equal(a.run('historyReady()'),false);
 });
 test('short available history starts at a decodable keyframe, never before it',()=>{
   const a=app();a.state.historyPackets=a.state.historyPackets.filter(p=>p.timestamp>=20.5e6);

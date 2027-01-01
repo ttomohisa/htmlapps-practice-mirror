@@ -79,6 +79,12 @@ Pass when:
 - Blob/export memory is released between saves,
 - Review remains usable after each export.
 
+Interrupt a long save with Cancel save, Back to practice and Stop in separate runs. Check that the recorder and temporary tracks stop immediately and no file downloads. Cancel save should preserve the range and filename for a retry. Back to practice should rebuild the delay, and Stop should release the camera. Repeat while the progress bar shows 100% and the browser is finalizing the file.
+
+Enter Review as soon as it becomes available. Export the shortest allowed range, then load the saved WebM and seek within it. Verify that the player decodes video frames and reports a finite, positive duration.
+
+Repeat under load. If the recorded WebM is unreadable or missing more than 0.3 seconds at the end, verify that no download starts, a localized retry message appears, and the range and filename remain available.
+
 ### B3 — Change delay and zoom
 
 Change 15 → 5 → 30 seconds during practice; verify the existing camera stays active and previous Review history is cleared. Enter Review, pinch to 4×, pan, reset, save a clip and confirm the exported framing is unchanged. Repeat on a portrait phone and in fullscreen.

@@ -18,8 +18,8 @@ const baseUrl='http://127.0.0.1:'+server.address().port+'/';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-results',{recursive:true});
 const results=[];
-async function fixture(){
-  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,acceptDownloads:true});
+async function fixture(options={}){
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,acceptDownloads:true,...options});
   await context.addInitScript(()=>{
     const harness={requests:[],streams:[],locks:[],deferNext:false,pending:null,hidden:false};
     window.__harness=harness;
@@ -76,13 +76,15 @@ async function fixture(){
     harness.getTracks=()=>harness.streams.map(item=>item.track.readyState);
   });
   const page=await context.newPage();
-  const pageErrors=[],external=[];
+  const pageErrors=[],external=[],downloads=[];
+  page.on('download',file=>downloads.push(file.suggestedFilename()));
+  page.on('console',message=>{if(message.type()==='error') pageErrors.push(message.text());});
   page.on('pageerror',error=>pageErrors.push(error.message));
   page.on('request',req=>{
     if(/^https?:/i.test(req.url())&&!req.url().startsWith(baseUrl)) external.push(req.url());
   });
   await page.goto(baseUrl,{waitUntil:'domcontentloaded'});
-  return {page,context,pageErrors,external};
+  return {page,context,pageErrors,external,downloads};
 }
 async function expectIdle(f){
   const state=await f.page.evaluate(()=>({
@@ -116,6 +118,62 @@ async function practice(f,delay=3){
   await f.page.locator('#beginPracticeButton').click();
   await f.page.waitForFunction(()=>['warming','practice'].includes(deepTest.state.phase));
 }
+async function openClip(f){
+  const {page}=f;
+  await practice(f);
+  await page.waitForFunction(()=>{
+    const s=deepTest.state;
+    return s.reviewReady&&s.latestRenderedTimestamp-s.firstEncodedTimestamp>=2_000_000;
+  });
+  await page.locator('#reviewButton').click();
+  await page.locator('#reviewExportDetails > summary').click();
+  await page.locator('#outputFilename').fill('my-retry');
+}
+async function startRecording(f){
+  const save=f.page.locator('#saveClipButton');
+  await save.evaluate(node=>node.scrollIntoView({block:'end'}));
+  await save.press('Enter');
+  await f.page.waitForFunction(()=>deepTest.state.exporting&&deepTest.els.exportProgressBar.value>0);
+  await f.page.evaluate(()=>{
+    const {recorder,decoder}=deepTest.state.exportJob;
+    __harness.recording={recorder,decoder,track:recorder.stream.getVideoTracks()[0]};
+  });
+}
+async function expectRecordingReleased(f){
+  const media=await f.page.evaluate(()=>{
+    const {recorder,decoder,track}=__harness.recording;
+    return [recorder.state,decoder.state,track.readyState];
+  });
+  assert.deepEqual(media,['inactive','closed','ended']);
+  assert.deepEqual(f.downloads,[]);
+  assert.deepEqual(f.pageErrors,[]);
+  assert.deepEqual(f.external,[]);
+}
+async function inspectSavedClip(f,file){
+  const bytes=await readFile(await file.path());
+  assert.ok(bytes.byteLength>0,'empty WebM export');
+  const media=await f.page.evaluate(async base64=>{
+    const array=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+    const url=URL.createObjectURL(new Blob([array],{type:'video/webm'}));
+    const video=document.createElement('video');video.preload='auto';video.muted=true;video.src=url;
+    try{
+      await new Promise((resolve,reject)=>{
+        const t=setTimeout(()=>reject(new Error('video frame timeout')),8000);
+        video.onloadeddata=()=>{clearTimeout(t);resolve();};
+        video.onerror=()=>{clearTimeout(t);reject(Error('bad WebM'));};
+      });
+      const duration=video.duration,seek=Math.min(0.5,duration/2);
+      await new Promise((resolve,reject)=>{
+        const t=setTimeout(()=>reject(new Error('seek timeout')),8000);
+        video.onseeked=()=>{clearTimeout(t);resolve();};
+        video.currentTime=seek;
+      });
+      return {duration,seeked:video.currentTime,width:video.videoWidth,height:video.videoHeight};
+    }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url);}
+  },bytes.toString('base64'));
+  assert.ok(media.width>0&&media.height>0&&Number.isFinite(media.duration)&&media.duration>0,JSON.stringify(media));
+  return {...media,bytes:bytes.byteLength};
+}
 async function checked(name,fn){
   const started=Date.now();
   await fn();
@@ -124,12 +182,90 @@ async function checked(name,fn){
 }
 let f=null;
 try {
+  await checked('insecure, missing API and denied camera notices stay distinct across languages',async()=>{
+    f=await fixture({locale:'ja-JP'});
+    const {page}=f;
+    for(const [reason,ja,en] of [
+      ['insecure',/安全なページ/,/secure page/],
+      ['missing',/このブラウザではカメラ機能/,/unavailable in this browser/],
+      ['denied',/カメラ利用を許可/,/Allow camera access/]
+    ]){
+      await page.evaluate(reason=>{
+        Object.defineProperty(window,'isSecureContext',{configurable:true,value:reason!=='insecure'});
+        const deny=async()=>{throw new DOMException('Denied','NotAllowedError');};
+        Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:reason==='denied'?deny:undefined});
+      },reason);
+      await page.locator('#startButton').click();
+      const copy=page.locator('#preflightNotice p');
+      assert.match(await copy.innerText(),ja);
+      await page.locator('#languageButton').click();
+      assert.match(await copy.innerText(),en);
+      await page.locator('#languageButton').click();
+      assert.match(await copy.innerText(),ja);
+    }
+    assert.deepEqual(f.pageErrors,[]);
+    await f.context.close();f=null;
+  });
+
+  await checked('language changes preserve camera startup, stop, pause and Review preparation',async()=>{
+    f=await fixture({locale:'ja-JP'});
+    const {page}=f;
+    const toggle=()=>page.locator('#languageButton').click();
+    await page.evaluate(()=>{__harness.deferNext=true;});
+    await page.locator('#startButton').click();
+    await page.waitForFunction(()=>Boolean(__harness.pending));
+    await toggle();
+    assert.equal(await page.locator('#startButton').isDisabled(),true);
+    assert.equal(await page.locator('#startButtonLabel').innerText(),'Starting camera…');
+    await toggle();
+    assert.equal(await page.locator('#startButtonLabel').innerText(),'カメラを準備しています…');
+    await page.evaluate(()=>__harness.pending.resolve());
+    await page.locator('#previewStopButton').click();
+    await toggle();
+    assert.equal(await page.locator('#preflightNotice strong').innerText(),'Camera stopped.');
+    assert.equal(await page.locator('#preflightNotice p').innerText(),'No network access');
+    assert.equal(await page.locator('#startButtonLabel').innerText(),'Start camera');
+
+    await practice(f);
+    await toggle();
+    assert.match(await page.locator('#engineMeta').textContent(),/外部通信なし/);
+    assert.equal(await page.locator('#delayActualMeta').textContent(),'準備中');
+    await toggle();
+    assert.match(await page.locator('#engineMeta').textContent(),/No network access/);
+    assert.equal(await page.locator('#delayActualMeta').textContent(),'Preparing');
+    await page.evaluate(()=>__harness.setHidden(true));
+    await toggle();
+    assert.equal(await page.locator('.warmup-title').innerText(),'一時停止');
+    assert.match(await page.locator('.warmup-copy').innerText(),/バックグラウンド/);
+    assert.equal(await page.locator('#warmupCount').isVisible(),false);
+    await page.evaluate(()=>__harness.setHidden(false));
+    await page.waitForFunction(()=>deepTest.state.reviewReady);
+    // Switch synchronously during the encoder flush, before Review can finish.
+    const overlay=await page.evaluate(()=>{
+      deepTest.els.reviewButton.click();
+      deepTest.els.languageButton.click();
+      return [deepTest.state.phase,document.querySelector('.warmup-title').textContent,document.querySelector('.warmup-copy').textContent];
+    });
+    assert.deepEqual(overlay,['reviewPreparing','Preparing Review','The previous video is being frozen and prepared for local playback.']);
+    await page.waitForFunction(()=>deepTest.state.phase==='review');
+    const seconds=await page.evaluate(()=>(deepTest.state.review.durationUs/1e6).toFixed(1));
+    assert.equal(await page.locator('#runtimeNotice strong').innerText(),`Showing the available ${seconds} seconds.`);
+    await toggle();
+    assert.equal(await page.locator('#runtimeNotice strong').innerText(),`残っている${seconds}秒を表示しています。`);
+    await page.locator('#sessionStopButton').click();
+    await expectIdle(f);
+    assert.deepEqual(f.pageErrors,[]);
+    assert.deepEqual(f.external,[]);
+    await f.context.close();f=null;
+  });
+
   await checked('stopping while initial permission request is unresolved releases the late stream',async()=>{
-    f=await fixture();
+    f=await fixture({locale:'en-US'});
     await f.page.evaluate(()=>{__harness.deferNext=true;});
     await f.page.locator('#startButton').click();
     await f.page.waitForFunction(()=>Boolean(__harness.pending));
     await f.page.evaluate(()=>deepTest.stopPractice());
+    assert.equal(await f.page.locator('#startButtonLabel').innerText(),'Start camera');
     await f.page.evaluate(()=>__harness.pending.resolve());
     await f.page.waitForFunction(()=>__harness.streams.length===1&&__harness.getTracks()[0]==='ended');
     await expectIdle(f);
@@ -139,10 +275,14 @@ try {
   });
 
   await checked('stopping while camera switch is unresolved does not revive the old session',async()=>{
-    f=await fixture();
+    f=await fixture({locale:'ja-JP'});
     await initialPreview(f);
     await f.page.evaluate(()=>{__harness.deferNext=true;void deepTest.switchCamera();});
     await f.page.waitForFunction(()=>Boolean(__harness.pending));
+    await f.page.locator('#languageButton').click();
+    assert.equal(await f.page.locator('.warmup-title').isVisible(),true);
+    assert.equal(await f.page.locator('.warmup-title').innerText(),'Switching camera…');
+    assert.equal(await f.page.locator('.warmup-copy').textContent(),'');
     await f.page.evaluate(()=>deepTest.stopPractice());
     await f.page.evaluate(()=>__harness.pending.resolve());
     await f.page.waitForFunction(()=>__harness.streams.length>=2&&__harness.getTracks().every(x=>x==='ended'));
@@ -204,6 +344,145 @@ try {
     await f.context.close();f=null;
   });
 
+  await checked('Cancel save retains the clip, and desktop Stop releases camera and recorder on retry',async()=>{
+    f=await fixture({viewport:{width:1280,height:900},isMobile:false,hasTouch:false,locale:'en-US'});
+    const {page}=f;
+    await openClip(f);
+    await page.locator('#rangeDetails > summary').click();
+    await page.locator('#rangeStartInput').fill('0.25');
+    await page.locator('#rangeStartInput').blur();
+    await page.locator('#rangeDetails > summary').click();
+    const range=()=>page.evaluate(()=>[deepTest.state.review.rangeStartUs,deepTest.state.review.rangeEndUs]);
+    const before=await range();
+    assert.equal(before[0],250_000);
+    // Cancel during the first decoder flush, before a recorder even exists.
+    const initial=await page.evaluate(async()=>{
+      const pending=deepTest.saveReviewClip();
+      const {decoder}=deepTest.state.exportJob;
+      deepTest.els.cancelExportButton.click();
+      await pending;
+      return [decoder.state,deepTest.state.exporting];
+    });
+    assert.deepEqual(initial,['closed',false]);
+    await startRecording(f);
+    const cancel=await page.locator('#cancelExportButton').boundingBox();
+    assert.ok(cancel&&cancel.height>=44&&cancel.y+cancel.height<=page.viewportSize().height);
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'cancelExportButton');
+    assert.equal(await page.locator('#returnButton').isEnabled(),true);
+    assert.equal(await page.locator('#reviewStopButton').isEnabled(),true);
+    assert.equal(await page.locator('#reviewStopButton').isVisible(),true);
+    assert.equal(await page.locator('#playPauseButton').isDisabled(),true);
+    await page.keyboard.press('Enter');
+    await expectRecordingReleased(f);
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'saveClipButton');
+    assert.deepEqual(await range(),before);
+    assert.equal(await page.locator('#outputFilename').inputValue(),'my-retry');
+    assert.equal(await page.locator('#playPauseButton').isEnabled(),true);
+    assert.deepEqual(await page.evaluate(()=>__harness.getTracks()),['live']);
+
+    await startRecording(f);
+    await page.locator('#languageButton').click();
+    assert.equal(await page.locator('#cancelExportButton').innerText(),'保存を中止');
+    assert.match(await page.locator('#exportProgressText').innerText(),/^保存用動画を作成中 \d+%$/);
+    await page.locator('#reviewStopButton').click();
+    await expectIdle(f);
+    await expectRecordingReleased(f);
+    await f.context.close();f=null;
+  });
+
+  await checked('late WebM repair cannot download a canceled clip or interrupt the next save',async()=>{
+    f=await fixture();
+    const {page}=f;
+    await openClip(f);
+    // Hold the very last asynchronous step even after the recorder has stopped.
+    await page.evaluate(()=>{
+      window.ysFixWebmDuration=blob=>new Promise(resolve=>{__harness.finishRepair=()=>resolve(blob);});
+      __harness.firstSave=deepTest.saveReviewClip();
+    });
+    await page.waitForFunction(()=>Boolean(__harness.finishRepair));
+    assert.equal(await page.locator('#exportProgressBar').evaluate(el=>el.value),100);
+    await page.locator('#cancelExportButton').tap();
+    await startRecording(f);
+    await page.evaluate(async()=>{
+      __harness.finishRepair();
+      await __harness.firstSave;
+      delete window.ysFixWebmDuration;
+    });
+    assert.equal(await page.evaluate(()=>deepTest.state.exporting),true);
+    await page.locator('#sessionStopButton').tap();
+    await expectIdle(f);
+    await expectRecordingReleased(f);
+    await f.context.close();f=null;
+  });
+
+  await checked('background and Back to practice cancel a save while preserving the live camera',async()=>{
+    f=await fixture();
+    const {page}=f;
+    await openClip(f);
+    await startRecording(f);
+    await page.evaluate(()=>__harness.setHidden(true));
+    await expectRecordingReleased(f);
+    await page.evaluate(()=>__harness.setHidden(false));
+    await page.waitForFunction(()=>deepTest.state.phase==='review'&&deepTest.state.review.outputMode==='play');
+    await startRecording(f);
+    await page.locator('#returnButton').tap();
+    await page.waitForFunction(()=>deepTest.state.phase==='warming');
+    await expectRecordingReleased(f);
+    assert.deepEqual(await page.evaluate(()=>__harness.getTracks()),['live']);
+    await page.locator('#sessionStopButton').tap();
+    await expectIdle(f);
+    await f.context.close();f=null;
+  });
+
+  await checked('a one-frame range is playable but cannot pass as a longer export',async()=>{
+    f=await fixture({locale:'en-US'});
+    const {page}=f;
+    await openClip(f);
+    const seconds=await page.evaluate(()=>Math.ceil(deepTest.state.frameIntervalUs/1000)/1000);
+    await page.locator('#rangeDetails > summary').click();
+    await page.locator('#rangeEndInput').fill(String(seconds));
+    await page.locator('#rangeEndInput').blur();
+    assert.equal(await page.evaluate(()=>deepTest.state.review.rangeEndUs),Math.round(seconds*1e6));
+    const [file]=await Promise.all([
+      page.waitForEvent('download',{timeout:15000}),
+      page.locator('#saveClipButton').click()
+    ]);
+    const media=await inspectSavedClip(f,file);
+    assert.ok(media.duration<1&&media.seeked>0,JSON.stringify(media));
+    assert.deepEqual(f.downloads,['my-retry.webm']);
+
+    // Substitute that same playable file for a longer selection. A size check
+    // alone cannot tell that the recorder dropped the end of the clip.
+    await page.locator('#resetRangeButton').click();
+    const end=await page.locator('#rangeEndInput').inputValue();
+    await page.evaluate(async base64=>{
+      const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+      const fix=window.ysFixWebmDuration;
+      window.ysFixWebmDuration=()=>new Blob([bytes],{type:'video/webm'});
+      try{await deepTest.saveReviewClip();}
+      finally{window.ysFixWebmDuration=fix;}
+    },(await readFile(await file.path())).toString('base64'));
+    assert.deepEqual(f.downloads,['my-retry.webm']);
+    const warning=page.locator('#runtimeNotice p');
+    assert.match(await warning.innerText(),/try saving again/);
+    await page.locator('#languageButton').click();
+    assert.match(await warning.innerText(),/もう一度保存/);
+    assert.equal(await page.locator('#outputFilename').inputValue(),'my-retry');
+    assert.equal(await page.locator('#rangeEndInput').inputValue(),end);
+    const [retry]=await Promise.all([
+      page.waitForEvent('download',{timeout:15000}),
+      page.locator('#saveClipButton').click()
+    ]);
+    assert.ok((await inspectSavedClip(f,retry)).duration>=Number(end)-0.3);
+    assert.equal(await page.locator('#runtimeNotice').isVisible(),false);
+    await page.locator('#sessionStopButton').tap();
+    await expectIdle(f);
+    assert.deepEqual(f.downloads,['my-retry.webm','my-retry.webm']);
+    assert.deepEqual(f.external,[]);
+    assert.deepEqual(f.pageErrors,[]);
+    await f.context.close();f=null;
+  });
+
   await checked('180-second equivalent synthetic history exports a short tail using real WebCodecs and MediaRecorder',async()=>{
     f=await fixture();
     await practice(f,3);
@@ -234,7 +513,17 @@ try {
       window.VideoDecoder=new Proxy(NativeDecoder,{construct(target,args){
         const decoder=Reflect.construct(target,args);
         const nativeDecode=decoder.decode.bind(decoder);
+        const nativeFlush=decoder.flush.bind(decoder);
         decoder.decode=chunk=>{window.__decodeCalls+=1;return nativeDecode(chunk);};
+        // Delay completion after all output frames have been delivered. This
+        // extra time must not get recorded as a still image at the end.
+        decoder.flush=async()=>{
+          await nativeFlush();
+          if(deepTest.state.exportJob?.recorder?.state==='recording'){
+            __harness.heldFinalFlush=true;
+            await new Promise(resolve=>setTimeout(resolve,550));
+          }
+        };
         return decoder;
       }});
       return {count:r.packets.length,duration:r.durationUs/1e6,tailStart:first+shift,tailEnd:end+shift};
@@ -247,27 +536,9 @@ try {
       f.page.waitForEvent('download',{timeout:25000}),
       f.page.locator('#saveClipButton').click()
     ]);
-    const bytes=await readFile(await file.path());
-    assert.ok(bytes.byteLength>1000,'empty WebM export');
-    const media=await f.page.evaluate(async base64=>{
-      const array=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
-      const url=URL.createObjectURL(new Blob([array],{type:'video/webm'}));
-      const video=document.createElement('video');video.preload='metadata';video.muted=true;video.src=url;
-      try{
-        await new Promise((resolve,reject)=>{
-          const t=setTimeout(()=>reject(new Error('metadata timeout')),8000);
-          video.onloadedmetadata=()=>{clearTimeout(t);resolve();};
-          video.onerror=()=>{clearTimeout(t);reject(Error('bad WebM'));};
-        });
-        const duration=video.duration,seek=Math.min(0.5,duration/2);
-        await new Promise((resolve,reject)=>{
-          const t=setTimeout(()=>reject(new Error('seek timeout')),8000);
-          video.onseeked=()=>{clearTimeout(t);resolve();};
-          video.currentTime=seek;
-        });
-        return {duration,seeked:video.currentTime};
-      }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url);}
-    },bytes.toString('base64'));
+    const media=await inspectSavedClip(f,file);
+    assert.equal(await f.page.evaluate(()=>__harness.heldFinalFlush),true);
+    assert.ok(media.bytes>1000,'empty WebM export');
     assert.ok(media.duration>0.65&&media.duration<1.4,JSON.stringify(media));
     assert.ok(Math.abs(media.seeked-0.5)<0.2,JSON.stringify(media));
     const decoded=await f.page.evaluate(()=>window.__decodeCalls);

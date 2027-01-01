@@ -89,7 +89,9 @@ Review does not make you wait for the full maximum: it becomes available once di
 
 Review supports 0.25x, 0.5x, 1x, and 2x playback, seeking, and frame stepping. Decoder restarts always begin from an actual key frame after seek/flush.
 
-Saving creates a WebM locally. Practice Mirror records the frozen Review to a temporary Canvas/MediaRecorder stream, then uses embedded `fix-webm-duration` to repair duration metadata before download. This makes the output seekable in normal video players. Saving a long Review can take about the clip duration because the video is reconstructed locally in real time.
+Saving creates a WebM locally. Practice Mirror records the frozen Review to a temporary Canvas/MediaRecorder stream, then uses embedded `fix-webm-duration` to repair duration metadata before download. This makes the output seekable in normal video players. Saving a long Review can take about the clip duration because the video is reconstructed locally in real time. A busy device can affect recording time. If the video cannot be read or ends too early, the app shows a message and skips the download. You can retry with the same range and filename.
+
+Select **Cancel save** to keep reviewing with the same range and filename. **Back to practice** cancels the save and rebuilds the delay. **Stop** cancels the save and turns off the camera immediately. None of these actions downloads a partial file.
 
 Guides and the Mirror display transform are not burned into the saved clip, and no audio track is recorded.
 

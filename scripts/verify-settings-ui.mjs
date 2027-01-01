@@ -5,6 +5,7 @@ import { readFile, mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const html = await readFile(new URL("../dist/index.html", import.meta.url));
+const expectedNotices = (await readFile(new URL("../THIRD_PARTY_NOTICES.md", import.meta.url), "utf8")).trim().replaceAll("\r\n", "\n");
 const config = JSON.parse(await readFile(new URL("../app.config.json", import.meta.url), "utf8"));
 await mkdir("tmp-review-ui", { recursive: true });
 const server = http.createServer((request, response) => {
@@ -31,7 +32,10 @@ try {
     assert.ok(geometry.contentWidth <= geometry.width, `No horizontal overflow: ${JSON.stringify(geometry)}`);
     assert.equal(await page.locator(".version-badge").count(), 0);
     assert.equal(await page.locator(".brand-name").textContent(), "Practice Mirror");
-    assert.equal(await page.locator("footer").isVisible(), viewport.width > 760);
+    for (const width of [820, 821, viewport.width]) {
+      await page.setViewportSize({ width, height: viewport.height });
+      assert.equal(await page.locator("footer").isVisible(), width > 820, `Footer at ${width}px`);
+    }
     await page.locator('[data-delay="5"]').click();
     const lang=await page.locator('html').getAttribute('lang');
     assert.equal(await page.locator('#delayDiagramAfter').textContent(),lang==='ja'?'5秒後':'5s later');
@@ -70,6 +74,11 @@ try {
       await info.locator(".license-details summary").click();
       assert.match(await page.locator("#appLicenseText").innerText(), /MIT License[\s\S]*Copyright \(c\) 2026 ttomohisa/);
       await info.locator(".license-details summary").click();
+      await info.locator("[data-bk-notices] > summary").click();
+      const notices = await info.locator("[data-bk-notices] > pre").innerText();
+      assert.equal(notices, expectedNotices);
+      assert.doesNotMatch(notices, /Practice Mirror v\d+\.\d+\.\d+/);
+      await info.locator("[data-bk-notices] > summary").click();
       await info.locator("summary").first().click();
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("#helpDialog").isVisible(), false);
