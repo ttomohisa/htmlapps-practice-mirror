@@ -20,6 +20,7 @@ Target: Browser Kitty
 - During export, Cancel save discards the pending file and keeps the paused Review, selected range and edited filename. Back to practice cancels the export and rebuilds the delay. Stop cancels the export and releases the camera immediately. Keep Stop reachable on desktop, phones and in fullscreen.
 - Cancel, Stop, returning to practice and background suspension release temporary export resources. An interrupted export must never download a partial file or change the status of a later export, even if recording or WebM duration repair finishes late.
 - A completed WebM must contain playable video even for the shortest valid range. Schedule the last frame at the selected endpoint so a slow decoder flush does not extend the clip. Wait for the recorder to start before stopping it. Keep cancellation available throughout.
+- Before download, check the local WebM for a video track and a finite positive duration. Allow for normal frame timing jitter. If the file is unreadable or ends more than 0.3 seconds early, retain the selection and filename and explain how to retry. Cancellation during this check must release the temporary media and suppress the download.
 
 ## Product definition
 

@@ -434,8 +434,8 @@ try {
     await f.context.close();f=null;
   });
 
-  await checked('the shortest selectable range produces a decodable, seekable WebM',async()=>{
-    f=await fixture();
+  await checked('a one-frame range is playable but cannot pass as a longer export',async()=>{
+    f=await fixture({locale:'en-US'});
     const {page}=f;
     await openClip(f);
     const seconds=await page.evaluate(()=>Math.ceil(deepTest.state.frameIntervalUs/1000)/1000);
@@ -449,9 +449,35 @@ try {
     ]);
     const media=await inspectSavedClip(f,file);
     assert.ok(media.duration<1&&media.seeked>0,JSON.stringify(media));
+    assert.deepEqual(f.downloads,['my-retry.webm']);
+
+    // Substitute that same playable file for a longer selection. A size check
+    // alone cannot tell that the recorder dropped the end of the clip.
+    await page.locator('#resetRangeButton').click();
+    const end=await page.locator('#rangeEndInput').inputValue();
+    await page.evaluate(async base64=>{
+      const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+      const fix=window.ysFixWebmDuration;
+      window.ysFixWebmDuration=()=>new Blob([bytes],{type:'video/webm'});
+      try{await deepTest.saveReviewClip();}
+      finally{window.ysFixWebmDuration=fix;}
+    },(await readFile(await file.path())).toString('base64'));
+    assert.deepEqual(f.downloads,['my-retry.webm']);
+    const warning=page.locator('#runtimeNotice p');
+    assert.match(await warning.innerText(),/try saving again/);
+    await page.locator('#languageButton').click();
+    assert.match(await warning.innerText(),/もう一度保存/);
+    assert.equal(await page.locator('#outputFilename').inputValue(),'my-retry');
+    assert.equal(await page.locator('#rangeEndInput').inputValue(),end);
+    const [retry]=await Promise.all([
+      page.waitForEvent('download',{timeout:15000}),
+      page.locator('#saveClipButton').click()
+    ]);
+    assert.ok((await inspectSavedClip(f,retry)).duration>=Number(end)-0.3);
+    assert.equal(await page.locator('#runtimeNotice').isVisible(),false);
     await page.locator('#sessionStopButton').tap();
     await expectIdle(f);
-    assert.deepEqual(f.downloads,['my-retry.webm']);
+    assert.deepEqual(f.downloads,['my-retry.webm','my-retry.webm']);
     assert.deepEqual(f.external,[]);
     assert.deepEqual(f.pageErrors,[]);
     await f.context.close();f=null;

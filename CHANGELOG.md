@@ -5,6 +5,7 @@
 - Keep camera and Review messages in the selected language during startup, preparation, suspension and after Stop.
 - Allow Cancel save, Back to practice and Stop during clip creation. Discard incomplete exports and release the camera on Stop.
 - Fix very short clips that could finish recording before the first video frame was captured.
+- Check the recorded WebM before download and keep the selection available for retry if recording ended early.
 - Remove the obsolete app version from bundled credits and align Review readiness and footer checks with the current behavior.
 
 ## [1.2.1] - 2026-12-26
